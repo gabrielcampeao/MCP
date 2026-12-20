@@ -9,12 +9,12 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "start": "node src/main.ts --notes notes",
-    "ask": "node src/host.ts",
-    "evaluate": "node evaluation/evaluate.ts",
-    "test": "node --test \"test/*.test.ts\"",
-    "check": "tsc",
-    "format": "biome check --write"
+    "start": "node src/server/main.ts --notes notes",
+    "ask": "node src/host/main.ts",
+    "check": "tsc && biome check",
+    "format": "biome check --write",
+    "capture": "node scripts/capture/main.ts",
+    "figures": "node scripts/figures.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/client": "^2.6.0",
