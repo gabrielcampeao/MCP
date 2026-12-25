@@ -50,6 +50,7 @@ test('a real model searches the notes and answers with the fact', { skip }, asyn
   assert.match(output, /search_notes/)
   assert.match(output, /340/)
   assert.match(output, /0?6:15/)
+  assert.match(output, /\n\d model calls, \d tool calls?, [\d,]+ tokens read, [\d,]+ written\n$/)
   assert.match(await readFile(log, 'utf8'), /"tools\/call"/)
 })
 

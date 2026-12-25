@@ -7,6 +7,7 @@ export type Hit = { note: string; heading: string; line: number; score: number; 
 export type Notebook = {
   list(): Promise<Note[]>
   read(name: string, heading?: string): Promise<string>
+  headings(name: string): Promise<string[]>
   search(query: string, limit?: number): Promise<Hit[]>
   draft(title: string, body: string): Promise<{ name: string; text: string }>
   add(title: string, body: string): Promise<string>
@@ -65,6 +66,10 @@ export async function openNotebook(folder: string): Promise<Notebook> {
   }
 
   const load = async (name: string) => clean(await readFile(join(root, name), 'utf8'))
+  const open = async (name: string) => {
+    if (!(await names()).includes(name)) throw new Error(`No note named "${name}"`)
+    return load(name)
+  }
   const loadIfThere = (name: string) =>
     load(name).catch(error => {
       if (error.code === 'ENOENT') return ''
@@ -86,8 +91,7 @@ export async function openNotebook(folder: string): Promise<Notebook> {
     },
 
     async read(name, heading) {
-      if (!(await names()).includes(name)) throw new Error(`No note named "${name}"`)
-      const text = await load(name)
+      const text = await open(name)
       if (!heading) return text.trim()
       const sections = split(text)
       const parts = sections.flatMap((section, start) => {
@@ -97,6 +101,10 @@ export async function openNotebook(folder: string): Promise<Notebook> {
       })
       if (!parts.length) throw new Error(`No heading "${heading}" in ${name}`)
       return [...new Set(parts)].map(part => part.lines.join('\n').trim()).join('\n\n')
+    },
+
+    async headings(name) {
+      return split(await open(name)).map(section => section.heading).filter(Boolean)
     },
 
     async search(query, limit = 5) {

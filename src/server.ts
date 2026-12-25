@@ -20,6 +20,7 @@ const instructions = [
 ].join(' ')
 
 const excerptLength = 700
+const longestNote = 20_000
 const saveQuestion = z.object({ save: z.boolean().meta({ title: 'Save this note' }) })
 
 const say = (text: string): CallToolResult => ({ content: [{ type: 'text', text }] })
@@ -65,7 +66,12 @@ export function createServer(notebook: Notebook, options: { write: boolean }) {
       }),
       annotations: { readOnlyHint: true, openWorldHint: false }
     },
-    async ({ note, heading }) => say(await notebook.read(note, heading))
+    async ({ note, heading }) => {
+      const text = await notebook.read(note, heading)
+      if (text.length <= longestNote) return say(text)
+      const headings = (await notebook.headings(note)).join(', ')
+      return say(`${text.slice(0, longestNote)}\n\nCut at ${longestNote} of ${text.length} characters. Read one heading at a time: ${headings}`)
+    }
   )
 
   if (options.write) {

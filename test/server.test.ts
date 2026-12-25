@@ -97,6 +97,16 @@ for (const [name, options] of [['2026-07-28', current], ['the older handshake', 
       assert.match((contents[0] as { text: string }).text, /Tudo/)
     })
 
+    test('cuts a very long note and says how to read the rest', async () => {
+      await writeFile(join(folder, 'long.md'), `# Long\n\n${'word '.repeat(6000)}\n\n## Ending\n\nlast words\n`)
+      const whole = text(await client.callTool({ name: 'read_note', arguments: { note: 'long.md' } }))
+      const part = text(await client.callTool({ name: 'read_note', arguments: { note: 'long.md', heading: 'Ending' } }))
+      await rm(join(folder, 'long.md'))
+      assert.ok(whole.length < 21_000)
+      assert.match(whole, /Cut at 20000 of 30\d\d\d characters\. Read one heading at a time: Long, Ending$/)
+      assert.equal(part, '## Ending\n\nlast words')
+    })
+
     test('fills the prompt and completes its argument', async () => {
       const { messages } = await client.getPrompt({ name: 'explain', arguments: { note: 'history.md' } })
       assert.deepEqual(messages.map(message => message.content.type), ['text', 'resource'])
