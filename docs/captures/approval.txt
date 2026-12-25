@@ -1,0 +1,11 @@
+add_note {"title": "Reading list", "body": "Start with ReAct, then MCPTox."}
+
+Save this as reading-list.md?
+
+# Reading list
+
+Start with ReAct, then MCPTox.
+
+
+Save? [y/N] 
+The note titled "Reading list" has been successfully saved with the content: "Start with ReAct, then MCPTox."

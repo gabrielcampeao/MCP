@@ -1,0 +1,61 @@
+[
+  {
+    "ms": 5,
+    "from": "client",
+    "message": {
+      "method": "tools/call",
+      "params": {
+        "name": "search_notes",
+        "arguments": {
+          "query": "standard output",
+          "limit": 1
+        },
+        "_meta": {
+          "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+          "io.modelcontextprotocol/clientInfo": {
+            "name": "fieldnotes-host",
+            "version": "1.0.0"
+          },
+          "io.modelcontextprotocol/clientCapabilities": {}
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 0
+    }
+  },
+  {
+    "ms": 196,
+    "from": "server",
+    "message": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "transports.md, line 5\n## stdio\n\nThe host starts the server as a child process. It writes requests to the standard input of the server and reads answers from the standard output, one JSON message per line. Nothing is exposed to the network.\n\nStandard output belongs to the protocol. A stray `console.log` breaks the connection, so logs go to standard error."
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "note": "transports.md",
+              "heading": "stdio",
+              "line": 5,
+              "text": "## stdio\n\nThe host starts the server as a child process. It writes requests to the standard input of the server and reads answers from the standard output, one JSON message per line. Nothing is exposed to the network.\n\nStandard output belongs to the protocol. A stray `console.log` breaks the connection, so logs go to standard error.",
+              "score": 7.728,
+              "uri": "note:///transports.md"
+            }
+          ]
+        },
+        "resultType": "complete",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "fieldnotes",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 0
+    }
+  }
+]

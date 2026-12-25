@@ -1,0 +1,243 @@
+[
+  {
+    "ms": 5,
+    "from": "client",
+    "message": {
+      "method": "tools/list",
+      "jsonrpc": "2.0",
+      "id": 0,
+      "params": {
+        "_meta": {
+          "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+          "io.modelcontextprotocol/clientInfo": {
+            "name": "fieldnotes-host",
+            "version": "1.0.0"
+          },
+          "io.modelcontextprotocol/clientCapabilities": {
+            "elicitation": {
+              "form": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "ms": 193,
+    "from": "server",
+    "message": {
+      "result": {
+        "tools": [
+          {
+            "name": "search_notes",
+            "title": "Search the notes",
+            "description": "Find the sections that best match some words. Returns the note, the heading, the line and an excerpt.",
+            "inputSchema": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "description": "Words to look for"
+                },
+                "limit": {
+                  "default": 5,
+                  "description": "How many sections to return",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                }
+              },
+              "required": [
+                "query"
+              ]
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "openWorldHint": false
+            },
+            "outputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "note": {
+                        "type": "string"
+                      },
+                      "uri": {
+                        "type": "string"
+                      },
+                      "heading": {
+                        "type": "string"
+                      },
+                      "line": {
+                        "type": "number"
+                      },
+                      "score": {
+                        "type": "number"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "note",
+                      "uri",
+                      "heading",
+                      "line",
+                      "score",
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "results"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "read_note",
+            "title": "Read a note",
+            "description": "Read a whole note, or only the part under one heading.",
+            "inputSchema": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "note": {
+                  "type": "string",
+                  "description": "Note name as returned by search_notes, for example transports.md"
+                },
+                "heading": {
+                  "description": "Heading to read, without the # signs",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "note"
+              ]
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "openWorldHint": false
+            }
+          }
+        ],
+        "resultType": "complete",
+        "ttlMs": 0,
+        "cacheScope": "private",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "fieldnotes",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 0
+    }
+  },
+  {
+    "ms": 1955,
+    "from": "client",
+    "message": {
+      "method": "tools/call",
+      "params": {
+        "name": "search_notes",
+        "arguments": {
+          "query": "OpenAI announce support for MCP",
+          "limit": 5
+        },
+        "_meta": {
+          "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+          "io.modelcontextprotocol/clientInfo": {
+            "name": "fieldnotes-host",
+            "version": "1.0.0"
+          },
+          "io.modelcontextprotocol/clientCapabilities": {
+            "elicitation": {
+              "form": {}
+            }
+          }
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    }
+  },
+  {
+    "ms": 1962,
+    "from": "server",
+    "message": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "history.md, line 11\n## 2025: other companies adopt it\n\nOpenAI announced support on March 26, 2025, starting with its Agents SDK. Google DeepMind followed on April 9, 2025. The official registry of public servers opened as a preview on September 8, 2025.\n\nhistory.md, line 29\n## Sources\n\n- Announcement: https://www.anthropic.com/news/model-context-protocol\n- OpenAI: https://techcrunch.com/2025/03/26/openai-adopts-rival-anthropics-standard-for-connecting-ai-models-to-data/\n- Google: https://techcrunch.com/2025/04/09/google-says-itll-embrace-anthropics-standard-for-connecting-ai-models-to-data/\n- Registry: https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/\n- Foundation: https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/\n- Changes in 2026-07-28: https://modelcontextprotocol.io/specification/2026-07-28/changelog\n\nbuilding-blocks.md, line 21\n## Extensions\n\nOptional features live outside the core and both sides have to support them. Tasks handle long work, and MCP Apps show an interface inside the conversation.\n\nmessages.md, line 25\n## Error codes\n\n- -32601: the method does not exist.\n- -32602: the parameters are invalid. A missing resource has also used this code since 2026-07-28.\n- -32020: the HTTP headers do not match the body.\n- -32021: the request needs a capability the client did not declare.\n- -32022: the server does not support the requested version. The error lists the versions it does support.\n\nwhat-is-mcp.md, line 1\n# What MCP is\n\nThe Model Context Protocol (MCP) is an open standard for connecting AI applications to data and tools. It defines which messages the two sides exchange, so a server written once works in every application that speaks the protocol."
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "note": "history.md",
+              "heading": "2025: other companies adopt it",
+              "line": 11,
+              "text": "## 2025: other companies adopt it\n\nOpenAI announced support on March 26, 2025, starting with its Agents SDK. Google DeepMind followed on April 9, 2025. The official registry of public servers opened as a preview on September 8, 2025.",
+              "score": 6.147,
+              "uri": "note:///history.md"
+            },
+            {
+              "note": "history.md",
+              "heading": "Sources",
+              "line": 29,
+              "text": "## Sources\n\n- Announcement: https://www.anthropic.com/news/model-context-protocol\n- OpenAI: https://techcrunch.com/2025/03/26/openai-adopts-rival-anthropics-standard-for-connecting-ai-models-to-data/\n- Google: https://techcrunch.com/2025/04/09/google-says-itll-embrace-anthropics-standard-for-connecting-ai-models-to-data/\n- Registry: https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/\n- Foundation: https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/\n- Changes in 2026-07-28: https://modelcontextprotocol.io/specification/2026-07-28/changelog",
+              "score": 5.718,
+              "uri": "note:///history.md"
+            },
+            {
+              "note": "building-blocks.md",
+              "heading": "Extensions",
+              "line": 21,
+              "text": "## Extensions\n\nOptional features live outside the core and both sides have to support them. Tasks handle long work, and MCP Apps show an interface inside the conversation.",
+              "score": 4.444,
+              "uri": "note:///building-blocks.md"
+            },
+            {
+              "note": "messages.md",
+              "heading": "Error codes",
+              "line": 25,
+              "text": "## Error codes\n\n- -32601: the method does not exist.\n- -32602: the parameters are invalid. A missing resource has also used this code since 2026-07-28.\n- -32020: the HTTP headers do not match the body.\n- -32021: the request needs a capability the client did not declare.\n- -32022: the server does not support the requested version. The error lists the versions it does support.",
+              "score": 3.346,
+              "uri": "note:///messages.md"
+            },
+            {
+              "note": "what-is-mcp.md",
+              "heading": "What MCP is",
+              "line": 1,
+              "text": "# What MCP is\n\nThe Model Context Protocol (MCP) is an open standard for connecting AI applications to data and tools. It defines which messages the two sides exchange, so a server written once works in every application that speaks the protocol.",
+              "score": 2.575,
+              "uri": "note:///what-is-mcp.md"
+            }
+          ]
+        },
+        "resultType": "complete",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "fieldnotes",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    }
+  }
+]

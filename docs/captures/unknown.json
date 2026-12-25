@@ -1,0 +1,243 @@
+[
+  {
+    "ms": 5,
+    "from": "client",
+    "message": {
+      "method": "tools/list",
+      "jsonrpc": "2.0",
+      "id": 0,
+      "params": {
+        "_meta": {
+          "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+          "io.modelcontextprotocol/clientInfo": {
+            "name": "fieldnotes-host",
+            "version": "1.0.0"
+          },
+          "io.modelcontextprotocol/clientCapabilities": {
+            "elicitation": {
+              "form": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "ms": 195,
+    "from": "server",
+    "message": {
+      "result": {
+        "tools": [
+          {
+            "name": "search_notes",
+            "title": "Search the notes",
+            "description": "Find the sections that best match some words. Returns the note, the heading, the line and an excerpt.",
+            "inputSchema": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "description": "Words to look for"
+                },
+                "limit": {
+                  "default": 5,
+                  "description": "How many sections to return",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                }
+              },
+              "required": [
+                "query"
+              ]
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "openWorldHint": false
+            },
+            "outputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "note": {
+                        "type": "string"
+                      },
+                      "uri": {
+                        "type": "string"
+                      },
+                      "heading": {
+                        "type": "string"
+                      },
+                      "line": {
+                        "type": "number"
+                      },
+                      "score": {
+                        "type": "number"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "note",
+                      "uri",
+                      "heading",
+                      "line",
+                      "score",
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "results"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "read_note",
+            "title": "Read a note",
+            "description": "Read a whole note, or only the part under one heading.",
+            "inputSchema": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "note": {
+                  "type": "string",
+                  "description": "Note name as returned by search_notes, for example transports.md"
+                },
+                "heading": {
+                  "description": "Heading to read, without the # signs",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "note"
+              ]
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "openWorldHint": false
+            }
+          }
+        ],
+        "resultType": "complete",
+        "ttlMs": 0,
+        "cacheScope": "private",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "fieldnotes",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 0
+    }
+  },
+  {
+    "ms": 1575,
+    "from": "client",
+    "message": {
+      "method": "tools/call",
+      "params": {
+        "name": "search_notes",
+        "arguments": {
+          "query": "MCP server cost",
+          "limit": 5
+        },
+        "_meta": {
+          "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+          "io.modelcontextprotocol/clientInfo": {
+            "name": "fieldnotes-host",
+            "version": "1.0.0"
+          },
+          "io.modelcontextprotocol/clientCapabilities": {
+            "elicitation": {
+              "form": {}
+            }
+          }
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    }
+  },
+  {
+    "ms": 1582,
+    "from": "server",
+    "message": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "transports.md, line 11\n## Streamable HTTP\n\nThe server has one address, such as `/mcp`, and each message is a separate POST. The answer is either one JSON object or a stream of events that ends with the result. Three headers repeat part of the body: `MCP-Protocol-Version`, `Mcp-Method` and `Mcp-Name`. A gateway can route or block a request from the headers alone, and the server rejects a request whose headers and body disagree.\n\nThere have been no sessions since 2026-07-28, so any copy of the server can answer any request.\n\nwhat-is-mcp.md, line 1\n# What MCP is\n\nThe Model Context Protocol (MCP) is an open standard for connecting AI applications to data and tools. It defines which messages the two sides exchange, so a server written once works in every application that speaks the protocol.\n\npapers.md, line 11\n## Overviews\n\n- MCP landscape and security threats (Hou et al., 2025): follows a server from creation to maintenance and describes 16 threats. https://arxiv.org/abs/2503.23278\n- Survey of agent protocols (Ehtesham et al., 2025): compares MCP with ACP, A2A and ANP. https://arxiv.org/abs/2505.02279\n\nsecurity.md, line 1\n# Security\n\nMCP gives a model the means to act, so a mistake or an attack can have real effects. The protocol cannot enforce safety by itself. The host and the server have to.\n\nwhat-is-mcp.md, line 19\n## Where the model fits\n\nThe model does not speak MCP. The host asks the server which tools it has, turns that list into the format the model expects and sends it along with the question. When the model asks for a tool, the host calls the server and gives the model the result. The model produces text; the host does everything else."
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "note": "transports.md",
+              "heading": "Streamable HTTP",
+              "line": 11,
+              "text": "## Streamable HTTP\n\nThe server has one address, such as `/mcp`, and each message is a separate POST. The answer is either one JSON object or a stream of events that ends with the result. Three headers repeat part of the body: `MCP-Protocol-Version`, `Mcp-Method` and `Mcp-Name`. A gateway can route or block a request from the headers alone, and the server rejects a request whose headers and body disagree.\n\nThere have been no sessions since 2026-07-28, so any copy of the server can answer any request.",
+              "score": 2.451,
+              "uri": "note:///transports.md"
+            },
+            {
+              "note": "what-is-mcp.md",
+              "heading": "What MCP is",
+              "line": 1,
+              "text": "# What MCP is\n\nThe Model Context Protocol (MCP) is an open standard for connecting AI applications to data and tools. It defines which messages the two sides exchange, so a server written once works in every application that speaks the protocol.",
+              "score": 2.234,
+              "uri": "note:///what-is-mcp.md"
+            },
+            {
+              "note": "papers.md",
+              "heading": "Overviews",
+              "line": 11,
+              "text": "## Overviews\n\n- MCP landscape and security threats (Hou et al., 2025): follows a server from creation to maintenance and describes 16 threats. https://arxiv.org/abs/2503.23278\n- Survey of agent protocols (Ehtesham et al., 2025): compares MCP with ACP, A2A and ANP. https://arxiv.org/abs/2505.02279",
+              "score": 2.135,
+              "uri": "note:///papers.md"
+            },
+            {
+              "note": "security.md",
+              "heading": "Security",
+              "line": 1,
+              "text": "# Security\n\nMCP gives a model the means to act, so a mistake or an attack can have real effects. The protocol cannot enforce safety by itself. The host and the server have to.",
+              "score": 2.003,
+              "uri": "note:///security.md"
+            },
+            {
+              "note": "what-is-mcp.md",
+              "heading": "Where the model fits",
+              "line": 19,
+              "text": "## Where the model fits\n\nThe model does not speak MCP. The host asks the server which tools it has, turns that list into the format the model expects and sends it along with the question. When the model asks for a tool, the host calls the server and gives the model the result. The model produces text; the host does everything else.",
+              "score": 1.844,
+              "uri": "note:///what-is-mcp.md"
+            }
+          ]
+        },
+        "resultType": "complete",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "fieldnotes",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    }
+  }
+]

@@ -1,0 +1,3 @@
+search_notes {"query": "MCP server cost", "limit": 5}
+
+The notes do not contain information about the monthly cost of an MCP server.
