@@ -1,0 +1,28 @@
+{
+  "name": "mcp-fieldnotes",
+  "version": "1.0.0",
+  "description": "A local Model Context Protocol server for a folder of Markdown notes, with a host and a wire recorder to study the protocol",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/main.ts --notes notes",
+    "ask": "node src/host.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "check": "tsc"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/node": "^2.1.3",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
