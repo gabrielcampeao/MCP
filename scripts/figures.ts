@@ -2,13 +2,14 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { Resvg } from '@resvg/resvg-js'
 
-type Theme = { ink: string; muted: string; rule: string; block: string; client: string; server: string; paper: string }
+type Theme = { ink: string; muted: string; rule: string; block: string; client: string; server: string; paper: string; words?: Record<string, string> }
 type Entry = { ms: number; from: 'client' | 'server'; message: Record<string, any> }
 type TextStyle = { size?: number; color?: string; weight?: number; anchor?: 'start' | 'middle' | 'end'; mono?: boolean }
 type Drawing = (theme: Theme) => { height: number; body: string }
 
 const width = 820
 const fonts = ['IBMPlexMono-Regular.ttf', 'IBMPlexSansCondensed-Regular.ttf', 'IBMPlexSansCondensed-SemiBold.ttf']
+const number = /\d[\d.,]*\d|\d/g
 const themes: Record<string, Theme> = {
   light: { ink: '#1a1f26', muted: '#59636e', rule: '#c3cad2', block: '#edf0f3', client: '#0a58a3', server: '#a83c14', paper: '#ffffff' },
   dark: { ink: '#e8ebee', muted: '#9aa4af', rule: '#3d4650', block: '#1c232b', client: '#74b6f2', server: '#f09a72', paper: '#0d1117' }
@@ -26,12 +27,29 @@ const answered = (await capture('question.txt')).match(/[A-Z][a-z]+ \d{1,2}, \d{
 const found = question[3]?.message.result.structuredContent.results.length
 const evaluation = JSON.parse(await readFile(join(root, 'evaluation', 'notes', 'results.json'), 'utf8'))
 
+const portuguese: Record<string, string> = JSON.parse(await readFile(join(import.meta.dirname, 'portuguese.json'), 'utf8'))
+
+const swapMarks = (value: string) => value.replace(/[.,]/g, mark => (mark === '.' ? ',' : '.'))
+
+function say(value: string, { words }: Theme, optional = false) {
+  if (!words) return value
+  const known = words[value.replace(number, '#')]
+  if (known === undefined && !optional) throw new Error(`No translation for "${value}"`)
+  const numbers = value.match(number) ?? []
+  return known === undefined ? value : known.replace(/#/g, () => swapMarks(numbers.shift() ?? ''))
+}
+
+function month(date: string, { words }: Theme) {
+  const [name, year] = new Date(`${date}-01`).toLocaleDateString(words ? 'pt-BR' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).replace('. de', '').split(' ')
+  return `${name} ${year}`
+}
+
 const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 function text(x: number, y: number, value: string, theme: Theme, style: TextStyle = {}) {
   const { size = 17, color = theme.ink, weight = 400, anchor = 'start', mono = false } = style
   const family = mono ? 'IBM Plex Mono' : 'IBM Plex Sans Condensed'
-  return `<text x="${x}" y="${y}" font-family="${family}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}" xml:space="preserve">${escape(value)}</text>`
+  return `<text x="${x}" y="${y}" font-family="${family}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}" xml:space="preserve">${escape(say(value, theme, mono))}</text>`
 }
 
 const line = (x1: number, y1: number, x2: number, y2: number, color: string, thickness = 1.5, dash = '') =>
@@ -49,11 +67,16 @@ function arrow(x1: number, y1: number, x2: number, y2: number, color: string) {
   )
 }
 
+const font = { loadSystemFonts: false, fontFiles: fonts.map(file => join(import.meta.dirname, 'fonts', file)) }
+const measure = (body: string) => new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="99">${body}</svg>`, { font }).getBBox()?.width ?? 0
+
 const label = ({ message }: Entry) => message.method ?? message.result?.resultType ?? 'result'
 
 const cover: Drawing = theme => {
   const steps = ['You ask', 'The model picks a tool', 'The MCP server runs it', 'You get an answer']
-  const starts = [0, 128, 384, 640]
+  const widths = steps.map(step => measure(text(0, 0, step, theme, { size: 21 })))
+  const gap = (width - widths.reduce((sum, value) => sum + value, 0)) / (steps.length - 1)
+  const starts = steps.map((_, index) => widths.slice(0, index).reduce((sum, value) => sum + value + gap, 0))
   return {
     height: 200,
     body:
@@ -61,7 +84,7 @@ const cover: Drawing = theme => {
       text(0, 114, 'How an AI model gets to use your files and tools', theme, { size: 23, color: theme.muted }) +
       line(0, 146, width, 146, theme.rule) +
       steps.map((step, index) => text(starts[index] ?? 0, 186, step, theme, { size: 21, color: index === 2 ? theme.server : theme.ink })).join('') +
-      [[78, 118], [332, 374], [588, 630]].map(([from = 0, to = 0]) => arrow(from, 180, to, 180, theme.muted)).join('')
+      starts.slice(1).map(start => arrow(start - gap + 12, 180, start - 12, 180, theme.muted)).join('')
   }
 }
 
@@ -346,9 +369,9 @@ const context: Drawing = theme => {
 const history: Drawing = theme => {
   const axis = 410
   const top = 178
-  const place = (month: string) => {
-    const [year = 0, number = 0] = month.split('-').map(Number)
-    return top + ((year - 2022) * 12 + number - 10) * 12.4
+  const place = (date: string) => {
+    const [year = 0, month = 0] = date.split('-').map(Number)
+    return top + ((year - 2022) * 12 + month - 10) * 12.4
   }
   const agents: [string, string, string][] = [
     ['2022-10', 'ReAct', 'think, act, read the result, repeat'],
@@ -366,14 +389,13 @@ const history: Drawing = theme => {
     ['2025-12', 'A neutral home', 'Anthropic donates it to a foundation'],
     ['2026-07', 'No more sessions', 'each request stands on its own']
   ]
-  const day = (month: string) => new Date(`${month}-01`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
   const entry = (y: number, side: -1 | 1, when: string, name: string, note: string, color: string) => {
     const x = axis + side * 26
     const anchor = side < 0 ? 'end' : 'start'
     return (
       `<circle cx="${axis}" cy="${y}" r="6" fill="${color}"/>` +
       line(axis, y, axis + side * 18, y, color, 2) +
-      `<text x="${x}" y="${y + 6}" font-family="IBM Plex Sans Condensed" font-size="18" text-anchor="${anchor}" xml:space="preserve"><tspan font-weight="600" fill="${theme.ink}">${escape(name)}</tspan><tspan fill="${color}">  ${when}</tspan></text>` +
+      `<text x="${x}" y="${y + 6}" font-family="IBM Plex Sans Condensed" font-size="18" text-anchor="${anchor}" xml:space="preserve"><tspan font-weight="600" fill="${theme.ink}">${escape(say(name, theme))}</tspan><tspan fill="${color}">  ${when}</tspan></text>` +
       text(x, y + 27, note, theme, { size: 16, color: theme.muted, anchor })
     )
   }
@@ -386,9 +408,9 @@ const history: Drawing = theme => {
       line(axis, 70, axis, 122, theme.rule, 3) +
       line(axis, 126, axis, 156, theme.rule, 3, '3 6') +
       line(axis, 160, axis, end, theme.rule, 3) +
-      entry(70, 1, 'Jun 2016', 'Language Server Protocol', 'the same idea for code editors', theme.server) +
-      agents.map(([month, name, note]) => entry(place(month), -1, day(month), name, note, theme.client)).join('') +
-      protocol.map(([month, name, note]) => entry(place(month), 1, day(month), name, note, theme.server)).join('')
+      entry(70, 1, month('2016-06', theme), 'Language Server Protocol', 'the same idea for code editors', theme.server) +
+      agents.map(([date, name, note]) => entry(place(date), -1, month(date, theme), name, note, theme.client)).join('') +
+      protocol.map(([date, name, note]) => entry(place(date), 1, month(date, theme), name, note, theme.server)).join('')
   }
 }
 
@@ -547,15 +569,22 @@ const drawings: Record<string, Drawing> = {
   approval: await transcript('approval.txt', 'npm run ask -- --write \'Use add_note to save a note titled "Reading list" with the body "Start with ReAct, then MCPTox."\'')
 }
 
+const translated = ['cover', 'steps', 'connectors', 'handshake', 'conversation', 'context', 'history', 'studies', 'attack', 'sessions']
+
+async function save(name: string, draw: Drawing, theme: Theme) {
+  const { height, body } = draw(theme)
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 ${width + 8} ${height + 8}" width="${width + 8}" height="${height + 8}">${body}</svg>`
+  await writeFile(join(root, 'docs', 'images', `${name}.png`), new Resvg(svg, { fitTo: { mode: 'zoom', value: 2 }, font }).render().asPng())
+}
+
 await mkdir(join(root, 'docs', 'images'), { recursive: true })
 for (const [name, draw] of Object.entries(drawings)) {
   for (const [mode, theme] of Object.entries(themes)) {
-    const { height, body } = draw(theme)
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 ${width + 8} ${height + 8}" width="${width + 8}" height="${height + 8}">${body}</svg>`
-    const image = new Resvg(svg, {
-      fitTo: { mode: 'zoom', value: 2 },
-      font: { loadSystemFonts: false, fontFiles: fonts.map(file => join(import.meta.dirname, 'fonts', file)) }
-    })
-    await writeFile(join(root, 'docs', 'images', `${name}-${mode}.png`), image.render().asPng())
+    await save(`${name}-${mode}`, draw, theme)
+    if (translated.includes(name)) await save(`${name}-pt-${mode}`, draw, { ...theme, words: portuguese })
   }
 }
+
+const night = themes.dark as Theme
+const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640">${block(0, 0, 1280, 640, night.paper)}<g transform="translate(80 183) scale(1.366)">${cover(night).body}</g></svg>`
+await writeFile(join(root, 'docs', 'images', 'social.png'), new Resvg(card, { font }).render().asPng())
