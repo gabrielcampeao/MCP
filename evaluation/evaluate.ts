@@ -87,14 +87,15 @@ async function withMeaning(folder: string) {
 checkModel()
 const name = process.argv[2] ?? 'notes'
 const alone = direct('Answer in one or two sentences. If you do not know the answer, say that you do not know.')
-const folder = name === 'docs' ? join(import.meta.dirname, 'data', 'docs') : join(root, 'notes')
+const official = name.startsWith('docs')
+const folder = official ? join(import.meta.dirname, 'data', 'docs') : join(root, 'notes')
 const questions: Question[] = JSON.parse(await readFile(join(import.meta.dirname, name, 'questions.json'), 'utf8'))
 const plain = await connect(folder)
 const clients = [plain]
 const ways: Record<string, Way> = { alone }
 const pairs: [string, string][] = []
 
-if (name === 'docs') {
+if (official) {
   const { client, way } = await withMeaning(folder)
   clients.push(client)
   Object.assign(ways, { words: throughServer(plain), both: way })

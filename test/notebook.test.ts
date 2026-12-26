@@ -134,6 +134,58 @@ test('a heading nested under the same heading is returned once', async () => {
   assert.equal(section.split('inner').length, 2)
 })
 
+test('a section is found by the title of its note and shows it', async () => {
+  await writeFile(join(root, 'zoo.md'), '---\nsidebar: Zoo\ntitle: "Walrus care"\n---\n\n## Meals\n\nFish, twice a day.\n')
+  const [{ hits: [best] }, titles] = [await notebook.search('walrus fish'), await notebook.list()]
+  await rm(join(root, 'zoo.md'))
+  assert.equal(best?.heading, 'Meals')
+  assert.equal(best?.text, 'Walrus care\n\n## Meals\n\nFish, twice a day.')
+  assert.equal(titles.find(note => note.name === 'zoo.md')?.title, 'Walrus care')
+})
+
+test('every piece starts with the title of its note', async () => {
+  await writeFile(join(root, 'auth.md'), `# Auth\n\n${'log in '.repeat(500)}\n\n## Tokens\n\nOAuth gives you one, and Auth is hard.\n`)
+  const { hits } = await notebook.search('auth', 20)
+  await rm(join(root, 'auth.md'))
+  assert.equal(hits.length, 3)
+  for (const { text } of hits) assert.match(text, /^(# )?Auth\n\n/)
+})
+
+test('a title that is empty or starts on the next line gives way to the first heading', async () => {
+  for (const title of ['""', '>-\n  On two\n  lines', '|\n  On two\n  lines']) {
+    await writeFile(join(root, 'odd.md'), `---\ntitle: ${title}\n---\n\n# Odd\n\nText.\n`)
+    assert.equal((await notebook.list()).find(({ name }) => name === 'odd.md')?.title, 'Odd')
+  }
+  await rm(join(root, 'odd.md'))
+})
+
+test('a huge heading is shortened and can still be read', async () => {
+  await writeFile(join(root, 'huge.md'), `# ${'walrus '.repeat(10_000)}\n\n${'Tusks. '.repeat(500)}\n`)
+  const { hits } = await notebook.search('walrus', 50)
+  const [{ heading = '' } = {}] = hits
+  const text = await notebook.read('huge.md', heading)
+  await rm(join(root, 'huge.md'))
+  assert.ok(hits.length > 10 && hits.every(hit => hit.heading.length <= 200 && hit.text.length < 2_500))
+  assert.match(text, /Tusks\.$/)
+})
+
+test('a huge title is not copied whole into every section', async () => {
+  let size = 0
+  const meaning = { learn: async (texts: string[]) => void (size = texts.join('').length), similar: async () => [] }
+  await writeFile(join(root, 'huge.md'), `# ${'walrus '.repeat(3_000)}\n\n${'## Tusk\n\nSharp.\n\n'.repeat(1_000)}`)
+  await (await openNotebook(root, { meaning })).prepare()
+  await rm(join(root, 'huge.md'))
+  assert.ok(size > 100_000 && size < 500_000)
+})
+
+test('what a person cannot see does not reach the model', async () => {
+  await writeFile(join(root, 'ghost.md'), '# Gh\u200bost\n\nPlain text.\u{e0073}\u{e0065}\u{e006e}\u{e0064}\n')
+  const [text, { hits: [hit] }] = [await notebook.read('ghost.md'), await notebook.search('ghost')]
+  await rm(join(root, 'ghost.md'))
+  assert.equal(text, '# Ghost\n\nPlain text.')
+  assert.equal(hit?.text, text)
+})
+
 test('search respects the limit', async () => {
   assert.equal((await notebook.search('the a host process message', 1)).hits.length, 1)
 })
@@ -175,7 +227,7 @@ test('an error does not tell where the folder is', async () => {
   const lost = await mkdtemp(join(tmpdir(), 'lost-'))
   const notebook = await openNotebook(lost)
   await rm(lost, { recursive: true })
-  for (const work of [notebook.list(), notebook.search('x'), notebook.read('x.md'), notebook.add('x', 'y')]) {
+  for (const work of [() => notebook.list(), () => notebook.search('x'), () => notebook.read('x.md'), () => notebook.add('x', 'y')]) {
     await assert.rejects(work, error => /ENOENT/.test(String(error)) && !String(error).includes('lost-'))
   }
 })

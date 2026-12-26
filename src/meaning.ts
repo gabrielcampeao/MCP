@@ -11,11 +11,9 @@ export type Meaning = {
 type Options = { url: string; model: string; key?: string; prefix?: string; cache?: string }
 type Reply = { data?: { index: number; embedding: number[] }[] }
 
-const partPattern = /[\s\S]{1,2000}(?!\S)|\S{2000}/gu
-const partsPerRequest = 16
+const textsPerRequest = 16
 const requestTimeout = 120_000
 
-const parts = (text: string) => text.match(partPattern) ?? []
 const digest = (text: string) => createHash('sha256').update(text).digest('hex')
 
 function normalize(values: number[]) {
@@ -94,15 +92,15 @@ export function openMeaning({ url, model, key, prefix = '', cache = join(process
 
   async function learnMissing(texts: string[], size?: number) {
     const missing = new Map<string, string>()
-    for (const part of texts.flatMap(parts)) {
-      const id = digest(part)
+    for (const text of texts) {
+      const id = digest(text)
       const vector = known.get(id)
-      if (!vector || (size && vector.length !== size)) missing.set(id, part)
+      if (!vector || (size && vector.length !== size)) missing.set(id, text)
     }
     const waiting = [...missing]
-    for (let start = 0; start < waiting.length; start += partsPerRequest) {
-      const batch = waiting.slice(start, start + partsPerRequest)
-      const vectors = await embed(batch.map(([, part]) => part))
+    for (let start = 0; start < waiting.length; start += textsPerRequest) {
+      const batch = waiting.slice(start, start + textsPerRequest)
+      const vectors = await embed(batch.map(([, text]) => text))
       await save(batch.map(([id], index) => {
         const vector = vectors[index] ?? new Float32Array()
         known.set(id, vector)
@@ -122,7 +120,7 @@ export function openMeaning({ url, model, key, prefix = '', cache = join(process
     async similar(query, texts) {
       const [wanted = new Float32Array()] = await embed([prefix + query])
       await learn(texts, wanted.length)
-      return texts.map(text => Math.max(0, ...parts(text).map(part => dot(wanted, known.get(digest(part)) ?? new Float32Array()))))
+      return texts.map(text => Math.max(0, dot(wanted, known.get(digest(text)) ?? new Float32Array())))
     }
   }
 }

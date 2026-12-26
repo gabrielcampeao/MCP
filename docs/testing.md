@@ -7,9 +7,9 @@ npm test
 npm run check
 ```
 
-The tests start the real server as a separate process and talk to it over stdio and HTTP, with the current protocol and the older one. One test uses a small local server that returns broken answers, to check what the host says when a model fails. Nothing else is simulated.
+The tests start the real server as a separate process and talk to it over stdio and HTTP, with the current protocol and the older one. Two kinds of model are played by a small local server in some tests: one that breaks, to check what the host says, and an embedding model with known answers, to check the search. Nothing else is simulated.
 
-Three tests need a model. They run when `MODEL_URL` and `MODEL_NAME` are set and are skipped otherwise.
+Four tests need a real model and are skipped without one. Three run when `MODEL_URL` and `MODEL_NAME` are set, and one when `EMBED_URL` and `EMBED_MODEL` are.
 
 ## Evaluation
 
@@ -42,7 +42,7 @@ How far to trust this:
 
 ## Evaluation on the official documentation
 
-The first evaluation has a weak point: I wrote the notes, and seven small notes fit in one prompt. The second one uses text that I did not write and that does not fit, the official MCP documentation at commit `c33716f`. That is 116 pages and 1.6 million characters, without the generated schema page.
+The first evaluation has a weak point: I wrote the notes, and seven small notes fit in one prompt. This one uses text that I did not write and that does not fit, the official MCP documentation at commit `c33716f`. That is 116 pages and 1.6 million characters, without the generated schema page.
 
 Rules, written before the first run:
 
@@ -51,7 +51,57 @@ Rules, written before the first run:
 - The marking code is the one of the first evaluation, plus the Portuguese ways of saying "the notes do not say". A run that breaks, for example because the text no longer fits in the model, counts as failed and not as right.
 - Each question runs once, at temperature 0. The result is published whatever it says. If I change a question, a rule or the search after the first run, this page will say so.
 
-The search is also measured alone, without a model that answers, on two public collections where people judged which texts are relevant: SciFact and NFCorpus, both from the BEIR benchmark. The measure is nDCG at 10, which rewards the right text near the top.
+### First run
+
+| Way | Same words, of 24 | Other words, of 24 | Portuguese, of 24 | Not in the text, of 12 | Right, of 84 | 95% interval |
+| --- | --- | --- | --- | --- | --- | --- |
+| Alone | 2 | 1 | 1 | 9 | 13 | 9 to 25% |
+| Search by words | 22 | 4 | 5 | 12 | 43 | 41 to 62% |
+| Search by words and meaning | 19 | 3 | 8 | 12 | 42 | 40 to 60% |
+
+The search by words helped a lot when the question used the words of the documentation, and very little when it did not. Adding meaning did not help: it won 5 questions and lost 6 (p = 1). The run used the code of commit `8e97a29`, and every answer is in [the results](../evaluation/docs/results.json).
+
+I read all 252 answers. The rules accepted four that are wrong, because the expected word is there but the answer says something else: question 13 of the model alone, question 47 with the search by words, and question 72 with either search. By hand the totals are 12, 41 and 41.
+
+### What I changed after the first run
+
+Adding meaning should have helped at least the questions in other words, so I looked at the search itself. Three things were wrong:
+
+- The server joined the two lists by the position of each section. That way a section that is first on only one list scores less than one that is thirtieth on both, so the noise of the search by words pushed good results out. Now it adds the two scores, 20% words and 80% meaning.
+- The server cut each section at 700 characters, and sometimes the answer was after the cut. Now the server returns whole pieces of up to 2,000 characters.
+- Some sections do not say what they are about. "Delivery modes" never names MCP Events. Now each piece starts with the title of its note, as in [DPR](https://arxiv.org/abs/2004.04906).
+
+The weight comes from [Bruch and others](https://arxiv.org/abs/2210.11934), where a sum with that weight beat joining by position on nine collections. The scale is mine. The paper divides the score of the words by the highest one it found, so a question whose words appear almost nowhere still gives some text full marks. I divide it by the highest score the question could reach. [The search alone](#the-search-alone) compares the two.
+
+I found these faults with the questions of the first run, so those questions can no longer tell how good the search is. That takes new ones.
+
+### Second run
+
+Rules, written before the run:
+
+- 24 new facts, asked in the same three ways, and 12 new questions with no answer.
+- A draw chose the sections. I took the 1,081 sections with at least 300 characters of prose that the first run did not use, sorted them by the SHA-256 of `fieldnotes round 2`, a space and their text, and kept one for each page. The facts come from the first 24 that have one I can check. I skipped four on the way: in one the question would give the answer away, in one the check would be too loose, in one the answer is a single letter, and one has no fact to check.
+- The marking code is the same. It was too generous in the first run, so this time I publish two counts: the one of the rules and the one of my reading.
+- After this run I do not change the search, whatever the result.
+
+### The search alone
+
+The search is also measured without a model that answers, in five ways: words, meaning, joined by position, the sum as in the paper, and the sum as in this server.
+
+- On the questions about the documentation, the measure is how often a piece with the answer is among the first five.
+- Two public collections have texts that people judged as relevant or not: SciFact and NFCorpus, both from the [BEIR benchmark](https://arxiv.org/abs/2104.08663). There the measure is nDCG at 10, which rewards the right text near the top. Both are among the nine collections of the paper the weight comes from, so they do not test the weight blindly.
+
+### How to repeat it
+
+```bash
+node evaluation/fetch.ts
+npm run evaluate -- docs-2
+node evaluation/search.ts
+```
+
+The first command downloads about 16 MB: the documentation at that commit and the two collections. The other two need the variables of the [search by meaning](use-it.md#search-by-meaning), and the evaluation also needs `MODEL_URL` and `MODEL_NAME`.
+
+I used llama.cpp on a GTX 1050 Ti, a card with 4 GB. Qwen3 4B ran in 4 bits (Q4_K_M) with a window of 12,288 tokens and its cache in 8 bits, and Qwen3 Embedding 0.6B in 8 bits (Q8_0). The two do not fit on the card together, so the embedding model ran on the processor while the other one answered.
 
 ## Conformance
 

@@ -9,7 +9,7 @@ if (!file || separator !== '--' || !command) {
 }
 
 const started = performance.now()
-const log = createWriteStream(file)
+const log = createWriteStream(file, { mode: 0o600 })
 log.on('error', error => {
   console.error(`Cannot write the log: ${error.message}`)
   process.exit(1)

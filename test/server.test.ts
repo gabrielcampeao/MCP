@@ -30,9 +30,9 @@ before(async () => {
 
 after(() => Promise.all([rm(folder, { recursive: true, force: true }), rm(outside, { force: true })]))
 
-async function open(options: ClientOptions, flags: string[] = []) {
+async function open(options: ClientOptions, flags: string[] = [], env: Record<string, string> = {}) {
   const client = new Client(identity, options)
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: [main, '--notes', folder, ...flags], stderr: 'ignore' }))
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [main, '--notes', folder, ...flags], stderr: 'ignore', env }))
   return client
 }
 
@@ -73,7 +73,7 @@ for (const [name, options] of [['2026-07-28', current], ['the older handshake', 
     })
 
     test('rejects arguments that break the schema', async () => {
-      const result = await client.callTool({ name: 'search_notes', arguments: { query: 'a', limit: 500 } })
+      const result = await client.callTool({ name: 'search_notes', arguments: { query: 'a', limit: 11 } })
       assert.equal(result.isError, true)
     })
 
@@ -173,6 +173,17 @@ for (const [name, options] of [['2026-07-28', current], ['the older handshake', 
     })
   })
 }
+
+test('asks for a full question when it searches by meaning, and says when it could only use words', async () => {
+  const [plain, close] = [await open(current), await open(current, [], { EMBED_URL: 'http://127.0.0.1:9/v1', EMBED_MODEL: 'x' })]
+  const describe = async (client: Client) => JSON.stringify((await client.listTools()).tools.find(tool => tool.name === 'search_notes'))
+  const [byWords, byMeaning] = [await describe(plain), await describe(close)]
+  const result = await close.callTool({ name: 'search_notes', arguments: { query: 'child process' } })
+  await Promise.all([plain.close(), close.close()])
+  assert.match(byWords, /Words to look for/)
+  assert.match(byMeaning, /full question/)
+  assert.match(text(result), /child process[\s\S]*words only/)
+})
 
 test('tells a subscribed client that the list of notes changed', async () => {
   let changed = () => {}

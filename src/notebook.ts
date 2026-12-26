@@ -2,11 +2,12 @@ import { readdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { join, relative, resolve, sep } from 'node:path'
 import type { Meaning } from './meaning.ts'
 import { plain } from './plain.ts'
-import { byWords, fold, merge, order, words } from './ranking.ts'
+import { blend, byWords, fold, order, pieces, words } from './ranking.ts'
 
 export type Note = { name: string; title: string }
 export type Hit = { note: string; heading: string; line: number; score: number; text: string }
 export type Notebook = {
+  byMeaning: boolean
   list(): Promise<Note[]>
   read(name: string, heading?: string): Promise<string>
   search(query: string, limit?: number): Promise<{ hits: Hit[]; notice?: string }>
@@ -19,7 +20,7 @@ type Section = { heading: string; level: number; line: number; lines: string[] }
 
 const reservedNames = /^(con|prn|aux|nul|com\d|lpt\d)$/
 
-const clean = (text: string) => text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
+const short = (text: string) => [...text.slice(0, 400)].slice(0, 200).join('')
 
 function split(text: string): Section[] {
   const sections: Section[] = [{ heading: '', level: 0, line: 1, lines: [] }]
@@ -32,7 +33,7 @@ function split(text: string): Section[] {
         if (marker[1].startsWith('~') || !marker[2]?.includes('`')) fence = marker[1]
       } else if (marker[1].startsWith(fence) && !marker[2]?.trim()) fence = ''
     }
-    if (title?.[1] && title[2]) sections.push({ heading: title[2].trimEnd().replace(/(?<!\s)\s+#+$/, ''), level: title[1].length, line: index + 1, lines: [line] })
+    if (title?.[1] && title[2]) sections.push({ heading: short(title[2].trimEnd().replace(/(?<!\s)\s+#+$/, '')), level: title[1].length, line: index + 1, lines: [line] })
     else sections.at(-1)?.lines.push(line)
   }
   return sections.filter(section => section.lines.some(line => line.trim()))
@@ -40,6 +41,12 @@ function split(text: string): Section[] {
 
 const hidePath = ({ code }: NodeJS.ErrnoException): never => {
   throw Object.assign(new Error(`Cannot use the notes folder: ${code}`), { code })
+}
+
+function titleOf(text: string, sections: Section[], name: string) {
+  const [, header = ''] = text.match(/^---\n([\s\S]*?)\n---(?:\n|$)/) ?? []
+  const [, title = ''] = header.match(/^title:[ \t]*(?![>|])(\S.*)$/m) ?? []
+  return short(title.trim().replace(/^(["'])(.*)\1$/, '$2')) || sections.find(section => section.heading)?.heading || name
 }
 
 const hasText = (section: Section) => section.lines.slice(section.level ? 1 : 0).some(line => line.trim())
@@ -68,7 +75,7 @@ export async function openNotebook(folder: string, options: { meaning?: Meaning;
     return found.sort()
   }
 
-  const load = async (name: string) => clean(await readFile(join(root, name), 'utf8').catch(hidePath))
+  const load = async (name: string) => plain(await readFile(join(root, name), 'utf8').catch(hidePath))
   const loadIfThere = (name: string) =>
     load(name).catch(error => {
       if (error.code === 'ENOENT') return ''
@@ -77,12 +84,14 @@ export async function openNotebook(folder: string, options: { meaning?: Meaning;
 
   async function sections() {
     const pages = await Promise.all(
-      (await names()).map(async note =>
-        split(await loadIfThere(note)).filter(hasText).map(section => {
-          const text = section.lines.join('\n').trim()
-          return { note, heading: section.heading, line: section.line, text, terms: words(text) }
-        })
-      )
+      (await names()).map(async note => {
+        const page = await loadIfThere(note)
+        const found = split(page)
+        const title = titleOf(page, found, note)
+        return found.filter(hasText).flatMap(({ heading, line, lines }) =>
+          pieces(lines.join('\n').trim(), title, heading).map(text => ({ note, heading, line, text, terms: words(text) }))
+        )
+      })
     )
     return pages.flat()
   }
@@ -103,9 +112,14 @@ export async function openNotebook(folder: string, options: { meaning?: Meaning;
   }
 
   return {
+    byMeaning: Boolean(meaning),
+
     async list() {
       return Promise.all(
-        (await names()).map(async name => ({ name, title: split(await loadIfThere(name)).find(section => section.heading)?.heading ?? name }))
+        (await names()).map(async name => {
+          const page = await loadIfThere(name)
+          return { name, title: titleOf(page, split(page), name) }
+        })
       )
     },
 
@@ -115,9 +129,10 @@ export async function openNotebook(folder: string, options: { meaning?: Meaning;
       if (!heading) return text.trim()
       const sections = split(text)
       const parts = sections.flatMap((section, start) => {
-        if (fold(section.heading) !== fold(heading)) return []
-        const length = sections.slice(start + 1).findIndex(next => next.level <= section.level)
-        return sections.slice(start, length < 0 ? undefined : start + 1 + length)
+        if (fold(section.heading) !== fold(short(heading))) return []
+        let end = start + 1
+        while ((sections[end]?.level ?? 0) > section.level) end++
+        return sections.slice(start, end)
       })
       if (!parts.length) throw new Error(`No heading "${heading}" in ${name}`)
       return [...new Set(parts)].map(part => part.lines.join('\n').trim()).join('\n\n')
@@ -136,7 +151,7 @@ export async function openNotebook(folder: string, options: { meaning?: Meaning;
       if (!meaning) return { hits: show(scores) }
       try {
         const near = await soon(meaning.similar(query, entries.map(entry => entry.text)))
-        return { hits: show(merge([scores, near])) }
+        return { hits: show(blend(scores, near)) }
       } catch (error) {
         return { hits: show(scores), notice: `These results match words only. ${(error as Error).message}.` }
       }

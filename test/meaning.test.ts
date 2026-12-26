@@ -83,20 +83,6 @@ test('keeps no text in the cache and survives a damaged line', async () => {
   assert.deepEqual(asked, [['private']])
 })
 
-test('reads a long text in parts and keeps the best one', async () => {
-  const long = `${Array.from({ length: 1_500 }, (_, index) => index).join(' ')} banana`
-  const [score = 0] = await open().similar('banana', [long])
-  assert.ok(asked[1]?.every(part => part.length <= 2_000))
-  assert.equal(asked[1]?.join(''), long)
-  assert.ok(score > 0.99)
-})
-
-test('never cuts an emoji in half', async () => {
-  await open().similar('banana', [`a${'😀'.repeat(3_000)}`])
-  assert.equal(asked[1]?.length, 2)
-  assert.ok(asked[1]?.every(part => part.isWellFormed()))
-})
-
 test('keeps working when the cache cannot be written', async context => {
   const log = context.mock.method(console, 'error', () => {})
   const file = join(cache, 'file')

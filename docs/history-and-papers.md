@@ -79,3 +79,13 @@ The numbers come from the abstract of each paper. [`notes/papers.md`](../notes/p
 | [MCPTox](https://arxiv.org/abs/2508.14925), 2025 | The most vulnerable of 20 agents obeys 72.8% of the poisoned tool descriptions |
 | [MCP-Bench](https://arxiv.org/abs/2508.20453), 2025 | Tests 20 models with 28 live servers and 250 tools |
 | [Tool poisoning in agent frameworks](https://arxiv.org/abs/2611.03555), 2026 | 22.9% of the attacks worked across 12 frameworks and 18 models. Resistance depends on the model, not on the framework |
+
+### The search in this server
+
+| Paper | What it shows |
+| --- | --- |
+| [Reciprocal rank fusion](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf), 2009 | Joining several rankings by position gives better results than any one of them. My first version did this |
+| [Dense passage retrieval](https://arxiv.org/abs/2004.04906), 2020 | A search by meaning finds the right passage in the first 20 more often than BM25, by 9 to 19 points. Each passage goes with the title of its page, as in this server |
+| [BEIR](https://arxiv.org/abs/2104.08663), 2021 | 10 search systems on 18 collections. The search by words, BM25, is hard to beat: the systems that did better cost much more to run |
+| [Fusion functions for hybrid retrieval](https://arxiv.org/abs/2210.11934), 2022 | Adding the scores of the two searches works better than joining them by position. The server does this now |
+| [Qwen3 Embedding](https://arxiv.org/abs/2506.05176), 2025 | The family of the model I used to search by meaning, in three sizes. I used the smallest, with 0.6 billion parameters |
