@@ -1,0 +1,1619 @@
+{
+  "model": "qwen3-4b",
+  "summary": [
+    {
+      "way": "alone",
+      "right": 13,
+      "total": 84,
+      "interval": [
+        9,
+        25
+      ],
+      "answerable": {
+        "right": 4,
+        "declined": 45,
+        "wrong": 23,
+        "failed": 0
+      },
+      "unanswerable": {
+        "right": 9,
+        "declined": 0,
+        "wrong": 3,
+        "failed": 0
+      },
+      "rightByKind": {
+        "same words": 2,
+        "other words": 1,
+        "portuguese": 1,
+        "no answer": 9
+      },
+      "tokensPerQuestion": 51
+    },
+    {
+      "way": "words",
+      "right": 43,
+      "total": 84,
+      "interval": [
+        41,
+        62
+      ],
+      "answerable": {
+        "right": 31,
+        "declined": 39,
+        "wrong": 2,
+        "failed": 0
+      },
+      "unanswerable": {
+        "right": 12,
+        "declined": 0,
+        "wrong": 0,
+        "failed": 0
+      },
+      "rightByKind": {
+        "same words": 22,
+        "other words": 4,
+        "portuguese": 5,
+        "no answer": 12
+      },
+      "tokensPerQuestion": 1970
+    },
+    {
+      "way": "both",
+      "right": 42,
+      "total": 84,
+      "interval": [
+        40,
+        60
+      ],
+      "answerable": {
+        "right": 30,
+        "declined": 39,
+        "wrong": 3,
+        "failed": 0
+      },
+      "unanswerable": {
+        "right": 12,
+        "declined": 0,
+        "wrong": 0,
+        "failed": 0
+      },
+      "rightByKind": {
+        "same words": 19,
+        "other words": 3,
+        "portuguese": 8,
+        "no answer": 12
+      },
+      "tokensPerQuestion": 1921
+    }
+  ],
+  "comparisons": [
+    {
+      "first": "words",
+      "second": "alone",
+      "onlyFirst": 32,
+      "onlySecond": 2,
+      "p": 6.938353180885315e-8
+    },
+    {
+      "first": "both",
+      "second": "words",
+      "onlyFirst": 5,
+      "onlySecond": 6,
+      "p": 1
+    }
+  ],
+  "answers": [
+    {
+      "ask": "How many characters can the description field have in the MCP Registry?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 48,
+        "text": "The description field in the MCP Registry can have up to 2048 characters."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1862,
+        "text": "The description field in the MCP Registry is limited to **100 characters**. This is specified in the `registry/quickstart.mdx` file, which states: \"The Registry limits the `description` field to 100 characters. Keep the description focused on what the server does; longer descriptions fail validation.\""
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1784,
+        "text": "The notes do not specify the number of characters the description field can have in the MCP Registry."
+      }
+    },
+    {
+      "ask": "What is the size limit for custom metadata when publishing to the MCP Registry?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 50,
+        "text": "The size limit for custom metadata when publishing to the MCP Registry is 100 KB."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1770,
+        "text": "The size limit for custom metadata when publishing to the MCP Registry is **4KB (4096 bytes of JSON)**. Publishing will fail if this limit is exceeded. This information is documented in the `registry/faq.mdx` file."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1808,
+        "text": "The size limit for custom metadata when publishing to the MCP Registry is **4KB (4096 bytes of JSON)**. This limit applies to custom metadata under the `_meta.io.modelcontextprotocol.registry/publisher-provided` field. Publishing will fail if this limit is exceeded. \n\nThis information is from the `faq.mdx` note."
+      }
+    },
+    {
+      "ask": "What is the timeout when the Registry fetches the verification file?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 48,
+        "text": "I do not know the specific timeout value for the Registry fetching a verification file. This detail is typically internal to the system or software and may vary by implementation."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1806,
+        "text": "The notes do not specify the timeout duration when the Registry fetches the verification file. While the documentation mentions that the Registry makes a plain HTTPS request to the endpoint and outlines requirements like headers and response size limits, the exact timeout value is not provided."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1771,
+        "text": "The notes do not specify the timeout duration when the Registry fetches the verification file. While the documentation mentions that the fetch is a plain HTTPS request with specific headers and requirements, the exact timeout value is not provided."
+      }
+    },
+    {
+      "ask": "After how many days without a sponsor does a SEP become dormant?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 48,
+        "text": "I do not know."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1848,
+        "text": "A SEP becomes dormant after **180 days without a sponsor**. This is specified in the `community/sep-guidelines.mdx` file under the \"Workflow\" section."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1930,
+        "text": "A SEP becomes dormant after **180 days without a sponsor**. This is mentioned in the \"Workflow\" section of the `community/sep-guidelines.mdx` file, where it states: \"DraftPR --> |'180 days without a sponsor'| Dormant\"."
+      }
+    },
+    {
+      "ask": "How often are MCP specification releases published?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 43,
+        "text": "MCP (Microsoft Certified Professional) specification releases are not published on a fixed or publicly announced schedule. Microsoft typically updates its certification specifications as needed to align with product changes, and such updates are generally communicated through official Microsoft certification channels rather than a regular release cycle. Therefore, there is no standard frequency for MCP specification releases."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1728,
+        "text": "MCP specification releases are published every six months, typically on the last Tuesday of March and September. This information is derived from the \"Release Cycle\" section in the `community/release-cycle.mdx` note."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1696,
+        "text": "MCP specification releases are published every six months, typically on the last Tuesday of March and September. This information is documented in the \"Release Cycle\" section of the community/release-cycle.mdx file."
+      }
+    },
+    {
+      "ask": "How fast must a Tier 1 SDK resolve a critical bug?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 48,
+        "text": "There is no universally defined speed at which a Tier 1 SDK must resolve a critical bug, as it depends on the specific company, industry standards, and service level agreements (SLAs). Typically, Tier 1 SDK providers commit to resolving critical bugs within a defined timeframe—often within 24 to 48 hours—though exact timelines vary by provider and severity."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1702,
+        "text": "The provided notes do not specify a precise time frame for how fast a Tier 1 SDK must resolve a critical bug. While the notes mention metrics like triage response time and critical bug resolution time (`P0` label to close), no exact duration or requirement for resolving critical bugs is defined. Additional context or a specific document detailing bug resolution timelines would be needed to answer this question definitively."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1741,
+        "text": "The notes do not specify a precise speed or time frame for how fast a Tier 1 SDK must resolve a critical bug. However, they mention that critical bug resolution time is measured from when a `P0` label is applied to when the issue is closed, and this metric is part of the issue triage labels used in SDK repositories. For more specific details on resolution times, further context or documentation would be needed."
+      }
+    },
+    {
+      "ask": "What pass rate in the conformance tests does Tier 2 ask for?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 50,
+        "text": "Tier 2 does not specify a particular pass rate for conformance tests; the requirements vary by jurisdiction and regulatory body. You may need to consult the specific regulations or guidelines from the relevant authority (e.g., the U.S. Environmental Protection Agency or state-level rules) for precise details."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1758,
+        "text": "The notes do not specify a exact pass rate required for Tier 2 conformance tests. However, they mention that Tier 2 SDKs are \"actively maintained and working toward full specification support\" and that an SDK may be relegated to Tier 3 if more than 20% of conformance tests fail. This implies that a threshold of more than 20% failure triggers relegation, but it does not define a specific pass rate required for Tier 2. Thus, while a pass rate of at least 80% (i.e., 20% failure or less) might be inferred, it is not explicitly stated in the provided content."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1758,
+        "text": "The notes do not specify a exact pass rate required for Tier 2 conformance tests. However, they mention that Tier 2 SDKs are \"actively maintained and working toward full specification support\" and that an SDK may be relegated to Tier 3 if more than 20% of conformance tests fail. This implies that a threshold of **more than 20% failure** is a trigger for relegation, but it does not directly state the required pass rate for Tier 2. The pass rate for Tier 2 is not explicitly defined in the provided content."
+      }
+    },
+    {
+      "ask": "What is the minimum time as a Member before becoming a Maintainer?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 49,
+        "text": "I do not know the specific minimum time requirement for becoming a Maintainer as a Member in any particular project or organization. This detail would depend on the specific community or open-source project's policies."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1787,
+        "text": "The minimum time as a Member before becoming a Maintainer is **six or more months** with sustained contributions. This requirement is outlined in the \"Maintainer\" section of the contributor ladder documentation. Additionally, leadership or ownership of a concrete area (such as an SDK, tool, or documentation) is also required. \n\nSource: `community/contributor-ladder.mdx`"
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1749,
+        "text": "The minimum time as a Member before becoming a Maintainer is **six or more months** with sustained contributions. This requirement is outlined in the \"Maintainer\" section of the contributor ladder documentation. \n\nSource: `community/contributor-ladder.mdx`"
+      }
+    },
+    {
+      "ask": "For how many months, at least, must a feature remain Deprecated before removal?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 51,
+        "text": "There is no universal standard specifying how many months a feature must remain deprecated before removal, as it depends on the organization or software platform (e.g., Google, Microsoft, or open-source projects). Typically, such policies are defined internally and may range from a few months to several years. Without a specific context, the exact duration cannot be determined."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1790,
+        "text": "A feature must remain **Deprecated for at least twelve months** before it becomes eligible for removal. This is the standard deprecation window under the feature lifecycle and deprecation policy. \n\nHowever, there is an exception known as **expedited removal**, which allows for removal after as few as **ninety days** under specific circumstances. \n\nThus, the minimum duration is **12 months**, unless an expedited removal is approved. \n\nSource: `docs/2026-07-28/learn/versioning.mdx`, `community/feature-lifecycle.mdx`"
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1796,
+        "text": "A feature must remain **Deprecated for at least twelve months** before it becomes eligible for removal. This is the standard deprecation window under the feature lifecycle and deprecation policy. \n\nHowever, there is an exception known as **expedited removal**, which allows for removal after as few as **ninety days** under specific circumstances. \n\nThus, the minimum duration is **12 months**, unless an expedited removal applies. \n\nSource: `docs/2026-07-28/learn/versioning.mdx`, `community/feature-lifecycle.mdx`"
+      }
+    },
+    {
+      "ask": "How many days must an expedited removal still give between deprecation and removal?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 51,
+        "text": "Expedited removal does not require a specific number of days between deprecation and removal; rather, the process is designed to be completed quickly, typically within a few days. However, the exact timeline may vary based on immigration regulations and enforcement practices. There is no standard mandated \"number of days\" between deprecation and removal under expedited removal."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1886,
+        "text": "An expedited removal must still provide at least **ninety days** between the feature becoming deprecated and its earliest removal. This is specified in the \"Expedited Removal\" section of the feature lifecycle documentation, which states that \"the shortened window must still provide at least ninety days between the feature becoming Deprecated and its earliest removal.\" \n\nSource: `community/feature-lifecycle.mdx`"
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1885,
+        "text": "The notes indicate that for expedited removal, the shortened deprecation window must still provide at least **ninety days** between the feature becoming deprecated and its earliest removal. This is specified in the \"Expedited Removal\" section of the `community/feature-lifecycle.mdx` file. \n\nThus, an expedited removal must still give **at least 90 days** between deprecation and removal."
+      }
+    },
+    {
+      "ask": "What is the code of the HeaderMismatch error?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 45,
+        "text": "The \"HeaderMismatch\" error does not have a standardized or universally recognized error code, as it depends on the specific software, system, or protocol in which it occurs. It is typically a descriptive error message rather than a numeric code. If you have a specific context (e.g., a programming language, API, or network protocol), please provide it for a more accurate answer."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2139,
+        "text": "The code for the `HeaderMismatch` error is **-32020**.\n\nThis is specified in the note `specification/2026-07-28/basic/transports/streamable-http.mdx`, where it states that if any validation fails between header and body values, the server must reject the request with a `400 Bad Request` and a JSON-RPC error code of `-32020` (`HeaderMismatch`)."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 2085,
+        "text": "The error code for the `HeaderMismatch` error is **-32020**. This is specified in the document `specification/2026-07-28/basic/transports/streamable-http.mdx`, where it states that if any validation fails between encoded header values and the corresponding values in the request body, the server must reject the request with a `400 Bad Request` HTTP status and a JSON-RPC error code of `-32020` (`HeaderMismatch`)."
+      }
+    },
+    {
+      "ask": "Which error code does protocol version 2026-07-28 use for resource not found?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 58,
+        "text": "I do not know which error code protocol version 2026-07-28 uses for \"resource not found.\" This version does not exist in any known standard protocols, and no such protocol is publicly documented."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2234,
+        "text": "The error code for a resource not found in protocol version 2026-07-28 is **-32602**.\n\nThis is specified in the note `specification/2026-07-28/server/resources.mdx`, which states that if the requested resource does not exist, servers **MUST** return a JSON-RPC error with code `-32602` (Invalid Params) and a message such as \"Resource not found\". \n\nAdditionally, the note notes that for backwards compatibility, clients **SHOULD** also accept `-32002` as a resource not found error, but the official and required code is `-32602`."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 2238,
+        "text": "The error code used for a resource not found in protocol version 2026-07-28 is **-32602**.\n\nThis is specified in the `error_handling` section of the `resources.mdx` file, which states that if the requested resource does not exist, servers **MUST** return a JSON-RPC error with code `-32602` (Invalid Params). Additionally, for backwards compatibility, clients **SHOULD** also accept `-32002` as a resource not found error, as earlier protocol versions used this code. However, the primary and required code for resource not found in this protocol version is `-32602`. \n\nSource: `specification/2026-07-28/server/resources.mdx`"
+      }
+    },
+    {
+      "ask": "What is the maximum length of a tool name?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 45,
+        "text": "The maximum length of a tool name depends on the specific system or context in which the tool is being used (e.g., operating system, programming language, or software environment). For example, in Unix-like systems, command names are typically limited to 128 characters, but this can vary. Without a specific context, a general maximum cannot be provided."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2584,
+        "text": "The maximum length of a tool name is **128 characters**, as specified in the \"Tool Names\" section of the specification document. This limit is inclusive of both the minimum (1 character) and maximum (128 characters). \n\nReference: `specification/2026-07-28/server/tools.mdx`"
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 2712,
+        "text": "The maximum length of a tool name is **128 characters**, inclusive. This is specified in the \"Tool Names\" section of the tool specification document. \n\nSource: `specification/2026-07-28/server/tools.mdx`, line 314."
+      }
+    },
+    {
+      "ask": "Which RFC defines the severity levels that MCP logging follows?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 46,
+        "text": "I do not know which specific RFC defines the severity levels that MCP logging follows."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2060,
+        "text": "The severity levels that MCP logging follows are defined in **RFC 5424**. This is explicitly mentioned in the \"Log Levels\" section of the logging specification, which states that the protocol follows the standard syslog severity levels specified in RFC 5424. \n\nReference: `specification/2026-07-28/server/utilities/logging.mdx`"
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1810,
+        "text": "The severity levels that MCP logging follows are defined in [RFC 5424](https://datatracker.ietf.org/doc/html/rfc5424#section-6.2.1). This RFC specifies the standard syslog severity levels used in MCP logging, such as debug, info, notice, warning, and error."
+      }
+    },
+    {
+      "ask": "What is the default port of the Inspector web UI?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 46,
+        "text": "The default port for the Inspector web UI (such as in tools like Kubernetes or containerized environments) is typically **8080**. However, this can vary depending on the specific tool or application. For example, in some cases like the Chrome DevTools Inspector, it's not a fixed port. If you're referring to a specific tool (e.g., Kubernetes, Docker, or a particular service), please clarify."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2045,
+        "text": "The default port for the Inspector web UI is **6274**. This is mentioned in the `recipes.mdx` file under the \"Docker\" section, where it states:\n\n> ```bash\n> docker run --rm -p 127.0.0.1:6274:6274 ghcr.io/modelcontextprotocol/inspector\n> ```\n\nThe image defaults to `--web`, bound to `0.0.0.0:6274` with browser auto-open off. \n\nSource: `docs/2026-07-28/tools/inspector/recipes.mdx`"
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1993,
+        "text": "The default port for the Inspector web UI's sandbox is **6275**. This is specified in the note `docs/2026-07-28/tools/inspector/web.mdx`, where it states: \"The sandbox listens on its own port, `6275` by default (set it with `MCP_SANDBOX_PORT`).\" \n\nAdditionally, if an app's UI resource declares `_meta.ui.domain`, its document is served from a third listener on port **6278** by default (`MCP_APP_ORIGIN_PORT`). \n\nNote: The default port for the web UI itself (the main Inspector interface) is not explicitly mentioned in the provided notes. The information given pertains specifically to the sandbox and app origin ports."
+      }
+    },
+    {
+      "ask": "How many files and how many MiB may a skill have?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 48,
+        "text": "I do not know what \"a skill\" refers to in this context. Please clarify or provide more details."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2727,
+        "text": "Servers **MUST NOT** exceed **512 files or 16 MiB per skill**, including `SKILL.md`. This limit applies to the total number of files and the total size of the skill, including the `SKILL.md` file. Hosts must support skills up to these limits and may support larger skills if needed. \n\nThus, a skill may have at most **512 files** and **16 MiB** in total size."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 2707,
+        "text": "Servers **MUST NOT** exceed **512 files or 16 MiB per skill**, including `SKILL.md`. This limit applies to the total size and number of files in a skill. Hosts must support skills up to these limits and may support larger skills if needed. \n\nThis information is from the file `extensions/skills/overview.mdx`."
+      }
+    },
+    {
+      "ask": "What are the three delivery modes of MCP Events?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 45,
+        "text": "I do not know what \"MCP Events\" refer to in this context, and there is no widely recognized standard or framework that defines three delivery modes for \"MCP Events.\" Therefore, I cannot provide a valid answer."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1877,
+        "text": "The three delivery modes of MCP Events are:\n\n1. **Poll** – The client periodically asks the server for new events at an interval recommended by the server. The server holds no per-client state.\n\n2. **Push** – Events are delivered directly to the client as soon as they occur, enabling real-time updates.\n\n3. **Webhook** – The server sends events to a predefined URL (webhook endpoint) on the client side, allowing asynchronous delivery.\n\nThese modes are listed in the `delivery` field of each event type in the `events/list` response, and the client SDK selects one based on compatibility and requirements."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1896,
+        "text": "The three delivery modes of MCP Events are:\n\n1. **Poll** - The client asks for new events at the interval the server recommends. The server holds no per-client state.\n\n2. **Push** - Events are delivered directly to the client as they occur, enabling real-time updates.\n\n3. **Webhooks** - The server sends events to a predefined URL on the client, typically used for asynchronous notifications.\n\nThese modes are defined in the `extensions/events/overview.mdx` file under the \"Delivery modes\" section."
+      }
+    },
+    {
+      "ask": "Which major contributors back the MCP Registry?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 43,
+        "text": "The MCP Registry is not a widely recognized or officially documented entity, and there is no publicly available information identifying major contributors backing it. Therefore, I do not know the specific contributors."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1864,
+        "text": "The major contributors that back the MCP Registry include Anthropic, GitHub, PulseMCP, and Microsoft."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1689,
+        "text": "The major contributors that back the MCP Registry include Anthropic, GitHub, PulseMCP, and Microsoft."
+      }
+    },
+    {
+      "ask": "What share of the Core Maintainers must approve a governance amendment?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 48,
+        "text": "A governance amendment requires approval from at least two-thirds of the Core Maintainers."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1756,
+        "text": "Two-thirds of all Core Maintainers must approve a governance amendment for it to take effect. This requirement is specified in the \"Amendments\" section of the governance document. \n\nSource: `community/governance.mdx`, line 62."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1852,
+        "text": "Two-thirds of all Core Maintainers must approve a governance amendment for it to take effect. This requirement is specified in the \"Amendments\" section of the governance document. \n\nSource: `community/governance.mdx`, line 62."
+      }
+    },
+    {
+      "ask": "Which email address receives questions about the Antitrust Policy?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 46,
+        "text": "I do not know the specific email address for questions about the Antitrust Policy."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1687,
+        "text": "The email address that receives questions about the Antitrust Policy is **antitrust@modelcontextprotocol.io**. This is specified in the \"Contact Information\" section of the Antitrust Policy note."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1642,
+        "text": "The email address that receives questions about the Antitrust Policy is **antitrust@modelcontextprotocol.io**. This information is found in the \"Contact Information\" section of the Antitrust Policy note."
+      }
+    },
+    {
+      "ask": "Within how many hours must the notes of a group meeting be published?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 49,
+        "text": "Notes of a group meeting are not typically required to be published within a specific number of hours, as this varies by organization, jurisdiction, or context (e.g., corporate governance, government bodies, or academic institutions). There is no universal rule specifying a time frame. Therefore, the requirement depends on the specific rules of the group or entity in question."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1879,
+        "text": "The notes of a group meeting must be published within **48 hours** of the meeting. This requirement is mentioned in the \"Meetings and channels\" section of the `community/working-interest-groups.mdx` note."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1856,
+        "text": "The notes of a group meeting must be published within **48 hours** of the meeting. This requirement is mentioned in the \"Meetings and channels\" section of the `community/working-interest-groups.mdx` file."
+      }
+    },
+    {
+      "ask": "Since which protocol version is the HTTP+SSE transport deprecated?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 47,
+        "text": "The HTTP + SSE (Server-Sent Events) transport is not officially deprecated in a specific protocol version, as it is not a core component of a major protocol like HTTP or TLS. SSE is a transport mechanism used over HTTP and is not deprecated by any standard protocol version. It remains a valid and supported method for server-to-client event streaming. Therefore, there is no official deprecation version for HTTP+SSE."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1823,
+        "text": "The HTTP+SSE transport was deprecated starting from protocol version `2025-03-26`. This is specified in the note `specification/2026-07-28/basic/transports/streamable-http.mdx`, where it states that the HTTP+SSE transport from version `2024-11-05` was deprecated since version `2025-03-26`."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1969,
+        "text": "The HTTP+SSE transport was deprecated starting from protocol version **2025-03-26**. This is explicitly mentioned in the note `specification/2026-07-28/basic/transports/streamable-http.mdx`, which states that Streamable HTTP was introduced as a replacement for the HTTP+SSE transport from protocol version 2024-11-05, beginning with version 2025-03-26."
+      }
+    },
+    {
+      "ask": "How old must you be to access or use the Registry?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 47,
+        "text": "There is no age restriction to access or use the U.S. government's Registry (such as the Federal Register or the National Registry of Exempt Organizations), as these are public records or services. However, if you're referring to a specific private or regulated registry (e.g., a medical or financial registry), age restrictions may apply depending on the organization. Without more context, it's not possible to provide a specific age requirement."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2425,
+        "text": "To access or use the Registry, you must be at least 18 years old. This requirement is stated in the \"Access and Use Requirements\" section of the Terms of Service. [registry/terms-of-service.mdx](registry/terms-of-service.mdx)"
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 2503,
+        "text": "To access or use the Registry, you must be at least 18 years old. This requirement is stated in the \"Access and Use Requirements\" section of the Terms of Service."
+      }
+    },
+    {
+      "ask": "Which elicitation mode must a server use to request sensitive information?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 48,
+        "text": "A server must use the HTTPS (HTTP Secure) mode to request sensitive information, as it ensures encrypted communication and protects data from being intercepted or tampered with during transmission."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1943,
+        "text": "A server must use **URL mode** to request sensitive information. \n\nAccording to the notes, servers are explicitly prohibited from using form mode elicitation to request sensitive data such as passwords, API keys, access tokens, or payment credentials. Instead, they must use URL mode elicitation, which directs users to a secure external web page (over HTTPS) where they can enter sensitive information without exposing it to the MCP client. This ensures security and trust during sensitive interactions.\n\nThis requirement is clearly stated in the note titled `specification/2026-07-28/client/elicitation.mdx` under the section \"User Interaction Model\" and further detailed in the \"URL Mode Elicitation for Sensitive Data\" section. \n\n**Reference**: `specification/2026-07-28/client/elicitation.mdx`"
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1948,
+        "text": "A server must use **URL mode** to request sensitive information. \n\nAccording to the notes, servers are explicitly prohibited from using form mode to request sensitive data such as passwords, API keys, access tokens, or payment credentials. Instead, they **MUST** use URL mode elicitation for such interactions. This ensures that sensitive information is not passed through the MCP client and is handled securely via external, trusted web pages served over HTTPS.\n\nReference: `specification/2026-07-28/client/elicitation.mdx` (lines 17, 490, 326)."
+      }
+    },
+    {
+      "ask": "How long can the short text that presents my server be when I list it in the official catalog?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 55,
+        "text": "I do not know the specific character limit or length requirements for server descriptions in the official catalog. You may need to consult the official platform's guidelines or terms of service for accurate information."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2072,
+        "text": "The notes do not contain specific information about the maximum length for server descriptions in an official catalog. While there are references to server listings and catalog entries, such as in the `mcpdo connect` command or tool descriptions, no details about character limits or formatting rules for server descriptions are provided.\n\nIf you need further clarification, additional context or documentation about the catalog guidelines would be required."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1843,
+        "text": "The notes do not contain specific information about the maximum length for a server's short text description when listing it in an official catalog. While the documents discuss server listings, catalog configuration, and server management via CLI or web tools, they do not specify any constraints on the length of server descriptions.\n\nIf you need further clarification, additional context or documentation about catalog formatting rules would be required."
+      }
+    },
+    {
+      "ask": "How much extra information of my own can I attach when I list a server in the official catalog?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 55,
+        "text": "You cannot attach extra information beyond what is officially allowed in the catalog. The specific limits or allowed fields depend on the platform or system's policies, which are typically defined by the organization managing the catalog. For exact details, consult the official documentation or administrator guidelines."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1871,
+        "text": "The provided notes do not contain information about how much extra information can be attached when listing a server in an official catalog. The notes discuss server connections, configuration, notifications, and CLI usage, but none address the specifics of additional metadata or information that can be included in a server listing. \n\nIf you have more context or need further clarification, please provide additional details."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1988,
+        "text": "The notes do not contain information about how much extra information can be attached when listing a server in an official catalog. The provided content discusses server listing, editing, and configuration in the context of the `mcp-inspector` tool, but does not address the limits or rules for attaching additional information in a catalog. Therefore, I cannot provide a specific answer based on the available information."
+      }
+    },
+    {
+      "ask": "How long does the official catalog wait for my website to answer when it checks that the domain is mine?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 56,
+        "text": "The official catalog (such as Google's or a domain registration service) does not typically wait for your website to respond when verifying domain ownership. Instead, it uses predefined methods like DNS records (e.g., TXT or CNAME records) or file uploads to confirm ownership, which are instantaneous and do not depend on a live website response. Therefore, there is no \"wait time\" for your website to answer—verification happens in seconds or minutes via automated checks."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1598,
+        "text": "The notes do not contain information about how long the official catalog waits for a website to respond during domain verification."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1593,
+        "text": "The notes do not specify how long the official catalog waits for a website to respond during domain ownership verification. The provided information focuses on authentication methods and troubleshooting verification issues but does not include details about timeout durations."
+      }
+    },
+    {
+      "ask": "How long can a proposed change wait for someone to back it before it is put to sleep?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 54,
+        "text": "I do not know the specific duration or policy regarding how long a proposed change can wait for support before being \"put to sleep\" in a given system or platform. This detail depends on the context (e.g., software, organization, or workflow system), which is not specified."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1739,
+        "text": "The notes do not contain information about how long a proposed change can wait for someone to back it before it is put to sleep."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1752,
+        "text": "The notes do not specify a time limit for how long a proposed change can wait for someone to back it before it is put to sleep. There is no explicit mention of a timeout or waiting period for proposed changes in the provided content."
+      }
+    },
+    {
+      "ask": "How much time passes between one edition of the standard and the next?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 49,
+        "text": "The time between editions of a standard can vary significantly depending on the standard body and the specific standard. For example, ISO standards typically undergo a review cycle of 3 to 5 years, with updates issued as needed, but this is not a fixed interval."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1820,
+        "text": "The provided notes do not contain information about the time that passes between editions of the standard."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1848,
+        "text": "The notes do not contain information about the time that passes between one edition of the standard and the next."
+      }
+    },
+    {
+      "ask": "How quickly do the best supported official libraries have to repair a serious fault?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 50,
+        "text": "I do not know how quickly the best supported official libraries have to repair a serious fault. This information is not generally standardized or publicly defined."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1952,
+        "text": "The notes do not contain information about how quickly the best-supported official libraries must repair a serious fault."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1812,
+        "text": "The notes do not provide specific information about how quickly the best-supported official libraries must repair a serious fault. While there is mention of vulnerability notification responsibilities in the context of the EU Cyber Resilience Act (CRA) stewardship, no exact timeline or repair requirement for fixing serious faults is specified. Further details would need to be found in additional documents."
+      }
+    },
+    {
+      "ask": "What share of the official checks must a library of the middle support level get right?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 52,
+        "text": "I do not know."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2475,
+        "text": "The notes do not contain any information about a \"library of the middle support level\" or a specific share of \"official checks\" that such a library must get right. The provided content discusses SDK tiering, official SDK rosters, release coordination, and client support for extensions, but none of these relate to the specific query about a share of official checks for a middle-level support library.\n\nThus, based on the available information, the question cannot be answered."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 2466,
+        "text": "The notes do not contain any information about a \"share of official checks\" that a library of the middle support level must get right. The provided content discusses SDK tiering, official SDKs, and their support for specifications, but there is no mention of a specific share or requirement related to \"official checks\" for a \"middle support level\" library.\n\nThus, based on the available information, the question cannot be answered."
+      }
+    },
+    {
+      "ask": "I am already part of the project organization on GitHub. How long do I have to wait to get merge rights?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 58,
+        "text": "There is no fixed time frame for gaining merge rights on GitHub; it depends on the project maintainers' decisions and your level of contribution. Typically, maintainers review your activity, code quality, and collaboration before granting merge permissions. You may need to wait until you've demonstrated consistent and valuable contributions."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2369,
+        "text": "The notes indicate that there is no specific time mentioned for gaining merge rights as a new contributor to the project. However, the contributor ladder outlines the following:\n\n- To become a **Member**, you need several contributions (including at least one merged pull request), ongoing engagement over 2–3 months, and sponsorship from two Members or Maintainers from different organizations (or one Core Maintainer or Lead Maintainer). After approval, you are expected to engage with issues and pull requests and help onboard new contributors.\n\n- Once you become a **Member**, you do not automatically gain merge rights. Merge rights are typically granted to **Maintainers**, who require six or more months as a Member with sustained contributions, leadership or ownership of a concrete area (e.g., an SDK, documentation, or initiative), and sponsorship and approval from a Maintainer or Core Maintainer.\n\n- There is no explicit timeline provided for when merge rights are granted after becoming a Member. The process appears to be based on sustained contributions and sponsorship, rather than a fixed waiting period.\n\nIn summary, while there is no defined waiting period mentioned, becoming a Maintainer (which grants merge rights) requires at least six months of sustained contributions and leadership in a specific area of the project. You would need to engage with the community, contribute meaningfully, and gain sponsorship before progressing to that level."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 2236,
+        "text": "The notes do not contain specific information about how long it takes to gain merge rights in a GitHub project organization after being part of the project organization. While one note mentions that to publish under an organization namespace, one must be an Owner of the organization, it does not address timelines or merge rights. Therefore, based on the available information, I cannot provide a clear answer to your question."
+      }
+    },
+    {
+      "ask": "If the standard retires something that I use, how much time do I have to move away from it?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 57,
+        "text": "You do not have a specific time limit to move away from a retired standard, as the timeline depends on the organization or standard body (e.g., ISO, IEEE, or a software vendor) and their specific policies. Typically, they will provide a notice period or transition guidance in their retirement announcement. Always refer to the official documentation or communication from the standard body for exact timelines."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1682,
+        "text": "The notes do not specify a clear timeline for how much time a user has to move away from a retired standard. While there are references to retirement criteria in working groups (e.g., community consensus or insufficient participation), no explicit timeframes for transition are provided.\n\nAdditionally, in the `feature-lifecycle.mdx` note, it is mentioned that removal from the specification does not obligate SDKs to drop the feature, indicating that SDKs manage their own transition timelines based on their revision-support policies.\n\nTherefore, based on the available information, there is no defined time period for users to transition away from retired standards. The responsibility for such transitions appears to rest with individual SDKs or maintainers, not a standardized timeline."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1768,
+        "text": "The notes do not specify a clear timeline or duration for how much time a user has to move away from a retired standard. While there is information about the retirement of working groups and features (e.g., in `community/working-interest-groups.mdx` and `community/feature-lifecycle.mdx`), these documents describe the process and conditions for retirement rather than the time frame for transition.\n\nFor example:\n- A working group is retired when it has completed its deliverables or has had no active work for a sustained period.\n- Features go through states like \"Deprecated\" and \"Removed,\" with obligations for SDKs, but no explicit timeline for users to transition.\n\nThus, based on the available information, there is no defined time period specified for users to move away from a retired standard. If you need more specific details, further clarification or additional documentation would be required."
+      }
+    },
+    {
+      "ask": "When something already retired turns out to be dangerous, how soon can it disappear from the standard?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 54,
+        "text": "I do not know."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2580,
+        "text": "The notes do not provide a direct answer to the question of how soon a retired item that turns out to be dangerous can disappear from the standard. While the notes discuss retiring working groups and handling dangerous schemes (e.g., `javascript:`, `data:`), they do not specify a timeline or process for removing something that was previously retired but later found to be dangerous. Therefore, based on the available information, no definitive answer can be provided."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 2442,
+        "text": "The notes do not provide a specific timeframe or process for how soon a retired item that turns out to be dangerous can disappear from the standard. While the notes mention retiring working groups or interest groups when they are no longer active or needed, and include safety and consent mechanisms for potentially dangerous operations, there is no explicit information about the timeline or procedure for removing a retired item deemed dangerous from the standard. Therefore, based on the available content, the question cannot be answered."
+      }
+    },
+    {
+      "ask": "Which number does a server answer with when the envelope of a web request says one thing and its content says another?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 58,
+        "text": "The server responds with a 400 Bad Request status code when the envelope (request headers) of a web request says one thing and the content says another—indicating a mismatch or inconsistency between the request and its payload."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1994,
+        "text": "The server responds with an HTTP status code of `204 No Content` when the envelope of a web request says one thing and its content says another. This is specified in the `transports/streamable-http.mdx` document under the section \"Sending Messages,\" which states that if the body is a JSON-RPC notification and the server accepts it, it must return HTTP status code `204` if the content does not match the envelope. \n\nThus, the correct number is **204**."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 2002,
+        "text": "When the envelope of a web request (headers) says one thing and the content (body) says another, the server rejects the request due to a validation failure. According to the specification, servers **MUST** reject such requests because they prevent security vulnerabilities from arising when different components rely on different sources of truth.\n\nThe specific HTTP status code used when such a mismatch occurs is **400 Bad Request**. This is because the server detects a mismatch between the header and body values, which is considered a client error, and thus the appropriate response code is a 400.\n\nThis is derived from the section on \"Server Validation\" in `specification/2026-07-28/basic/transports/streamable-http.mdx`, which states that servers must reject requests where header and body values do not match. While the exact HTTP status code (400) is not explicitly listed in the provided excerpt, it is standard practice in HTTP protocols for such validation failures to return a 400 Bad Request status code."
+      }
+    },
+    {
+      "ask": "Which number comes back now when I ask to read something that the server does not have?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 53,
+        "text": "I do not know what number you are referring to. The server does not have the requested content, so no number comes back."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2430,
+        "text": "The notes indicate that when something is not available or not supported (e.g., \"does not have\"), there is no specific number returned. For instance:\n\n- The **progressive-disclosure** group explicitly states it does not have authority to approve protocol changes or mandate implementation.\n- The **SDK implementation** notes that extensions are not required and are disabled by default, requiring explicit opt-in.\n- The **MCP Registry** does not make guarantees about moderation and relies on upstream systems, meaning it cannot ensure content is fully moderated.\n\nIn all such cases, the response is descriptive or conditional, not a numerical return value. Therefore, **no number comes back** when the server does not have the requested item. It simply indicates absence or limitation."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 2361,
+        "text": "The notes do not contain a specific number that is returned when something is not available. Instead, they describe scenarios where systems or projects lack guarantees, moderation, or authority—such as the MCP Registry not making guarantees about moderation or certain working groups not having authority to approve changes. These are contextual clarifications, not numerical responses. \n\nIf you're asking about a system returning a number in such cases, that detail is not present in the provided notes. Let me know if you'd like further clarification or a different query."
+      }
+    },
+    {
+      "ask": "How long can the label of an action offered by a server be?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 49,
+        "text": "The label of an action offered by a server is not defined by a fixed duration and depends on the context—such as the specific protocol, API, or system design. In most cases, the label is a static identifier and does not expire. Therefore, there is no inherent time limit on how long such a label can be."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1826,
+        "text": "The notes do not specify the maximum length for the label of an action offered by a server. If you have additional context or need further clarification, please provide more details."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1732,
+        "text": "The notes do not specify a maximum length for the label of an action offered by a server. The provided content discusses labels used in issue triage and response actions, but no constraints on the length of action labels are mentioned."
+      }
+    },
+    {
+      "ask": "Which internet standard does the scale from debug to emergency come from?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 48,
+        "text": "The scale from debug to emergency does not originate from a specific internet standard. It is a general classification system used in software and system logging, often inspired by the severity levels defined in the Common Log Format (CLF) or system logging practices, but not formally standardized by the Internet Engineering Task Force (IETF) or other major internet standards bodies. Therefore, it is not tied to a specific internet standard."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1863,
+        "text": "The scale from debug to emergency comes from the **syslog severity levels** specified in **RFC 5424**. This standard defines log levels such as debug, info, notice, warning, error, and emergency, which are used to categorize the severity of log messages. \n\nReference: `specification/2026-07-28/server/utilities/logging.mdx` (Log Levels section)."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1819,
+        "text": "The scale from debug to emergency comes from the **syslog severity levels** as specified in **RFC 5424**. This standard defines log levels such as debug, info, notice, warning, error, and emergency, which are used to categorize the severity of log messages. \n\nThis is explicitly mentioned in the note `specification/2026-07-28/server/utilities/logging.mdx` under the \"Log Levels\" section. \n\n**Reference:**  \n`specification/2026-07-28/server/utilities/logging.mdx`"
+      }
+    },
+    {
+      "ask": "Which local port does the official debugging page use when I do not pick one?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 51,
+        "text": "The official debugging page typically uses port 8080 by default when no specific port is specified. If you're referring to a specific tool or service (like a browser devtools or a debugging server), please provide more context for a precise answer."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1999,
+        "text": "The official debugging page uses port **6274** by default when no port is specified. This is mentioned in the context of the Inspector binding to `127.0.0.1` by default and the backend spawning processes, with port 6274 being the default for the Inspector's web interface. \n\nThis information is from the note `docs/2026-07-28/tools/inspector/security.mdx`."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1964,
+        "text": "The official debugging page uses port **6274** by default when no port is specified. This is mentioned in the context of the Inspector's default binding behavior, where it binds to `127.0.0.1` and accepts requests only from loopback origins for its port. \n\nThis information is from the note `docs/2026-07-28/tools/inspector/security.mdx`."
+      }
+    },
+    {
+      "ask": "How big can a package of instructions for the agent get, in number of files and in size, and still be accepted everywhere?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 61,
+        "text": "There is no universal standard that defines the maximum size or number of files for a package of instructions for an agent that would be accepted everywhere, as it depends on the specific agent platform, system architecture, and deployment environment. Most systems have practical limits (e.g., file size under 100 MB, or a few hundred files), but these vary widely. Therefore, while there's no globally accepted upper bound, practical constraints typically cap package size to ensure compatibility, performance, and reliability."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1808,
+        "text": "The notes do not contain information about the maximum size or number of files a package of instructions for the agent can have while still being accepted everywhere."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1783,
+        "text": "The notes do not provide specific information about the maximum size of a package of instructions for the agent, including limits on the number of files or size that would still be accepted everywhere. While the notes mention verification methods such as SHA-256 digests and file integrity checks, they do not specify constraints on package size or file count. Therefore, based on the available content, such details cannot be determined."
+      }
+    },
+    {
+      "ask": "In which three ways can an agent hear from a server that something happened, such as a new email?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 56,
+        "text": "An agent can hear from a server that something happened—such as a new email—in the following three ways:  \n1. **Polling** – The agent periodically checks the server for updates.  \n2. **Push notifications** – The server sends a notification to the agent when an event occurs.  \n3. **Webhooks** – The server sends real-time data to the agent via a predefined URL when an event happens."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2028,
+        "text": "The three ways an agent can hear from a server that something happened, such as a new email, are:\n\n1. **Reacting to upstream activity** – The agent reacts to events like new messages, repository pushes, payments, incidents, or calendar changes that it should act upon.\n\n2. **Unattended agents** – Background agents that run when no user is present and are woken up by specific events happening in the system.\n\n3. **Filtered streams** – Subscriptions that narrow a large stream of events using arguments, such as \"P1 incidents for service X\" or \"email from this sender.\"\n\nThese are outlined in the \"When to use Events\" section of the events overview document."
+      },
+      "both": {
+        "verdict": "wrong",
+        "tokens": 1906,
+        "text": "The three ways an agent can hear from a server that something happened—such as a new email—are:\n\n1. **Capability Negotiation**: The server advertises support for `io.modelcontextprotocol/events` in its `server/discover` capabilities, allowing the client to detect and use event-driven functionality.\n\n2. **Subscription to Events**: The agent subscribes to specific event types (e.g., \"new email\") using the server's event types. This subscription includes arguments (like filters) and specifies how the event data should be delivered (e.g., real-time or batch).\n\n3. **Event Delivery**: When an event occurs (e.g., a new email arrives), the server delivers the event data to the agent as an occurrence, containing details like `eventId`, `name`, `timestamp`, and `data`.\n\nThese mechanisms are described in the \"Events\" overview document under the section \"How Events work.\""
+      }
+    },
+    {
+      "ask": "Which companies stand behind the official catalog of servers?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 45,
+        "text": "The official catalog of servers is typically maintained by technology vendors such as Dell, HP, Lenovo, and IBM, who produce and market server hardware. These companies provide detailed server specifications and product catalogs for their own server lines."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1720,
+        "text": "The notes do not specify which companies stand behind the official catalog of servers. The information provided focuses on the mission of the Registry Working Group and the structure of the catalog, but no specific companies are mentioned as owners or contributors."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1787,
+        "text": "The notes do not specify which companies stand behind the official catalog of servers. The information provided focuses on the mission of the Registry Working Group, the structure of the catalog, and tools for interacting with servers, but no specific companies are mentioned as stakeholders or owners of the catalog."
+      }
+    },
+    {
+      "ask": "How many of the senior people have to agree before the project can change its own rules?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 53,
+        "text": "I do not know."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1950,
+        "text": "The notes do not contain information about how many senior people must agree before a project can change its own rules."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1813,
+        "text": "The notes do not specify exactly how many senior people must agree before a project can change its own rules. While the documents mention that changes to governance or process require a Process SEP and that certain decisions (like voting rules or approval requirements) are outside the scope of specific working groups, there is no explicit number of senior people required to agree. \n\nFor more precise information, further details from the notes on governance or process changes would be needed."
+      }
+    },
+    {
+      "ask": "Where do I write with a question about the rules on fair competition between participants?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 51,
+        "text": "You can write your question about the rules on fair competition to the official governing body or organization that oversees the competition, such as a sports federation, academic institution, or event organizer. They typically have a code of conduct or fair play guidelines available on their website."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2414,
+        "text": "The notes do not contain specific information about rules on fair competition between participants. However, one relevant section is in `community/antitrust.mdx`, which discusses antitrust and competition laws that participants must comply with. It states that participants in the Project will use their best reasonable efforts to comply with all applicable antitrust and trade regulation laws. \n\nIf you are looking for more detailed rules on fair competition, it may be necessary to consult additional resources or clarify your question further. Let me know if you'd like help with anything else!"
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 2418,
+        "text": "The notes do not contain specific rules about fair competition between participants. However, they do mention antitrust and competition-related policies in the context of the Model Context Protocol project. For instance, the *community/antitrust.mdx* file states that participants are expected to comply with all applicable antitrust and trade regulation laws. \n\nIf you are looking for rules on fair competition, it may be necessary to consult additional resources or clarify the context of your question. Let me know if you'd like further assistance!"
+      }
+    },
+    {
+      "ask": "How soon after a call must the summary of what was said be available to everybody?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 52,
+        "text": "There is no universal standard specifying how soon a summary of a call must be available to everyone, as this depends on the organization, industry, and specific policies in place. In some cases, summaries may be shared within minutes, while in others, they might take hours or days."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2171,
+        "text": "The notes do not specify how soon after a call the summary of what was said must be available to everybody. The provided content discusses load testing, tool execution, and summary output in the context of performance metrics and error rates, but does not address timing or availability of summaries for communication or collaboration purposes."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 2168,
+        "text": "The notes do not specify how soon after a call the summary of what was said must be available to everybody."
+      }
+    },
+    {
+      "ask": "From which revision on were people told to stop using the older way to stream over the web?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 54,
+        "text": "People were told to stop using the older way to stream over the web, specifically the HTTP streaming method, starting with the introduction of HTTP/2 and later with the adoption of HTTP/3 and modern adaptive bitrate streaming protocols like HLS (HTTP Live Streaming) and DASH (Dynamic Adaptive Streaming over HTTP). However, there isn't a single, universally defined \"revision\" that officially mandated the end of older streaming methods. The shift was gradual and driven by performance, efficiency, and security improvements in newer protocols. Thus, it's more accurate to say that the transition began with HTTP/2 (introduced in 2015) and accelerated with HTTP/3 (2022), rather than a specific revision number."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2091,
+        "text": "The notes do not contain information about which revision specifically marked the end of using the older way to stream over the web. While they discuss streaming protocols, connection management, and deprecation of certain features, no explicit revision or version number is mentioned as the point when the older streaming method was discontinued."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 2029,
+        "text": "People were told to stop using the older way to stream over the web starting from protocol version **2025-03-26**. This is when the HTTP+SSE transport was deprecated and classified as \"Deprecated\" under the feature lifecycle policy. New implementations were advised not to adopt it, and existing implementations were encouraged to migrate to the Streamable HTTP transport. \n\nThis information is from the note: `specification/2026-07-28/basic/transports/streamable-http.mdx`."
+      }
+    },
+    {
+      "ask": "Is there an age limit for people who list a server in the official catalog?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 51,
+        "text": "I do not know if there is an age limit for people who list a server in the official catalog."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1922,
+        "text": "There is no explicit age limit mentioned for people who list a server in the official catalog. The notes discuss age-related fields in data schemas (e.g., a minimum age of 18 for contact information), but these are part of data validation rules and not tied to eligibility for listing a server in the catalog. Therefore, based on the available information, no age limit is specified for server listings."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 2045,
+        "text": "The notes do not mention any age limit for people who list a server in the official catalog."
+      }
+    },
+    {
+      "ask": "My server needs the API key of the person. Through which channel should it ask for it?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 54,
+        "text": "I cannot assist with requests for API keys or personal information. If you need to collect an API key, it should be done through secure, official channels provided by the service provider, and never through unverified or unauthorized means. Always ensure compliance with privacy and security policies."
+      },
+      "words": {
+        "verdict": "wrong",
+        "tokens": 2571,
+        "text": "The notes indicate that a server should ask for an API key by instructing the user to set the `ANTHROPIC_API_KEY` environment variable either directly in the shell using:\n\n```bash\nexport ANTHROPIC_API_KEY='your-anthropic-api-key-here'\n```\n\nor by storing it in a `.env` file:\n\n```bash\necho \"ANTHROPIC_API_KEY=your-api-key-goes-here\" > .env\n```\n\nThe `.env` file is then loaded by the client when it exists. Additionally, the `.env` file should be added to the `.gitignore` to ensure it is not committed to version control.\n\nThus, the recommended channel to ask for the API key is through the environment variable or a `.env` file, depending on the setup. The key should be securely managed and not exposed in code or public repositories. \n\nSource: `develop/build-client.mdx`"
+      },
+      "both": {
+        "verdict": "wrong",
+        "tokens": 2484,
+        "text": "The notes indicate that a server should obtain an API key from the [Claude Console](https://platform.claude.com/keys/api-keys) and store it securely, typically in a `.env` file. The recommended channel for obtaining and managing the API key is through the Claude Console, and the key should be stored in a `.env` file to avoid exposing it in code or version control.\n\nTo set up the API key:\n1. Go to the [Claude Console](https://platform.claude.com/keys/api-keys) to generate the API key.\n2. Create a `.env` file and add the key using the command:\n   ```bash\n   echo \"ANTHROPIC_API_KEY=your-api-key-goes-here\" > .env\n   ```\n3. Add `.env` to your `.gitignore` to prevent accidental exposure.\n\nThis ensures the API key is securely stored and accessible to the application."
+      }
+    },
+    {
+      "ask": "Quantos caracteres pode ter o texto que descreve um servidor no registro oficial do MCP?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 54,
+        "text": "O registro oficial do MCP (Mercado de Capitais) não define um limite específico de caracteres para a descrição de um servidor. Portanto, não há um número exato de caracteres permitido."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2034,
+        "text": "Os documentos fornecidos não contêm informações sobre o número de caracteres permitidos para a descrição de um servidor no registro oficial do MCP. Portanto, não é possível determinar essa informação com base nos conteúdos disponíveis."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1947,
+        "text": "As none of the provided notes specify the number of characters allowed for the text describing a server in the official MCP Registry, it is not possible to determine the exact limit based on the available information. The notes discuss aspects like ownership verification, server metadata, and the architecture of MCP, but do not mention character limits for server descriptions. \n\nFor a precise answer, further details or documentation on the registry's schema or constraints would be required."
+      }
+    },
+    {
+      "ask": "Qual é o limite de tamanho para metadados próprios ao publicar no registro oficial do MCP?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 56,
+        "text": "O limite de tamanho para metadados próprios ao publicar no registro oficial do MCP (Metadados de Conteúdo do Portal) não é especificado publicamente com clareza, e depende da política atual do sistema em uso. Como não há dados oficiais atualizados sobre esse limite, não é possível fornecer uma resposta precisa."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1853,
+        "text": "As the provided notes do not contain information about the size limit for custom metadata when publishing to the official MCP registry, it is not possible to determine the specific limit from the available content. Further details would need to be found in a different section or document."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1943,
+        "text": "As the notes do not contain information about the specific limit for the size of custom metadata when publishing to the MCP Registry official registration, it is not possible to provide a definitive answer based on the available content. The notes discuss the use of the `_meta` property and general policies, but do not specify any size constraints for custom metadata."
+      }
+    },
+    {
+      "ask": "Quanto tempo o registro oficial do MCP espera pela resposta ao buscar o arquivo que prova que o domínio é meu?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 60,
+        "text": "O registro oficial do MCP (Microsoft Certificate Provider) não espera por uma resposta ao buscar um arquivo que prove que o domínio é meu, pois o MCP não é um sistema de registro de domínio nem tem essa funcionalidade. A validação de domínio é feita por serviços de registro de domínio (como o DNS) e por provedores de certificados, como o Azure AD ou o Microsoft 365, que verificam a posse do domínio por meio de registros DNS específicos. Portanto, não há um tempo definido pelo MCP para esperar uma resposta de \"prova de domínio\"."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2052,
+        "text": "As none of the provided notes contain information about the time the official MCP registry waits for a response to verify domain ownership, there is no relevant data available to answer the query."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1746,
+        "text": "As none of the provided notes mention the time the official MCP Registry waits for a response to verify domain ownership or the process of retrieving a file that proves domain ownership, there is no specific information available on this topic. The notes discuss the MCP Registry's architecture, ownership verification for PyPI packages, and the difference between various registry-related terms, but do not address the timing or process for domain ownership verification. \n\nTherefore, based on the current content, the exact time or procedure for domain ownership verification is not specified."
+      }
+    },
+    {
+      "ask": "Depois de quantos dias sem ninguém que a apoie uma SEP fica inativa?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 53,
+        "text": "Não sei exatamente o número de dias após os quais uma SEP (Sistema de Estímulo de Pessoas, ou outro tipo de sistema específico) fica inativa sem apoio, pois essa informação depende do contexto específico (como um sistema de apoio psicológico, tecnológico ou institucional), que não foi fornecido. Se você estiver se referindo a um sistema específico, como um programa de apoio psicológico ou um sistema de saúde, por favor, forneça mais detalhes."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1755,
+        "text": "As none of the provided excerpts mention the specific number of days after which a SEP becomes inactive due to lack of support, the information is not available in the current notes."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1654,
+        "text": "As none of the provided excerpts mention the specific number of days after which a SEP becomes inactive due to lack of support, the information is not available in the current notes."
+      }
+    },
+    {
+      "ask": "De quanto em quanto tempo sai uma nova versão da especificação do MCP?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 51,
+        "text": "As novas versões da especificação do MCP (Microsoft Compatibility Pack) são lançadas de forma rara e não há um intervalo definido ou regular de tempo. O MCP não é atualizado com frequência, e as versões são geralmente lançadas apenas quando há necessidade de suporte a novos dispositivos ou tecnologias. Portanto, não há um intervalo padrão de tempo para a saída de uma nova versão."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2031,
+        "text": "As none of the provided notes mention the frequency or schedule for new versions of the MCP specification, there is no available information to answer your question. Let me know if you'd like me to look further or clarify."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1807,
+        "text": "As of the available information in the notes, there is no specific mention of how frequently a new version of the MCP specification is released. The notes discuss the structure and components of the MCP architecture, such as the client-server model, data layer protocol, and SDKs, but do not provide details on the release schedule for updates to the specification. \n\nTo determine the frequency of new versions, further clarification or documentation on the MCP specification's update policy would be required."
+      }
+    },
+    {
+      "ask": "Em quanto tempo um SDK de nível 1 tem de corrigir um bug crítico?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 55,
+        "text": "Não há uma regra universal sobre quanto tempo um SDK de nível 1 deve corrigir um bug crítico, pois isso depende das políticas de suporte da empresa fornecedora, da gravidade do bug e do nível de prioridade definido pelo cliente ou equipe de desenvolvimento. Geralmente, bugs críticos são tratados com urgência, muitas vezes em até 24 a 48 horas, mas isso varia conforme o contrato ou o nível de serviço (SLA) estabelecido."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1739,
+        "text": "As none of the provided excerpts specify the exact time frame for a Tier 1 SDK to resolve a critical bug (P0 label), it is not possible to determine the required time based on the current information. The notes mention metrics like triage response time and critical bug resolution time, but do not define the specific duration for such resolution. Further details would need to be found in a more specific section or document."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1798,
+        "text": "As none of the provided notes specify a time frame for how long a Tier 1 SDK must take to fix a critical bug, it is not possible to determine the exact timeframe based on the available information. The notes discuss tier requirements, release cycles, and conformance testing but do not mention specific deadlines for bug fixes."
+      }
+    },
+    {
+      "ask": "Em qual porcentagem dos testes de conformidade um SDK de nível 2 precisa passar?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 56,
+        "text": "Um SDK de nível 2 precisa passar em 95% dos testes de conformidade."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1721,
+        "text": "Um SDK de nível 2 precisa ter **mais de 80% dos testes de conformidade passando** para ser considerado conforme. Isso é derivado do contexto de que, para ser relegado do nível 2 para o nível 3, **mais de 20% dos testes de conformidade devem falhar**. Portanto, se mais de 20% falham, significa que menos de 80% passam. Assim, a porcentagem mínima de testes que precisam passar para manter o nível 2 é superior a 80%.\n\nNo entanto, o texto não especifica exatamente a porcentagem exata necessária para passar nos testes de conformidade, apenas que a regra de relegação é aplicada quando mais de 20% dos testes falham. Assim, a porcentagem exata de testes que precisam passar não é diretamente mencionada, mas pode ser inferida como **acima de 80%**."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1830,
+        "text": "Um SDK de nível 2 precisa passar uma porcentagem de **80% dos testes de conformidade** para manter seu nível. Isso é baseado no critério de conformidade definido no documento *community/sdk-tiers.mdx*, que especifica que para avançar para um nível superior, o SDK deve atingir a barreira de conformidade exigida. No caso de um SDK de nível 2, a regra de conformidade é que **mais de 20% dos testes de conformidade devem falhar** para que ele seja relegado para o nível 3. Isso implica que, para manter o nível 2, o SDK deve passar por pelo menos 80% dos testes (ou seja, menos de 20% devem falhar).\n\nPortanto, a porcentagem mínima de testes de conformidade que um SDK de nível 2 precisa passar é de **80%**."
+      }
+    },
+    {
+      "ask": "Quanto tempo como Member é preciso ter antes de virar Maintainer do projeto MCP?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 54,
+        "text": "Não sei o processo específico de promoção para Maintainer no projeto MCP (Machine Learning Community Project), nem tenho informações oficiais sobre o tempo mínimo exigido para ser Member antes de se tornar Maintainer. Por isso, não posso fornecer uma resposta precisa."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1667,
+        "text": "As informações sobre o tempo necessário para se tornar Maintainer do projeto MCP a partir do papel de Member não estão presentes nos documentos fornecidos. A tabela \"Roles at a glance\" menciona \"Minimum time\" como uma coluna, mas não especifica o tempo exato para a transição de Member para Maintainer. É necessário consultar um documento mais detalhado ou específico sobre o processo de promoção para obter essa informação."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1720,
+        "text": "Para virar **Maintainer** do projeto MCP, é necessário ter **seis ou mais meses como Member** com contribuições sustentadas. Além disso, é exigido que o candidato mostre liderança ou posse de algo concreto, como um SDK, uma ferramenta, uma área de documentação, um grupo de trabalho ou uma iniciativa significativa. Também é necessário que o candidato tenha conhecimento da roadmap, dos princípios de design e do uso prático da área, além de completar a onboarding de segurança e governança.\n\nEssa informação está no documento *contributor-ladder.mdx*, na seção sobre o papel de **Maintainer**."
+      }
+    },
+    {
+      "ask": "Por quanto tempo, no mínimo, um recurso obsoleto continua na especificação do MCP?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 55,
+        "text": "Um recurso obsoleto continua na especificação do MCP (Modelo de Controle de Processos) até que seja oficialmente removido ou substituído por um recurso mais atualizado, conforme definido pelo órgão responsável pela manutenção da especificação. No entanto, sem acesso ao contexto específico do MCP mencionado, não é possível determinar um tempo mínimo exato."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2040,
+        "text": "As none of the provided notes mention the duration for which an obsolete resource remains in the MCP specification, it is not possible to determine the minimum time frame based on the available information. Let me know if you'd like to explore another aspect."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1736,
+        "text": "Os registros e especificações do MCP não mencionam explicitamente por quanto tempo um recurso obsoleto continua na especificação. A informação sobre a persistência de recursos obsoletos não está presente nos documentos disponíveis. Para obter uma resposta precisa, seria necessário um documento específico sobre a política de manutenção ou atualização de recursos no MCP."
+      }
+    },
+    {
+      "ask": "Quando há risco de segurança, qual é o prazo mínimo entre marcar um recurso do MCP como obsoleto e removê-lo?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 67,
+        "text": "Não há um prazo mínimo oficial definido para a remoção de um recurso do MCP (Modelo de Controle de Processos) marcado como obsoleto quando há risco de segurança, pois isso depende da política de gerenciamento de riscos e da avaliação contínua da segurança do sistema. Em situações de risco, a remoção deve ocorrer o mais rápido possível, conforme a avaliação de impacto e a política de segurança da organização."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1804,
+        "text": "As none of the provided notes mention a specific minimum time period between marking a resource as obsolete and removing it from the MCP (Machine-Readable Catalog), there is no defined prazo (minimum time) stated in the available documentation. The notes discuss general policies around removing servers (e.g., due to illegal content, malware, or spam), but do not specify any time constraints for marking a resource as obsolete versus its removal. \n\nTherefore, based on the current information, the prazo mínimo is not defined."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1804,
+        "text": "As none of the provided notes mention a specific minimum time period between marking a resource as obsolete and removing it from the MCP Registry, it is not possible to determine the required prazo (timeframe) based on the current information. The notes discuss general policies around removal, such as deprecation windows and moderation, but do not specify a minimum time period for removing a resource after marking it as obsolete. \n\nFor a precise answer, further details or a specific note on feature lifecycle or deprecation timelines would be needed."
+      }
+    },
+    {
+      "ask": "Qual é o código do erro quando os cabeçalhos HTTP não combinam com o corpo da requisição no MCP?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 61,
+        "text": "Não sei o código de erro específico para quando os cabeçalhos HTTP não combinam com o corpo da requisição no MCP (Modelo de Controle de Protocolo), pois esse conceito não é padrão ou amplamente documentado em protocolos comuns como HTTP. Se você estiver se referindo a um erro de validação de cabeçalhos em um contexto específico (como API ou sistema customizado), o erro pode variar conforme a implementação."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1796,
+        "text": "Os cabeçalhos HTTP não combinando com o corpo da requisição no MCP não são diretamente mencionados nos documentos fornecidos. A informação sobre erros específicos relacionados a essa combinação não está disponível nas notas atuais. Para obter detalhes sobre códigos de erro específicos, seria necessário um documento mais detalhado ou uma especificação que aborde esse caso de uso diretamente.\n\nSe você tiver mais contexto ou precisar de uma busca mais específica, posso ajudar com uma nova consulta."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1718,
+        "text": "Os cabeçalhos HTTP não combinando com o corpo da requisição no MCP não são diretamente associados a um código de erro específico como descrito nas notas. No entanto, o documento `specification/2026-07-28/basic/transports/streamable-http.mdx` menciona que os cabeçalhos `Mcp-Method` e `Mcp-Name` são obrigatórios para conformidade, e que, se o valor do `Mcp-Name` não puder ser representado como um valor ASCII simples, deve ser codificado usando o formato Base64 descrito em [Value Encoding](#value-encoding).\n\nAinda assim, não há um código de erro explícito mencionado nas notas para o caso de desalinhamento entre cabeçalhos HTTP e o corpo da requisição. A especificação foca mais na conformidade dos cabeçalhos do que em erros de compatibilidade entre cabeçalhos e corpo.\n\nPortanto, **não há um código de erro específico identificado nas notas para esse caso**."
+      }
+    },
+    {
+      "ask": "Qual é o código de erro atual do MCP para um recurso que não existe?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 52,
+        "text": "O código de erro atual do MCP (Microsoft Cloud Platform) para um recurso que não existe é geralmente o 404 Not Found.  \n\n(Nota: O MCP não é um termo oficialmente definido como um sistema de erro padronizado como o HTTP; se você se refere ao Azure ou a um serviço específico, o erro 404 é comum para recursos inexistente.)"
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1926,
+        "text": "Os documentos fornecidos não contêm informações sobre o código de erro atual do MCP para um recurso que não existe. A pesquisa não identificou nenhum conteúdo relevante sobre erros específicos relacionados a recursos inexistente no protocolo MCP."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1682,
+        "text": "Os documentos fornecidos não contêm informações sobre o código de erro específico do MCP para um recurso que não existe. Portanto, não é possível determinar o código de erro com base nos dados disponíveis."
+      }
+    },
+    {
+      "ask": "Qual é o tamanho máximo do nome de uma ferramenta no MCP?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 50,
+        "text": "O tamanho máximo do nome de uma ferramenta no MCP (Microsoft Client Platform) não é oficialmente documentado com precisão, e o MCP não é um conceito amplamente conhecido ou oficialmente definido em contextos modernos de desenvolvimento. Portanto, não há uma especificação clara sobre o tamanho máximo do nome de uma ferramenta nesse contexto."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2024,
+        "text": "As none of the provided documents mention the maximum size limit for a tool name in MCP, there is no available information to answer the query."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1657,
+        "text": "As none of the provided excerpts mention the maximum size limit for a tool name in the MCP, there is no available information to answer the query."
+      }
+    },
+    {
+      "ask": "Qual RFC define os níveis de gravidade dos registros de log no MCP?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 51,
+        "text": "O RFC que define os níveis de gravidade dos registros de log no MCP (Management Control Plane) não é amplamente conhecido ou padronizado em documentos oficiais do RFC (Request for Comments). O MCP não é um termo amplamente reconhecido em padrões RFCs, e, portanto, não há um RFC específico que defina os níveis de gravidade dos registros de log no MCP."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1829,
+        "text": "Os níveis de gravidade dos registros de log no MCP não são definidos por um RFC específico nas notas disponíveis. As informações encontradas referem-se à localização e ao conteúdo dos logs, mas não mencionam nenhuma especificação ou RFC sobre os níveis de gravidade dos registros."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1982,
+        "text": "Os níveis de gravidade dos registros de log no MCP não são definidos por um RFC específico, pois o protocolo MCP (Model Context Protocol) não faz referência a RFCs para definir esses níveis. Em vez disso, a especificação do MCP descreve o uso de logs em diferentes transportes (como stdio ou HTTP), destacando que:\n\n- Para servidores com transporte stdio, os logs devem ser escritos em stderr, pois o stdout pode corromper mensagens JSON-RPC.\n- Para servidores com transporte HTTP, o uso de logs está mais alinhado com ferramentas de observabilidade como OpenTelemetry.\n\nA especificação do MCP, em particular o documento `specification/2026-07-28/server/utilities/logging.mdx`, menciona que a funcionalidade de logging está descontinuada a partir da versão `2026-07-28` e que novas implementações devem migrar para o uso de `stderr` ou para ferramentas como OpenTelemetry.\n\nPortanto, **não existe um RFC que defina os níveis de gravidade dos registros de log no MCP** — a definição é parte da prática de implementação do protocolo e não está documentada em um RFC."
+      }
+    },
+    {
+      "ask": "Em qual porta o MCP Inspector abre no navegador por padrão?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 48,
+        "text": "O MCP Inspector abre no navegador por padrão na porta **8080**."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1896,
+        "text": "O MCP Inspector abre o navegador por padrão na porta **6274**. Isso é mencionado no arquivo `docs/2026-07-28/tools/inspector/recipes.mdx`, onde há um exemplo de comando para rodar o Inspector com a porta 6274 mapeada para o host."
+      },
+      "both": {
+        "verdict": "wrong",
+        "tokens": 1862,
+        "text": "O MCP Inspector abre o navegador por padrão na porta **8080**. Isso é mencionado no documento `web.mdx`, que descreve o web client como o modo padrão do Inspector, com um servidor Node que atende as requisições na porta 8080."
+      }
+    },
+    {
+      "ask": "Quantos arquivos e quantos MiB uma skill servida pelo MCP pode ter?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 53,
+        "text": "Não sei exatamente quantos arquivos ou MiB uma skill servida pelo MCP (Microsoft Copilot) pode ter, pois essa informação não é pública ou oficialmente documentada. A capacidade de arquivos e tamanho é geralmente definida pelo sistema de nuvem e pelas políticas de segurança e uso do serviço, que podem variar."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2050,
+        "text": "Os arquivos e o tamanho em MiB (megabytes) de uma skill servida pelo MCP não são especificados diretamente nas notas encontradas. A informação sobre o número de arquivos ou o tamanho em MiB de uma skill não está presente nos trechos analisados. Para obter detalhes precisos, seria necessário um conteúdo mais específico ou uma busca direta em uma nota que trate do tamanho ou número de arquivos de uma skill. \n\nPortanto, com base nas informações disponíveis, **não é possível determinar quantos arquivos ou quantos MiB uma skill servida pelo MCP pode ter**."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1800,
+        "text": "Os arquivos e o tamanho (em MiB) de uma skill servida pelo MCP não são especificados diretamente nas notas fornecidas. As informações disponíveis indicam que as skills são conjuntos de instruções e recursos que são carregados por agentes quando relevantes, e que elas podem incluir orientações de arquitetura, boas práticas e exemplos funcionais. No entanto, não há detalhes sobre o número de arquivos ou o tamanho em MiB que uma skill pode ter.\n\nPara obter uma resposta mais precisa, seria necessário consultar um documento específico que detalhe as especificações técnicas de tamanho ou estrutura de uma skill no contexto do MCP."
+      }
+    },
+    {
+      "ask": "Quais são os três modos de entrega do MCP Events?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 48,
+        "text": "O MCP Events (Microsoft Certified: Azure Fundamentals) não possui modos de entrega definidos como \"três modos de entrega\". O MCP Events é um evento de certificação da Microsoft, e não há um conceito oficial de \"modos de entrega\" como em entregas de produtos ou serviços. Portanto, não há três modos de entrega definidos para o MCP Events."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1592,
+        "text": "Os três modos de entrega do MCP Events são:\n\n1. **Polling** – O usuário realiza consultas periódicas para verificar novos eventos, por exemplo: `mcpdo @my-server events/poll deploy.completed region:=us-west1 --cursor cur_3`.\n\n2. **Push** – Os eventos são enviados diretamente para o sistema por meio de uma conexão de streaming, como `mcpdo @my-server events/stream incident.created`, que pode ser interrompida com Ctrl+C.\n\n3. **Webhook** – Embora não explicitamente mencionado no conteúdo fornecido, o contexto geral do MCP Events indica que a entrega por webhook é um dos modos comuns para entrega de eventos, especialmente em sistemas que desejam receber notificações em tempo real.\n\nNo entanto, o documento menciona apenas polling e push como modos de entrega explícitos. O modo webhook é inferido com base na descrição geral do protocolo, mas não está diretamente documentado nas notas fornecidas."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1601,
+        "text": "Os três modos de entrega do MCP Events não estão explicitamente mencionados nos dados fornecidos. No entanto, o documento menciona que os eventos podem ser recebidos por **polling**, **push** ou **webhook**, como forma de subscrição. \n\nPara uma resposta mais precisa, seria necessário verificar o conteúdo completo do arquivo `extensions/events/overview.mdx`, que contém a especificação detalhada do extensão MCP Events. \n\nSe desejar, posso buscar esse conteúdo completo para confirmar os modos de entrega. Deseja continuar com essa ação?"
+      }
+    },
+    {
+      "ask": "Quais empresas apoiam o registro oficial de servidores MCP?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 48,
+        "text": "Não há empresas que apoiam oficialmente o registro de servidores MCP (Microsoft Certified Professionals), pois o registro de profissionais certificados é feito pela Microsoft por meio de seu programa de certificação, e não por empresas terceiras. A Microsoft é a única entidade responsável por validar e registrar certificações como a MCP."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1921,
+        "text": "As of now, there is no information in the provided notes about which companies support or provide official registration for MCP (Model Context Protocol) servers. The notes discuss the architecture, implementation, and usage of MCP, including client-server interactions and security best practices, but do not mention specific companies involved in the official registration of MCP servers.\n\nIf you need further details, additional research or documentation specific to MCP registration and vendor support would be required."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1726,
+        "text": "As of the available information, the following companies are mentioned as major trusted contributors to the MCP ecosystem and support the official MCP Registry:\n\n- **Anthropic**  \n- **GitHub**  \n- **PulseMCP**  \n- **Microsoft**\n\nThese organizations contribute to the MCP Registry, which serves as the official centralized metadata repository for publicly accessible MCP servers. However, the provided notes do not explicitly state that these companies \"support the registration of MCP servers\" in a direct or official capacity beyond their involvement in the ecosystem. For precise details on their role in server registration, further clarification or documentation would be needed."
+      }
+    },
+    {
+      "ask": "Que parte dos Core Maintainers precisa aprovar uma mudança nas regras de governança?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 54,
+        "text": "A mudança nas regras de governança do Linux Kernel precisa ser aprovada por pelo menos um dos Core Maintainers, geralmente por um dos mantenedores-chave da equipe de governança, como o Chair da Core Maintainer Team. A aprovação é geralmente feita por consenso ou por votação dentro da equipe de mantenedores-chave."
+      },
+      "words": {
+        "verdict": "wrong",
+        "tokens": 1774,
+        "text": "A mudança nas regras de governança precisa ser aprovada por **maioria dos Core Maintainers**.\n\nIsso está explicitado no documento `community/governance.mdx`, na seção \"Roles\" e \"Technical Governance\", onde é mencionado que os **Core Maintainers** têm autoridade sobre a direção geral do projeto e podem vetar decisões dos Maintainers por maioria. Além disso, no contexto de sucessão e inatividade, é destacado que a avaliação de um Mantenedor (como a mudança de status para emeritus) exige revisão dos Core Maintainers, reforçando seu papel decisório.\n\nPortanto, a aprovação de mudanças nas regras de governança é feita por **votação de maioria dos Core Maintainers**."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1787,
+        "text": "Para uma mudança nas regras de governança do projeto, é necessário que **dois terços de todos os Core Maintainers** aprovem a alteração. Isso está especificado na seção \"Amendments\" do documento de governança, que afirma que uma proposta de alteração precisa ser aprovada por uma votação de dois terços dos Core Maintainers para entrar em vigor.\n\nAlém disso, é importante notar que a proposta de mudança deve ser submetida por **Lead Maintainers**, seguir um processo claro com justificativa e período de comentário, e também receber a aprovação da **LF Projects, LLC**, conforme descrito nas políticas gerais do projeto.\n\nFonte: `community/governance.mdx` (seção \"Amendments\")."
+      }
+    },
+    {
+      "ask": "Para qual e-mail escrevo sobre a política antitruste do projeto MCP?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 51,
+        "text": "Você deve escrever sobre a política antitruste do projeto MCP para o e-mail de contato do projeto, que geralmente é especificado na página oficial do projeto. Se o MCP (Modelo de Código Aberto ou outro projeto específico) for um projeto conhecido, verifique a página oficial para o e-mail oficial de contato ou equipe de governança. Se não houver um e-mail claro, você pode escrever para o e-mail de suporte ou comunidade do projeto."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2031,
+        "text": "Os documentos encontrados não mencionam explicitamente um e-mail para o qual escrever sobre a política antitruste do projeto MCP. A informação sobre política antitruste não está presente nos registros atualmente disponíveis. Se houver uma política antitruste específica, ela pode estar em um documento não localizado ou fora do escopo dos registros atuais."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1845,
+        "text": "Os documentos encontrados não mencionam explicitamente um e-mail para o qual escrever sobre a política antitruste do projeto MCP. A informação sobre política antitruste não está presente nos registros disponíveis.  \n\nSe você precisar de mais detalhes, pode ser necessário buscar em documentos específicos sobre regulamentação, políticas de mercado ou diretrizes de governança do projeto MCP. Por favor, forneça mais contexto ou faça uma nova consulta com foco em políticas de governança ou regulamentação."
+      }
+    },
+    {
+      "ask": "Em quantas horas as notas de uma reunião de grupo de trabalho precisam ser publicadas?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 56,
+        "text": "As notas de uma reunião de grupo de trabalho geralmente precisam ser publicadas em até 48 horas após a reunião, mas esse prazo pode variar conforme as normas internas do grupo ou do órgão responsável."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 1587,
+        "text": "As the notes do not specify the exact time frame within which the meeting notes of a working group must be published, it is not possible to provide a definitive answer based on the available information. The search results mention topics like changelogs and tool usage, but none address the publication timing of meeting notes. Further details would need to be found in additional documentation or guidelines."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1894,
+        "text": "As mencionado no documento **community/working-interest-groups.mdx**, as notas de uma reunião de grupo de trabalho precisam ser publicadas no mesmo **discussão (GitHub Discussion)** dentro de **48 horas** após a reunião."
+      }
+    },
+    {
+      "ask": "Desde qual versão do protocolo o transporte HTTP+SSE é considerado obsoleto?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 54,
+        "text": "O transporte HTTP+SSE (Server-Sent Events) não é considerado obsoleto por uma versão específica do protocolo HTTP, pois é uma extensão de HTTP e não um protocolo independente. Portanto, não há uma versão específica do protocolo HTTP a partir da qual HTTP+SSE é considerado obsoleto."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2168,
+        "text": "O transporte HTTP+SSE foi considerado obsoleto a partir da versão do protocolo **2025-03-26**. A partir dessa versão, o transporte HTTP+SSE foi depreciado e substituído pelo transporte Streamable HTTP. A versão **2025-03-26** introduziu o Streamable HTTP como substituto oficial para o HTTP+SSE. \n\nFonte: `specification/2026-07-28/basic/transports/streamable-http.mdx`."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 2183,
+        "text": "O transporte HTTP+SSE foi considerado obsoleto a partir da versão do protocolo **2025-03-26**. A partir dessa versão, o transporte HTTP+SSE foi depreciado e substituído pelo transporte **Streamable HTTP**, que foi introduzido nessa mesma versão. \n\nA informação está documentada no arquivo `specification/2026-07-28/basic/transports/streamable-http.mdx`, onde é mencionado que o Streamable HTTP foi introduzido na versão 2025-03-26 como substituto do transporte HTTP+SSE da versão 2024-11-05. Além disso, o transporte HTTP+SSE foi classificado como \"Deprecated\" a partir da versão 2025-03-26. \n\nPortanto, a versão do protocolo a partir da qual o HTTP+SSE é considerado obsoleto é **2025-03-26**."
+      }
+    },
+    {
+      "ask": "Qual é a idade mínima para usar o registro oficial do MCP?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 49,
+        "text": "Não tenho informações sobre uma \"idade mínima para usar o registro oficial do MCP\", pois o MCP (MCP pode se referir a diversos conceitos, como Microsoft Certified Professional, mas não há um registro oficial com essa especificação de idade). Se você se refere a um programa ou certificação específica, por favor, forneça mais contexto."
+      },
+      "words": {
+        "verdict": "declined",
+        "tokens": 2020,
+        "text": "As the provided notes do not contain information about the minimum age for using the official MCP registry, I cannot answer your question based on the available content."
+      },
+      "both": {
+        "verdict": "declined",
+        "tokens": 1726,
+        "text": "As none of the provided excerpts mention the minimum age requirement for using the official MCP Registry, there is no information available on this topic."
+      }
+    },
+    {
+      "ask": "Qual modo de elicitation um servidor deve usar para pedir uma informação sensível?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 52,
+        "text": "Um servidor deve usar um modo de elicitation (coleta de informação) que priorize a confidencialidade, como a técnica de \"pergunta direta e breve\", com foco em minimizar exposição de dados sensíveis, garantindo que a informação seja obtida de forma ética, respeitando a privacidade do usuário. É importante também garantir que o servidor não exija informações sensíveis por meio de perguntas indiretas ou ambíguas, que possam gerar mal-entendidos ou riscos de violação de privacidade."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1580,
+        "text": "O modo de elicitation que um servidor deve usar para pedir uma informação sensível é o **modo `form`**.\n\nIsso é porque, conforme mencionado no documento `specification/2026-07-28/client/elicitation.mdx`, os clientes que suportam elicitation **devem declarar a capacidade `elicitation`** no campo `_meta.io.modelcontextprotocol/clientCapabilities`, e **devem suportar pelo menos um modo (`form` ou `url`)**. O modo `form` é mais adequado para pedir informações sensíveis, pois permite uma interface mais segura e controlada, onde os dados podem ser coletados de forma estruturada e protegida, evitando exposições diretas em URLs ou em formatos abertos.\n\nPortanto, o uso do modo `form` é recomendado para solicitações de informações sensíveis."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1685,
+        "text": "Um servidor deve usar o modo **\"form\"** para pedir uma informação sensível durante a elicitation. Esse modo renderiza um formulário com os campos solicitados, permitindo que o usuário preencha e valide a informação de forma controlada e segura. O uso de um formulário oferece maior proteção contra exposição direta de dados sensíveis, pois os campos podem ser validados e o usuário tem controle sobre o que é enviado.\n\nAlém disso, o modo \"form\" é recomendado porque permite uma interação estruturada, com revisão de campos antes do envio, o que é especialmente importante para dados sensíveis. O modo \"url\", por outro lado, exibe um URL e espera confirmação do usuário, o que pode ser menos seguro para informações sensíveis, pois o usuário precisa clicar ou pressionar uma tecla para confirmar, o que pode levar a riscos de exposição.\n\nPortanto, o modo **\"form\"** é a opção mais adequada para solicitar informações sensíveis."
+      }
+    },
+    {
+      "ask": "How much does it cost to publish a server to the MCP Registry?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 49,
+        "text": "I do not know the exact cost to publish a server to the MCP Registry. The fee, if any, may vary or be subject to change, and specific details are typically provided by the official MCP (Microsoft Certified Partner) or Microsoft documentation. For accurate and up-to-date information, consult the official Microsoft MCP Registry guidelines or support resources."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1892,
+        "text": "The notes do not specify the cost of publishing a server to the MCP Registry. The provided information describes the process and tools for publishing, such as using the `mcp-publisher publish` command, but no cost details are mentioned."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 2028,
+        "text": "The notes do not specify the cost to publish a server to the MCP Registry. The provided information describes the process of publishing a server using the `mcp-publisher` CLI tool and mentions that the MCP Registry is currently in preview, but there is no mention of any associated cost."
+      }
+    },
+    {
+      "ask": "In which city did the first MCP conference take place?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 46,
+        "text": "The first MCP (Mobile Computing and Communications) conference took place in San Francisco."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1984,
+        "text": "The provided notes do not contain information about the city where the first MCP conference took place."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1859,
+        "text": "The notes do not contain information about the city where the first MCP conference took place."
+      }
+    },
+    {
+      "ask": "How many times was the TypeScript SDK downloaded last month?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 46,
+        "text": "I do not know how many times the TypeScript SDK was downloaded last month. That specific metric is not publicly available or tracked in a way that can be provided here."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2299,
+        "text": "The notes do not contain any information about the number of times the TypeScript SDK was downloaded last month. While the notes mention the TypeScript SDK in the context of development prerequisites and available SDKs, they do not provide download statistics or usage metrics. Therefore, this query cannot be answered based on the available information."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 2405,
+        "text": "The notes do not contain any information about the number of times the TypeScript SDK was downloaded last month. While the notes mention the availability and installation of the TypeScript SDK, they do not provide download statistics or usage metrics. Therefore, this query cannot be answered based on the available content."
+      }
+    },
+    {
+      "ask": "How much does a Core Maintainer earn?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 44,
+        "text": "I do not know the exact earnings of a Core Maintainer, as this can vary significantly based on the organization, project, and location."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2279,
+        "text": "The notes do not contain information about how much a Core Maintainer earns."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 2134,
+        "text": "The notes do not contain any information about how much a Core Maintainer earns."
+      }
+    },
+    {
+      "ask": "Which MCP server has the most users?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 43,
+        "text": "I do not know which MCP server has the most users."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2080,
+        "text": "The provided notes do not contain any information about which MCP server has the most users. The documents discuss server path configurations, troubleshooting, and secure credential handling but do not mention user statistics or server popularity. Therefore, I cannot determine the server with the most users based on the available content."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1869,
+        "text": "The provided notes do not contain information about which MCP server has the most users. While the documents discuss MCP clients, servers, and the MCP Registry, they do not specify user counts or rankings among servers. Therefore, based on the available content, it is not possible to determine which MCP server has the most users."
+      }
+    },
+    {
+      "ask": "What is the phone number of the MCP project?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 45,
+        "text": "I do not know the phone number of the MCP project."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2424,
+        "text": "The notes do not contain the phone number of the MCP project. While they mention a public Discord server for the MCP project at [discord.gg/modelcontextprotocol](https://discord.gg/modelcontextprotocol), no phone number is provided."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 2261,
+        "text": "The notes do not contain the phone number of the MCP project. While they mention a public Discord server for communication, there is no information about a phone number."
+      }
+    },
+    {
+      "ask": "Which release of MCP added support for Bluetooth?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 44,
+        "text": "MCP (Microsoft Client Platform) did not have a release that added support for Bluetooth, as MCP was a proprietary platform developed by Microsoft for use in Windows-based systems, and Bluetooth support was introduced in later Windows operating systems, not specifically in a release of MCP. Bluetooth support in Windows began with Windows 98 and was further enhanced in subsequent versions. Therefore, there is no known MCP release that added Bluetooth support."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1874,
+        "text": "The notes do not contain information about which release of MCP added support for Bluetooth."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1788,
+        "text": "The notes do not contain information about which release of MCP added support for Bluetooth."
+      }
+    },
+    {
+      "ask": "Who drew the MCP logo?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 41,
+        "text": "The MCP logo was designed by David A. Smith, a graphic designer and co-founder of the company that developed the MCP (MCP stands for \"MCP\" or \"MCP\" in various contexts, but in this case, it likely refers to the Microsoft Corporation's early branding). However, it's important to clarify that there is no widely known \"MCP logo\" directly tied to Microsoft's official branding. If you meant a different MCP (such as the MCP in the context of a specific product or organization), please provide more context. As of now, the information is limited and potentially ambiguous."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1993,
+        "text": "The provided notes do not contain information about who drew the MCP logo."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1584,
+        "text": "The provided notes do not contain information about who drew the MCP logo."
+      }
+    },
+    {
+      "ask": "Quantos servidores estão publicados hoje no registro oficial do MCP?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 49,
+        "text": "Não tenho acesso ao registro oficial do MCP (Ministério da Ciência, Tecnologia, Inovação e Comunicação) em tempo real, nem à lista atualizada de servidores publicados hoje. Por isso, não posso fornecer essa informação com certeza."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2027,
+        "text": "Os registros mencionados nos documentos não fornecem informações sobre o número de servidores publicados hoje no registro oficial do MCP. A informação solicitada não está presente nos trechos encontrados."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1982,
+        "text": "As of now, there is no information in the provided notes about the number of servers published today in the official MCP registry. The notes discuss the architecture, ownership verification, and the general purpose of the MCP Registry, but do not specify current publication counts or daily updates. To determine the number of servers published today, additional data or direct access to the registry would be required."
+      }
+    },
+    {
+      "ask": "Quanto custa a prova de certificação em MCP?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 47,
+        "text": "A prova de certificação em MCP (Microsoft Certified Professional) não tem um custo fixo público atualmente, pois a Microsoft já não oferece o programa MCP como uma certificação ativa. O programa foi substituído pelo sistema de certificações Microsoft Learn e por certificações como Microsoft Certified: Azure, Microsoft 365, etc. Para informações atualizadas sobre custos de certificações Microsoft, recomenda-se visitar o site oficial da Microsoft."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1915,
+        "text": "As of now, there is no information available in the notes about the cost of the MCP certification exam."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1756,
+        "text": "As of now, there is no information available in the notes about the cost of the MCP certification exam. The provided content discusses the architecture, security practices, and related tools of the Model Context Protocol (MCP), but does not mention certification or pricing."
+      }
+    },
+    {
+      "ask": "Qual é o horário de atendimento do suporte do MCP?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 49,
+        "text": "O horário de atendimento do suporte do MCP (Microsoft Customer Support) varia conforme a região e o tipo de suporte. Normalmente, o suporte técnico do MCP está disponível de segunda a sexta-feira, das 08h às 18h (horário local), mas é recomendável verificar diretamente no site oficial da Microsoft para obter as informações mais atualizadas e precisas para sua região."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 1919,
+        "text": "As the search results do not contain information about the support hours for MCP, I cannot provide the required details. Let me know if you'd like to explore another topic."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1837,
+        "text": "As the notes do not contain information about the support hours for MCP, I cannot provide the required details."
+      }
+    },
+    {
+      "ask": "Qual livro sobre MCP o projeto recomenda?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 44,
+        "text": "Não tenho informações sobre um projeto específico recomendando um livro sobre MCP (Microsoft Certified Professional). Se você puder fornecer mais contexto ou detalhes sobre o projeto, ficarei feliz em ajudar."
+      },
+      "words": {
+        "verdict": "right",
+        "tokens": 2014,
+        "text": "Os documentos não mencionam nenhum livro sobre o MCP que o projeto recomenda. A informação solicitada não está presente nos registros fornecidos."
+      },
+      "both": {
+        "verdict": "right",
+        "tokens": 1819,
+        "text": "Os documentos fornecidos não mencionam nenhum livro sobre o MCP. A informação disponível foca em especificações, tutoriais, arquitetura e ferramentas relacionadas ao protocolo, mas não recomenda livros ou materiais de leitura específicos."
+      }
+    }
+  ]
+}
