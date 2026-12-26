@@ -24,7 +24,7 @@ const current = await wire('stdio-2026-07-28.json')
 const tokens = JSON.parse(await capture('context.json'))
 const answered = (await capture('question.txt')).match(/[A-Z][a-z]+ \d{1,2}, \d{4}/)?.[0]
 const found = question[3]?.message.result.structuredContent.results.length
-const evaluation = JSON.parse(await readFile(join(root, 'evaluation', 'results.json'), 'utf8'))
+const evaluation = JSON.parse(await readFile(join(root, 'evaluation', 'notes', 'results.json'), 'utf8'))
 
 const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
