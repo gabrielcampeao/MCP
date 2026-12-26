@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { appendFile, mkdir, readFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
+import { webAddress } from './address.ts'
 
 export type Meaning = {
   learn(texts: string[]): Promise<void>
@@ -10,7 +11,7 @@ export type Meaning = {
 type Options = { url: string; model: string; key?: string; prefix?: string; cache?: string }
 type Reply = { data?: { index: number; embedding: number[] }[] }
 
-const partPattern = /[\s\S]{1,2000}(?!\S)|\S{2000}/g
+const partPattern = /[\s\S]{1,2000}(?!\S)|\S{2000}/gu
 const partsPerRequest = 16
 const requestTimeout = 120_000
 
@@ -34,10 +35,11 @@ export function meaningFromEnvironment(): Meaning | undefined {
 }
 
 export function openMeaning({ url, model, key, prefix = '', cache = join(process.env.XDG_CACHE_HOME || join(homedir(), '.cache'), 'mcp-fieldnotes') }: Options): Meaning {
-  if (!URL.canParse(url)) throw new Error('EMBED_URL is not a valid address')
+  const address = webAddress('EMBED_URL', url)
   if (!model) throw new Error('Set EMBED_MODEL to the name of the embedding model')
-  const file = join(cache, `${digest(`${url} ${model}`).slice(0, 16)}.txt`)
+  const file = join(cache, `${digest(`${address} ${model}`).slice(0, 16)}.txt`)
   const known = new Map<string, Float32Array>()
+  let saving = true
   let learning: Promise<void> = load()
 
   async function load() {
@@ -49,14 +51,25 @@ export function openMeaning({ url, model, key, prefix = '', cache = join(process
     }
   }
 
+  async function save(lines: string[]) {
+    if (!saving) return
+    try {
+      await mkdir(cache, { recursive: true })
+      await appendFile(file, `\n${lines.join('\n')}\n`)
+    } catch (error) {
+      saving = false
+      console.error(`Cannot write the cache, so the vectors stay in memory: ${(error as Error).message}`)
+    }
+  }
+
   async function embed(input: string[]): Promise<Float32Array[]> {
-    const response = await fetch(`${url}/embeddings`, {
+    const response = await fetch(`${address}/embeddings`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', ...(key && { authorization: `Bearer ${key}` }) },
       body: JSON.stringify({ model, input }),
       signal: AbortSignal.timeout(requestTimeout)
     }).catch(() => {
-      throw new Error(`Cannot reach the embedding model at ${new URL(url).host}`)
+      throw new Error(`Cannot reach the embedding model at ${new URL(address).host}`)
     })
     if (!response.ok) throw new Error(`The embedding model answered ${response.status}`)
     const { data = [] } = (await response.json()) as Reply
@@ -80,13 +93,11 @@ export function openMeaning({ url, model, key, prefix = '', cache = join(process
     for (let start = 0; start < waiting.length; start += partsPerRequest) {
       const batch = waiting.slice(start, start + partsPerRequest)
       const vectors = await embed(batch.map(([, part]) => part))
-      const lines = batch.map(([id], index) => {
+      await save(batch.map(([id], index) => {
         const vector = vectors[index] ?? new Float32Array()
         known.set(id, vector)
         return `${id} ${Buffer.from(vector.buffer).toString('base64')}`
-      })
-      await mkdir(cache, { recursive: true })
-      await appendFile(file, `\n${lines.join('\n')}\n`)
+      }))
     }
   }
 

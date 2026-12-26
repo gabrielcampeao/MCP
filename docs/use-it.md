@@ -74,9 +74,11 @@ In a JSON file they go in `env`, next to `command` and `args`:
 }
 ```
 
-The first time, the model has to read every note. Until it finishes, the results come from the search by words and say so. The vectors are kept in `~/.cache/mcp-fieldnotes`, or in `XDG_CACHE_HOME` if you set it. That file has hashes and numbers, not the text of your notes.
+The first time, the model has to read every note. Until it finishes, the results come from the search by words and say so. The vectors are kept in the folder `~/.cache/mcp-fieldnotes`, or in `mcp-fieldnotes` inside `XDG_CACHE_HOME` if you set it. The file there has hashes and numbers, not the text of your notes.
 
-If `EMBED_URL` is not on your computer, the text of all your notes is sent to that address.
+The model gets pieces of up to 2,000 characters, so it has to accept texts of that size.
+
+If `EMBED_URL` is not on your computer, the text of all your notes and every search are sent to that address.
 
 ## Options of the terminal host
 

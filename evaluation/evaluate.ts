@@ -64,8 +64,9 @@ async function paste(folder: string) {
 }
 
 async function withMeaning(folder: string) {
-  const { EMBED_URL = '', EMBED_MODEL = '', EMBED_PREFIX = '' } = process.env
-  const client = await connect(folder, { EMBED_URL, EMBED_MODEL, EMBED_PREFIX, XDG_CACHE_HOME: join(import.meta.dirname, 'data') })
+  const { EMBED_URL = '', EMBED_MODEL = '', EMBED_KEY = '', EMBED_PREFIX = '' } = process.env
+  if (!EMBED_URL || !EMBED_MODEL) throw new Error('Set EMBED_URL and EMBED_MODEL to an embedding model')
+  const client = await connect(folder, { EMBED_URL, EMBED_MODEL, EMBED_KEY, EMBED_PREFIX, XDG_CACHE_HOME: join(import.meta.dirname, 'data') })
   const call = client.callTool.bind(client)
   const notices: unknown[] = []
   client.callTool = async (...request: Parameters<typeof call>) => {

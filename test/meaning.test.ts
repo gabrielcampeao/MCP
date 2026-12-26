@@ -10,6 +10,9 @@ import { openNotebook } from '../src/notebook.ts'
 
 type Reply = { status?: number; body: unknown }
 
+const { EMBED_URL = '', EMBED_MODEL = '', EMBED_KEY, EMBED_PREFIX } = process.env
+const skip = EMBED_URL && EMBED_MODEL ? false : 'set EMBED_URL and EMBED_MODEL to run it with a real model'
+
 let server: Server
 let url: string
 let cache: string
@@ -25,7 +28,7 @@ before(async () => {
     for await (const chunk of request) body += chunk
     const { input } = JSON.parse(body) as { input: string[] }
     asked.push(input)
-    const { status = 200, body: answer } = await reply(input)
+    const { status = 200, body: answer } = request.url === '/v1/embeddings' ? await reply(input) : { status: 404, body: {} }
     response.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(answer))
   })
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
@@ -46,6 +49,10 @@ test('compares the question with each text, whatever order the server answers in
   const [near = 0, far = 0] = await open().similar('banana', ['nab a nab', 'xyz'])
   assert.ok(near > 0.9)
   assert.equal(far, 0)
+})
+
+test('accepts an address that ends with a slash', async () => {
+  assert.equal((await open({ url: `${url}/` }).similar('banana', ['one'])).length, 1)
 })
 
 test('puts the prefix before the question and not before the texts', async () => {
@@ -80,7 +87,34 @@ test('reads a long text in parts and keeps the best one', async () => {
   const [score = 0] = await open().similar('banana', [long])
   assert.ok(asked[1]?.every(part => part.length <= 2_000))
   assert.equal(asked[1]?.join(''), long)
-  assert.ok(score > 0.05)
+  assert.ok(score > 0.99)
+})
+
+test('never cuts an emoji in half', async () => {
+  await open().similar('banana', [`a${'😀'.repeat(3_000)}`])
+  assert.equal(asked[1]?.length, 2)
+  assert.ok(asked[1]?.every(part => part.isWellFormed()))
+})
+
+test('keeps working when the cache cannot be written', async context => {
+  const log = context.mock.method(console, 'error', () => {})
+  const file = join(cache, 'file')
+  await writeFile(file, '')
+  const meaning = open({ cache: file })
+  await meaning.learn(['one'])
+  await meaning.learn(['two'])
+  asked = []
+  assert.equal((await meaning.similar('one', ['one', 'two'])).length, 2)
+  assert.deepEqual(asked, [['one']])
+  assert.equal(log.mock.callCount(), 1)
+})
+
+test('a search during the first reading waits for it and asks for no text twice', async () => {
+  const meaning = open()
+  const reading = meaning.learn(['one', 'two'])
+  await meaning.similar('one', ['one', 'two', 'three'])
+  await reading
+  assert.deepEqual(asked.flat().sort(), ['one', 'one', 'three', 'two'])
 })
 
 test('says what went wrong without showing the key', async () => {
@@ -95,6 +129,7 @@ test('says what went wrong without showing the key', async () => {
 
 test('refuses an address or a name that is missing', () => {
   assert.throws(() => open({ url: 'nowhere' }), /EMBED_URL/)
+  assert.throws(() => open({ url: 'localhost:8089/v1' }), /EMBED_URL/)
   assert.throws(() => open({ model: '' }), /EMBED_MODEL/)
 })
 
@@ -122,4 +157,15 @@ test('the notebook falls back to words and says so when the model fails or is sl
   assert.match(failed.notice ?? '', /words only.*500/)
   assert.equal(slow.hits[0]?.note, 'a.md')
   assert.match(slow.notice ?? '', /words only.*still reading/)
+})
+
+test('a real model finds an English note from a question in Portuguese', { skip }, async () => {
+  const notes = join(import.meta.dirname, '..', 'notes')
+  const question = 'Qual empresa criou o protocolo?'
+  const meaning = openMeaning({ url: EMBED_URL, model: EMBED_MODEL, key: EMBED_KEY, prefix: EMBED_PREFIX, cache })
+  const plainSearch = await (await openNotebook(notes)).search(question)
+  const { hits, notice } = await (await openNotebook(notes, { meaning, patience: 120_000 })).search(question)
+  assert.deepEqual(plainSearch.hits, [])
+  assert.equal(notice, undefined)
+  assert.ok(hits.some(({ heading }) => heading === 'November 2024: the announcement'))
 })

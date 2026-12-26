@@ -1,3 +1,5 @@
+import { webAddress } from './address.ts'
+
 export type ToolCall = { id: string; function: { name: string; arguments: string } }
 export type Message = { role: string; content: string | null; tool_calls?: ToolCall[]; tool_call_id?: string }
 export type Usage = { prompt_tokens: number; completion_tokens: number }
@@ -11,16 +13,17 @@ const hideKey = (text: string) => (MODEL_KEY ? text.replaceAll(MODEL_KEY, '***')
 
 export function checkModel() {
   if (!MODEL_URL || !MODEL_NAME) throw new Error('Set MODEL_URL and MODEL_NAME to a server that speaks the chat completions format')
-  if (!URL.canParse(MODEL_URL)) throw new Error('MODEL_URL is not a valid address')
+  webAddress('MODEL_URL', MODEL_URL)
 }
 
 export async function complete(messages: Message[], tools: object[] = []): Promise<{ message: Message; usage: Usage }> {
-  const response = await fetch(`${MODEL_URL}/chat/completions`, {
+  const address = webAddress('MODEL_URL', MODEL_URL ?? '')
+  const response = await fetch(`${address}/chat/completions`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...(MODEL_KEY && { authorization: `Bearer ${MODEL_KEY}` }) },
     body: JSON.stringify({ model: MODEL_NAME, messages, ...(tools.length && { tools }), temperature: 0, max_tokens: maxTokens })
   }).catch(() => {
-    throw new Error(`Cannot reach the model at ${new URL(MODEL_URL ?? '').host}`)
+    throw new Error(`Cannot reach the model at ${new URL(address).host}`)
   })
   if (!response.ok) throw new Error(`The model answered ${response.status}: ${hideKey(await response.text()).slice(0, 300)}`)
   const { choices, usage } = (await response.json()) as Reply

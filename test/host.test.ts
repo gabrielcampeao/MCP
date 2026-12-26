@@ -34,6 +34,8 @@ test('explains what is missing before it starts', async () => {
   const noModel = await ask(['--notes', folder, 'Hello?'], '', { MODEL_URL: '', MODEL_NAME: '' })
   assert.equal(noModel.code, 1)
   assert.match(noModel.output, /MODEL_URL/)
+  const noScheme = await ask(['--notes', folder, 'Hello?'], '', { MODEL_URL: 'localhost:9/v1', MODEL_NAME: 'x' })
+  assert.match(noScheme.output, /MODEL_URL/)
   const noQuestion = await ask(['--notes', folder], '', { MODEL_URL: 'http://127.0.0.1:9/v1', MODEL_NAME: 'x' })
   assert.equal(noQuestion.code, 1)
   assert.match(noQuestion.output, /question/)
@@ -89,9 +91,9 @@ test('explains a broken answer and never shows the key', async () => {
 })
 
 test('does not invent a token count when the model sends none', async () => {
-  const silent = createServer((_, response) => response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: 'Hi' } }] })))
+  const silent = createServer((request, response) => response.writeHead(request.url === '/v1/chat/completions' ? 200 : 404, { 'content-type': 'application/json' }).end(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: 'Hi' } }] })))
   await once(silent.listen(0, '127.0.0.1'), 'listening')
-  const { code, output } = await ask(['--notes', folder, 'Hello?'], '', { MODEL_URL: `http://127.0.0.1:${(silent.address() as AddressInfo).port}/v1`, MODEL_NAME: 'x' })
+  const { code, output } = await ask(['--notes', folder, 'Hello?'], '', { MODEL_URL: `http://127.0.0.1:${(silent.address() as AddressInfo).port}/v1/`, MODEL_NAME: 'x' })
   silent.close()
   assert.equal(code, 0, output)
   assert.match(output, /Warning: no note was read/)
