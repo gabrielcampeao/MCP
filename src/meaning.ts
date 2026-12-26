@@ -120,7 +120,7 @@ export function openMeaning({ url, model, key, prefix = '', cache = join(process
     async similar(query, texts) {
       const [wanted = new Float32Array()] = await embed([prefix + query])
       await learn(texts, wanted.length)
-      return texts.map(text => Math.max(0, dot(wanted, known.get(digest(text)) ?? new Float32Array())))
+      return texts.map(text => dot(wanted, known.get(digest(text)) ?? new Float32Array()))
     }
   }
 }

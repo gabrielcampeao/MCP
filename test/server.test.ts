@@ -105,13 +105,21 @@ for (const [name, options] of [['2026-07-28', current], ['the older handshake', 
       for (let offset: number | undefined = 0; offset !== undefined && calls < 9; calls++) {
         const part = text(await client.callTool({ name: 'read_note', arguments: { note: 'long.md', offset } }))
         assert.ok(part.length < 20_200)
-        const next: RegExpMatchArray | null = part.match(/\n\n\[Characters \d+ to (\d+) of 45011\. Call read_note again with offset \1 for the rest\.\]$/)
-        whole += next ? part.slice(0, next.index) : part
+        const next: RegExpMatchArray | null = part.match(/^\[Characters \d+ to (\d+) of 45011\. Call read_note again with offset \1 for the rest\.\]\n\n/)
+        whole += part.slice(next?.[0].length)
         offset = next ? Number(next[1]) : undefined
       }
       await rm(join(folder, 'long.md'))
       assert.equal(calls, 3)
       assert.equal(whole, note)
+    })
+
+    test('never hands over half an emoji', async () => {
+      await writeFile(join(folder, 'long.md'), `a${'😀'.repeat(12_000)}`)
+      const part = text(await client.callTool({ name: 'read_note', arguments: { note: 'long.md' } }))
+      await rm(join(folder, 'long.md'))
+      assert.match(part, /offset 20000/)
+      assert.ok(part.isWellFormed())
     })
 
     test('fills the prompt and completes its argument', async () => {
@@ -182,7 +190,7 @@ test('asks for a full question when it searches by meaning, and says when it cou
   await Promise.all([plain.close(), close.close()])
   assert.match(byWords, /Words to look for/)
   assert.match(byMeaning, /full question/)
-  assert.match(text(result), /child process[\s\S]*words only/)
+  assert.match(text(result), /^\[These results match words only[\s\S]*child process/)
 })
 
 test('tells a subscribed client that the list of notes changed', async () => {

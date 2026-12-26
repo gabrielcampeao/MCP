@@ -7,7 +7,7 @@ npm test
 npm run check
 ```
 
-The tests start the real server as a separate process and talk to it over stdio and HTTP, with the current protocol and the older one. Two kinds of model are played by a small local server in some tests: one that breaks, to check what the host says, and an embedding model with known answers, to check the search. Nothing else is simulated.
+The tests start the real server as a separate process and talk to it over stdio and HTTP, with the current protocol and the older one. In some tests a stand-in plays the model: a chat model that breaks or gives a fixed answer, to check what the host does, and an embedding model with known answers, to check the search. Nothing else is simulated.
 
 Four tests need a real model and are skipped without one. Three run when `MODEL_URL` and `MODEL_NAME` are set, and one when `EMBED_URL` and `EMBED_MODEL` are.
 
@@ -71,7 +71,7 @@ Adding meaning should have helped at least the questions in other words, so I lo
 - The server cut each section at 700 characters, and sometimes the answer was after the cut. Now the server returns whole pieces of up to 2,000 characters.
 - Some sections do not say what they are about. "Delivery modes" never names MCP Events. Now each piece starts with the title of its note, as in [DPR](https://arxiv.org/abs/2004.04906).
 
-The weight comes from [Bruch and others](https://arxiv.org/abs/2210.11934), where a sum with that weight beat joining by position on nine collections. The scale is mine. The paper divides the score of the words by the highest one it found, so a question whose words appear almost nowhere still gives some text full marks. I divide it by the highest score the question could reach. [The search alone](#the-search-alone) compares the two.
+The weight comes from [Bruch and others](https://arxiv.org/abs/2210.11934), where a sum with that weight beat joining by position on nine collections. The scale is mine. The paper measures each score against the highest one it found, so a question whose words appear almost nowhere still gives some text full marks. Here the words are measured against the highest score the question could reach, and the meaning is the cosine as it is. [The search alone](#the-search-alone) compares the two.
 
 I found these faults with the questions of the first run, so those questions can no longer tell how good the search is. That takes new ones.
 

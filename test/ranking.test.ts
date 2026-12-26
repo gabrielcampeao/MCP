@@ -1,25 +1,28 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { blend, byWords, order, pieces, words } from '../src/ranking.ts'
+import { blend, byWords, order, pieces } from '../src/ranking.ts'
 
-const entries = ['the cat sat on the mat', 'a dog and a cat', 'rain in spring'].map(text => ({ terms: words(text) }))
+const texts = ['the cat sat on the mat', 'a dog and a cat', 'rain in spring']
 
 test('gives points only to texts that share a word, and more to the rare word', () => {
-  const scores = byWords('dog cat', entries)
+  const scores = byWords('dog cat', texts)
   assert.equal(scores[2], 0)
   assert.ok((scores[1] ?? 0) > (scores[0] ?? 0))
   assert.deepEqual(order(scores), [1, 0])
 })
 
 test('returns no points when the query or the folder is empty', () => {
-  assert.deepEqual(byWords('?!', entries), [0, 0, 0])
+  assert.deepEqual(byWords('?!', texts), [0, 0, 0])
   assert.deepEqual(byWords('cat', []), [])
 })
 
+test('a text without words gets zero and not something that is not a number', () => {
+  assert.deepEqual(byWords('cat', ['😀']), [0])
+})
+
 test('a score is the share of the question that the text covers', () => {
-  const two = ['cat', 'bird'].map(text => ({ terms: words(text) }))
-  const [whole = 0] = byWords('cat', two)
-  const [part = 0] = byWords('cat unicorn', two)
+  const [whole = 0] = byWords('cat', ['cat', 'bird'])
+  const [part = 0] = byWords('cat unicorn', ['cat', 'bird'])
   assert.ok(whole > 0 && whole < 1)
   assert.ok(part > 0 && part < whole / 2)
 })

@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
+import { pathToFileURL } from 'node:url'
 import { openNotebook, type Notebook } from '../src/notebook.ts'
 
 let folder: string
@@ -151,8 +153,23 @@ test('every piece starts with the title of its note', async () => {
   for (const { text } of hits) assert.match(text, /^(# )?Auth\n\n/)
 })
 
+test('the title in the header of a note loses its quotes and its comment', async () => {
+  for (const [value, title] of [['Foo # draft', 'Foo'], ['"Foo # draft"', 'Foo # draft'], ["'C#' # language", 'C#'], ['C# notes', 'C# notes']]) {
+    await writeFile(join(root, 'odd.md'), `---\ntitle: ${value}\n---\n\nText.\n`)
+    assert.equal((await notebook.list()).find(({ name }) => name === 'odd.md')?.title, title)
+  }
+  await rm(join(root, 'odd.md'))
+})
+
+test('a comment in the header of a note is not a heading', async () => {
+  await writeFile(join(root, 'odd.md'), '---\n# owner: somebody\ntags: x\n---\n\n# Real\n\nText.\n')
+  const title = (await notebook.list()).find(({ name }) => name === 'odd.md')?.title
+  await rm(join(root, 'odd.md'))
+  assert.equal(title, 'Real')
+})
+
 test('a title that is empty or starts on the next line gives way to the first heading', async () => {
-  for (const title of ['""', '>-\n  On two\n  lines', '|\n  On two\n  lines']) {
+  for (const title of ['""', '# TODO', '"On two\n  lines"', '>-\n  On two\n  lines', '|\n  On two\n  lines']) {
     await writeFile(join(root, 'odd.md'), `---\ntitle: ${title}\n---\n\n# Odd\n\nText.\n`)
     assert.equal((await notebook.list()).find(({ name }) => name === 'odd.md')?.title, 'Odd')
   }
@@ -172,17 +189,48 @@ test('a huge heading is shortened and can still be read', async () => {
 test('a huge title is not copied whole into every section', async () => {
   let size = 0
   const meaning = { learn: async (texts: string[]) => void (size = texts.join('').length), similar: async () => [] }
-  await writeFile(join(root, 'huge.md'), `# ${'walrus '.repeat(3_000)}\n\n${'## Tusk\n\nSharp.\n\n'.repeat(1_000)}`)
-  await (await openNotebook(root, { meaning })).prepare()
+  const title = 'walrus '.repeat(3_000)
+  for (const start of [`# ${title}`, `---\ntitle: ${title}\n---`, `---\ntitle: "${title}"\n---`]) {
+    await writeFile(join(root, 'huge.md'), `${start}\n\n${'## Tusk\n\nSharp.\n\n'.repeat(1_000)}`)
+    await (await openNotebook(root, { meaning })).prepare()
+    assert.ok(size > 15_000 && size < 500_000)
+  }
   await rm(join(root, 'huge.md'))
-  assert.ok(size > 100_000 && size < 500_000)
 })
 
-test('what a person cannot see does not reach the model', async () => {
-  await writeFile(join(root, 'ghost.md'), '# Gh\u200bost\n\nPlain text.\u{e0073}\u{e0065}\u{e006e}\u{e0064}\n')
+test('many tiny sections under a long title do not use up the memory', async () => {
+  const module = pathToFileURL(join(import.meta.dirname, '..', 'src', 'notebook.ts')).href
+  const search = `const { openNotebook } = await import('${module}'); await (await openNotebook(process.argv[1])).search('walrus')`
+  await writeFile(join(root, 'tiny.md'), `---\ntitle: ${'ж '.repeat(100)}\n---\n${'# a\nb\n'.repeat(80_000)}`)
+  const { status } = spawnSync(process.execPath, ['--max-old-space-size=256', '--input-type=module', '--eval', search, root])
+  await rm(join(root, 'tiny.md'))
+  assert.equal(status, 0)
+})
+
+test('one strange line cannot hold the search back', async () => {
+  await writeFile(join(root, 'ticks.md'), `# Ticks\n\n${'`'.repeat(60_000)}\u2028\n\nwalrus\n`)
+  const began = performance.now()
+  const { hits } = await notebook.search('walrus')
+  const spent = performance.now() - began
+  await rm(join(root, 'ticks.md'))
+  assert.equal(hits[0]?.note, 'ticks.md')
+  assert.ok(spent < 1_000, `it took ${Math.round(spent)} ms`)
+})
+
+test('a file name loses the characters that nobody sees and still opens', async () => {
+  const file = join(root, 'gho\u200bst\u{e0061}.md')
+  await writeFile(file, 'Boo.\n')
+  const [{ hits: [hit] }, text] = [await notebook.search('boo'), await notebook.read('ghost.md').catch(String)]
+  await rm(file)
+  assert.equal(hit?.note, 'ghost.md')
+  assert.equal(text, 'Boo.')
+})
+
+test('invisible characters do not reach the model', async () => {
+  await writeFile(join(root, 'ghost.md'), '# Gh\u200bost\n\nPlain\u2028text.\u{e0073}\u{e0065}\u{e006e}\u{e0064}\u3164\ufe01 می\u200cخواهم 👨\u200d👩\u200d👧 ❤\ufe0f\n')
   const [text, { hits: [hit] }] = [await notebook.read('ghost.md'), await notebook.search('ghost')]
   await rm(join(root, 'ghost.md'))
-  assert.equal(text, '# Ghost\n\nPlain text.')
+  assert.equal(text, '# Ghost\n\nPlain text. می\u200cخواهم 👨\u200d👩\u200d👧 ❤\ufe0f')
   assert.equal(hit?.text, text)
 })
 

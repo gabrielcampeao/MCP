@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { meaningFromEnvironment } from '../src/meaning.ts'
 import { openNotebook } from '../src/notebook.ts'
-import { blend, byWords, order, pieces, words } from '../src/ranking.ts'
+import { blend, byWords, order, pieces } from '../src/ranking.ts'
 
 type Text = { _id: string; title?: string; text: string }
 type Question = { kind: string; ask: string; evidence?: string[] }
@@ -21,7 +21,7 @@ const gain = (grades: number[]) => grades.reduce((sum, grade, position) => sum +
 
 function byPosition(lists: number[][]) {
   const total = new Array<number>(lists[0]?.length ?? 0).fill(0)
-  for (const list of lists) for (const [position, index] of order(list).entries()) total[index] = (total[index] ?? 0) + 1 / (61 + position)
+  for (const list of lists) for (const [position, index] of order(list).slice(0, 100).entries()) total[index] = (total[index] ?? 0) + 1 / (61 + position)
   return total
 }
 
@@ -31,13 +31,12 @@ function asInThePaper(shared: number[], near: number[]) {
 }
 
 async function searcher(name: string, texts: string[]) {
-  const entries = texts.map(text => ({ terms: words(text) }))
   for (let start = 0; start < texts.length; start += 256) {
     await learn(texts.slice(start, start + 256))
     console.error(`${name}: ${Math.min(start + 256, texts.length)} of ${texts.length} pieces read`)
   }
   return async (question: string): Promise<[string, number[]][]> => {
-    const shared = byWords(question, entries)
+    const shared = byWords(question, texts)
     const near = await similar(question, texts)
     const ways = { words: shared, meaning: near, position: byPosition([shared, near]), paper: asInThePaper(shared, near), server: blend(shared, near) }
     return Object.entries(ways).map(([way, scores]) => [way, order(scores)])

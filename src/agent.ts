@@ -6,7 +6,7 @@ export type Answer = { text: string; looked: boolean; modelCalls: number; toolCa
 const maxTurns = 8
 const system =
   'You answer questions about a folder of notes that you cannot see. The only way to know what they say is to call a tool, so search before every answer. If the search finds nothing useful, say that the notes do not cover it.'
-const nudge = 'You answered without looking. Call search_notes now with the main words of my question.'
+const nudge = 'You answered without looking. Call search_notes now.'
 
 export async function prepare(client: Client, question: string) {
   const { tools } = await client.listTools()

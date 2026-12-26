@@ -52,6 +52,11 @@ test('compares the question with each text, whatever order the server answers in
   assert.equal(far, 0)
 })
 
+test('a text that points the other way scores below zero', async () => {
+  reply = input => ({ body: { data: input.map((text, index) => ({ index, embedding: text === 'hot' ? [1, 0] : [-1, 0] })) } })
+  assert.deepEqual(await open().similar('hot', ['cold']), [-1])
+})
+
 test('accepts an address that ends with a slash', async () => {
   assert.equal((await open({ url: `${url}/` }).similar('banana', ['one'])).length, 1)
 })

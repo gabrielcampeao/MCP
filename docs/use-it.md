@@ -78,7 +78,7 @@ The first time, the model has to read every note. Until it finishes, the results
 
 Privacy:
 
-- If `EMBED_URL` is not on your computer, the text of all your notes and every search are sent to that address. Use one that starts with `https`.
+- If `EMBED_URL` is not on your computer, the text of all your notes goes to that address as soon as the server starts, and every search goes there too. For a note without a title, the name of its file and folder goes too. Use an address that starts with `https`.
 - The cache has hashes and numbers in place of the text, but [numbers like these can reveal much of the text](https://arxiv.org/abs/2310.06816) they came from. Keep the folder as private as the notes, and delete it to erase them.
 - If the address needs a key, do not write the key in a file that you commit.
 

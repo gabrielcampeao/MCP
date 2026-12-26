@@ -13,21 +13,21 @@ export function pieces(text: string, title = '', heading = ''): string[] {
   })
 }
 
-export function byWords(query: string, entries: { terms: string[] }[]): number[] {
+export function byWords(query: string, texts: string[]): number[] {
   const wanted = [...new Set(words(query))]
-  const average = entries.reduce((sum, entry) => sum + entry.terms.length, 0) / entries.length
-  const weights = wanted.map(word => {
-    const holders = entries.filter(entry => entry.terms.includes(word)).length
-    return Math.log(1 + (entries.length - holders + 0.5) / (holders + 0.5))
+  const found = texts.map(text => {
+    const terms = words(text)
+    return { length: terms.length, counts: wanted.map(word => terms.filter(term => term === word).length) }
+  })
+  const average = found.reduce((sum, { length }) => sum + length, 0) / texts.length || 1
+  const weights = wanted.map((_, index) => {
+    const holders = found.filter(({ counts }) => counts[index]).length
+    return Math.log(1 + (texts.length - holders + 0.5) / (holders + 0.5))
   })
   const highest = weights.reduce((sum, weight) => sum + weight * (termSaturation + 1), 0) || 1
-  return entries.map(({ terms }) => {
-    const damping = termSaturation * (1 - lengthPenalty + (lengthPenalty * terms.length) / average)
-    const score = wanted.reduce((sum, word, index) => {
-      const count = terms.filter(term => term === word).length
-      return sum + ((weights[index] ?? 0) * count * (termSaturation + 1)) / (count + damping)
-    }, 0)
-    return score / highest
+  return found.map(({ length, counts }) => {
+    const damping = termSaturation * (1 - lengthPenalty + (lengthPenalty * length) / average)
+    return counts.reduce((sum, count, index) => sum + ((weights[index] ?? 0) * count * (termSaturation + 1)) / (count + damping), 0) / highest
   })
 }
 
