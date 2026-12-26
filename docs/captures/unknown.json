@@ -1,6 +1,6 @@
 [
   {
-    "ms": 7,
+    "ms": 5,
     "from": "client",
     "message": {
       "method": "tools/list",
@@ -23,7 +23,7 @@
     }
   },
   {
-    "ms": 315,
+    "ms": 221,
     "from": "server",
     "message": {
       "result": {
@@ -119,6 +119,13 @@
                 "heading": {
                   "description": "Heading to read, without the # signs",
                   "type": "string"
+                },
+                "offset": {
+                  "default": 0,
+                  "description": "Where to continue a long note",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
                 }
               },
               "required": [
@@ -146,7 +153,7 @@
     }
   },
   {
-    "ms": 2408,
+    "ms": 5101,
     "from": "client",
     "message": {
       "method": "tools/call",
@@ -174,7 +181,7 @@
     }
   },
   {
-    "ms": 2415,
+    "ms": 5111,
     "from": "server",
     "message": {
       "result": {

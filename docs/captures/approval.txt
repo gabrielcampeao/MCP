@@ -9,4 +9,4 @@ Start with ReAct, then MCPTox.
 Save? [y/N] 
 The note titled "Reading list" has been successfully saved with the content: "Start with ReAct, then MCPTox."
 
-2 model calls, 1 tool call, 1,315 tokens read, 63 written
+2 model calls, 1 tool call, 1,419 tokens read, 63 written

@@ -1,5 +1,5 @@
 The model calls search_notes {"query": "OpenAI announce support for MCP", "limit": 5}
 
-OpenAI announced support for the Model Context Protocol (MCP) on March 26, 2025, starting with its Agents SDK. This information is from the `history.md` file.
+OpenAI announced support for the Model Context Protocol (MCP) on **March 26, 2025**, and it was first introduced in its **Agents SDK**. This information is from the `history.md` note.
 
-2 model calls, 1 tool call, 1,525 tokens read, 74 written
+2 model calls, 1 tool call, 1,629 tokens read, 81 written

@@ -1,5 +1,6 @@
+The model answered without looking. Asking again.
 The model calls search_notes {"query": "MCP server cost", "limit": 5}
 
-The notes do not contain information about the monthly cost of an MCP server.
+The provided notes do not contain information about the cost of an MCP server per month.
 
-2 model calls, 1 tool call, 1,439 tokens read, 45 written
+3 model calls, 1 tool call, 2,190 tokens read, 78 written

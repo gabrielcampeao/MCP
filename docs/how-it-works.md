@@ -11,6 +11,8 @@ This page follows one real question through every message. For the short version
 
 The host is the application the person uses. It talks to the model, decides what the model may see and asks for permission. Inside the host there is one client for each server, and each server offers data and actions.
 
+A host that runs a model in a loop, giving it tools and feeding the results back, is also called a harness. OpenAI uses the word for the [core loop of Codex](https://openai.com/index/unrolling-the-codex-agent-loop/), and Anthropic for [the system that lets a model act as an agent](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). The word has [no settled definition](https://arxiv.org/abs/2610.40917). In this repository the host is [`src/host.ts`](../src/host.ts), and the loop inside it is [`src/agent.ts`](../src/agent.ts).
+
 The model does not speak MCP. The host asks the server for its tools, rewrites that list in the format the model expects and sends it along with the question. When the model asks for a tool, the host makes the call.
 
 This is also how MCP relates to function calling. Function calling is the agreement between the application and the model. MCP is the agreement between the application and whoever runs the function. A host uses both.
@@ -31,7 +33,18 @@ Behind those lines, four parties took turns. Blue is what the client sends and o
   <img src="images/exchange-light.png" alt="Sequence: the person asks, the host lists the tools of the server, sends question and tools to the model, the model wants search_notes, the host calls the server, five sections come back, the model writes the answer and the host shows it.">
 </picture>
 
-The search took 8 ms. The model needed 6.9 seconds to decide that it wanted to search.
+The search took 7 ms. The model needed about 2 seconds to decide that it wanted to search.
+
+## What the model reads
+
+The model keeps nothing between calls. The host sends the whole conversation every time, and it grows with each result.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/context-dark.png">
+  <img src="images/context-light.png" alt="What the model reads in each call. The first call has about 540 tokens and most are the rules and tool list of the server. The second has about 1,090: the same content again, plus the request and 5 sections of the notes.">
+</picture>
+
+I measured each part by sending the conversation to the model piece by piece and reading the token count it reported. The two calls add up to 1,629 tokens, the same number the run printed. The tool list includes the few lines that the model's own format puts around it. The numbers are in [`captures/context.json`](captures/context.json), and [`scripts/capture.ts`](../scripts/capture.ts) repeats the measurement.
 
 ## What a message looks like
 
@@ -86,13 +99,34 @@ A failure can happen at two levels. If the tool runs and fails, the result carri
 Until revision 2025-11-25, a connection began with a handshake and both sides remembered it. Revision 2026-07-28 removed the handshake and the session. Each request now carries its own version and capabilities in `_meta`, so any copy of a server can answer any request.
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/sessions-dark.png">
+  <img src="images/sessions-light.png" alt="Before, with a session open, every request had to reach the server copy that held it, or the copies had to share it. Now each request brings its version and what the app supports, so any copy can answer.">
+</picture>
+
+Under the old rules, whoever ran several copies of a server had to send each client back to the same copy or share the sessions among them. The maintainers call this change one of the most requested by people who run servers.
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/handshake-dark.png">
   <img src="images/handshake-light.png" alt="Up to 2025-11-25 a tool call takes five messages: initialize, result, notifications/initialized, tools/call and result. Since 2026-07-28 it takes two: tools/call and complete.">
 </picture>
 
 Both sides of the picture are the same search on this server. A client that wants to know what a server offers can still ask with `server/discover`, which is optional. The SDK used here makes that call once in a separate process before it connects, and the picture leaves it out.
 
-Many clients still use the older revisions. This server answers both generations.
+| | Up to 2025-11-25 | Since 2026-07-28 |
+| --- | --- | --- |
+| Agreeing on a version | `initialize`, its result and `notifications/initialized` | `_meta` of every request. A version the server does not know gets error -32022 |
+| Learning what the server offers | In the result of `initialize` | `server/discover`, at any time |
+| Session | Optional `Mcp-Session-Id` header over HTTP | None. A server that needs state returns an identifier, and the model passes it back as an argument. The identifier does not prove who is calling, so the server [must check that](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) |
+| Question to the person | The server sends its own request, `elicitation/create` | The result is `input_required`, and the client repeats the call with the reply |
+| Notices of change | A GET stream and `resources/subscribe` | `subscriptions/listen` |
+| Broken stream | The client could resume it with `Last-Event-ID` | The client sends a new request |
+| Reuse of lists | No rule | `ttlMs` and `cacheScope` say how long a list is fresh and who may keep it |
+| Long work | Experimental tasks in the core | An extension |
+| Sampling, roots and logging | Part of the protocol | Deprecated. They keep working for at least twelve months |
+
+The full list is in the [official changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog).
+
+Many clients still use the older revisions, and this server answers both generations. The client of the TypeScript SDK also starts with the old handshake unless it is told otherwise, so [`src/host.ts`](../src/host.ts) asks for 2026-07-28 by name.
 
 ## Two ways to connect
 
