@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
+import { existsSync } from 'node:fs'
 import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
@@ -103,15 +104,16 @@ test('does not show a password written in the address', async () => {
   assert.doesNotMatch(output, /hidden/)
 })
 
-test('hands the embedding settings to the server', async () => {
-  let learned = (_: string | undefined) => {}
-  const key = new Promise<string | undefined>(resolve => { learned = resolve })
-  const embedding = createServer((request, response) => {
-    learned(request.headers.authorization)
-    response.writeHead(503).end()
+test('hands the embedding settings and the cache folder to the server', async () => {
+  const keys: (string | undefined)[] = []
+  const cache = join(folder, 'mcp-fieldnotes')
+  const embedding = createServer(async (request, response) => {
+    keys.push(request.headers.authorization)
+    const { input } = JSON.parse(Buffer.concat(await request.toArray()).toString())
+    response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ data: input.map((_: string, index: number) => ({ index, embedding: [1, 0] })) }))
   })
   const model = createServer(async (_, response) => {
-    await Promise.race([key, setTimeout(5_000, undefined, { ref: false })])
+    for (let turn = 0; turn < 50 && !existsSync(cache); turn++) await setTimeout(100)
     response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: 'Hi' } }] }))
   })
   const [embedUrl, modelUrl] = await Promise.all(
@@ -123,6 +125,7 @@ test('hands the embedding settings to the server', async () => {
   const { code, output } = await ask(['--notes', folder, 'Hello?'], '', { MODEL_URL: modelUrl, MODEL_NAME: 'x', EMBED_URL: embedUrl, EMBED_MODEL: 'y', EMBED_KEY: 'not-a-real-key', XDG_CACHE_HOME: folder })
   for (const server of [embedding, model]) server.close()
   assert.equal(code, 0, output)
-  assert.equal(await Promise.race([key, setTimeout(100, 'never asked')]), 'Bearer not-a-real-key')
+  assert.deepEqual([...new Set(keys)], ['Bearer not-a-real-key'])
+  assert.ok(existsSync(cache))
   assert.ok(!output.includes('not-a-real-key'))
 })

@@ -25,7 +25,7 @@ async function connect(notes: string, write: boolean, log?: string) {
   client.setRequestHandler('elicitation/create', async ({ params }) =>
     (await confirm(params.message)) ? { action: 'accept', content: { save: true } } : { action: 'decline' }
   )
-  const env = Object.fromEntries(Object.entries(process.env).flatMap(([name, value = '']) => (name.startsWith('EMBED_') ? [[name, value]] : [])))
+  const env = Object.fromEntries(Object.entries(process.env).flatMap(([name, value = '']) => (name.startsWith('EMBED_') || name === 'XDG_CACHE_HOME' ? [[name, value]] : [])))
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [...tap, ...server], env }))
   return client
 }
