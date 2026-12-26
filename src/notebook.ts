@@ -38,6 +38,10 @@ function split(text: string): Section[] {
   return sections.filter(section => section.lines.some(line => line.trim()))
 }
 
+const hidePath = ({ code }: NodeJS.ErrnoException): never => {
+  throw Object.assign(new Error(`Cannot use the notes folder: ${code}`), { code })
+}
+
 const hasText = (section: Section) => section.lines.slice(section.level ? 1 : 0).some(line => line.trim())
 
 function slug(title: string) {
@@ -55,7 +59,7 @@ export async function openNotebook(folder: string, options: { meaning?: Meaning;
 
   async function names(folder = root): Promise<string[]> {
     const found: string[] = []
-    for (const entry of await readdir(folder, { withFileTypes: true })) {
+    for (const entry of await readdir(folder, { withFileTypes: true }).catch(hidePath)) {
       if (entry.name.startsWith('.') || entry.name === 'node_modules') continue
       const path = join(folder, entry.name)
       if (entry.isDirectory()) found.push(...(await names(path)))
@@ -64,7 +68,7 @@ export async function openNotebook(folder: string, options: { meaning?: Meaning;
     return found.sort()
   }
 
-  const load = async (name: string) => clean(await readFile(join(root, name), 'utf8'))
+  const load = async (name: string) => clean(await readFile(join(root, name), 'utf8').catch(hidePath))
   const loadIfThere = (name: string) =>
     load(name).catch(error => {
       if (error.code === 'ENOENT') return ''
@@ -94,7 +98,7 @@ export async function openNotebook(folder: string, options: { meaning?: Meaning;
   async function draft(title: string, body: string) {
     const heading = plain(title).replace(/\s+/g, ' ').trim()
     const name = slug(heading)
-    if ((await readdir(root)).some(entry => entry.toLowerCase() === name)) throw new Error(`${name} already exists`)
+    if ((await readdir(root).catch(hidePath)).some(entry => entry.toLowerCase() === name)) throw new Error(`${name} already exists`)
     return { name, text: `# ${heading}\n\n${plain(body).trim()}\n` }
   }
 
@@ -147,7 +151,7 @@ export async function openNotebook(folder: string, options: { meaning?: Meaning;
     async add(title, body) {
       const { name, text } = await draft(title, body)
       await writeFile(join(root, name), text, { flag: 'wx' }).catch(error => {
-        throw error.code === 'EEXIST' ? new Error(`${name} already exists`) : error
+        throw error.code === 'EEXIST' ? new Error(`${name} already exists`) : hidePath(error)
       })
       return name
     }

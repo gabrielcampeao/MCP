@@ -115,7 +115,8 @@ for (const [way, ask] of Object.entries(ways)) {
     } catch (error) {
       const { message } = error as Error
       if (dead.test(message)) throw error
-      list.push({ verdict: 'failed', tokens: 0, text: message })
+      console.error(message)
+      list.push({ verdict: 'failed', tokens: 0, text: message.split(':', 1).join() })
     }
     console.error(`${way} ${list.length} of ${questions.length}: ${list.at(-1)?.verdict}`)
   }

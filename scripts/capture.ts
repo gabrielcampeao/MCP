@@ -9,6 +9,8 @@ import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
 import { callTool, prepare } from '../src/agent.ts'
 import { checkModel, complete, type Message } from '../src/model.ts'
 
+delete process.env.EMBED_URL
+
 const root = join(import.meta.dirname, '..')
 const source = (name: string) => join(root, 'src', name)
 const output = join(root, 'docs', 'captures')

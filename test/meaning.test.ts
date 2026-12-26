@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { appendFile, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { once } from 'node:events'
+import { appendFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -8,7 +9,7 @@ import { after, before, beforeEach, test } from 'node:test'
 import { openMeaning } from '../src/meaning.ts'
 import { openNotebook } from '../src/notebook.ts'
 
-type Reply = { status?: number; body: unknown }
+type Reply = { status?: number; location?: string; body: unknown }
 
 const { EMBED_URL = '', EMBED_MODEL = '', EMBED_KEY, EMBED_PREFIX } = process.env
 const skip = EMBED_URL && EMBED_MODEL ? false : 'set EMBED_URL and EMBED_MODEL to run it with a real model'
@@ -28,8 +29,8 @@ before(async () => {
     for await (const chunk of request) body += chunk
     const { input } = JSON.parse(body) as { input: string[] }
     asked.push(input)
-    const { status = 200, body: answer } = request.url === '/v1/embeddings' ? await reply(input) : { status: 404, body: {} }
-    response.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(answer))
+    const { status = 200, location = '', body: answer } = request.url === '/v1/embeddings' ? await reply(input) : { status: 404, body: {} }
+    response.writeHead(status, { 'content-type': 'application/json', location }).end(typeof answer === 'string' ? answer : JSON.stringify(answer))
   })
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
   url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`
@@ -109,6 +110,16 @@ test('keeps working when the cache cannot be written', async context => {
   assert.equal(log.mock.callCount(), 1)
 })
 
+test('keeps working when the cache cannot be read', async context => {
+  const log = context.mock.method(console, 'error', () => {})
+  await open().learn(['one'])
+  const [name = ''] = await readdir(cache)
+  await rm(join(cache, name))
+  await mkdir(join(cache, name))
+  assert.equal((await open().similar('one', ['one'])).length, 1)
+  assert.equal(log.mock.callCount(), 1)
+})
+
 test('a search during the first reading waits for it and asks for no text twice', async () => {
   const meaning = open()
   const reading = meaning.learn(['one', 'two'])
@@ -125,6 +136,21 @@ test('says what went wrong without showing the key', async () => {
   reply = () => ({ body: { data: [{ index: 0, embedding: ['x'] }] } })
   await assert.rejects(open().similar('a', ['b']), /not a list of numbers/)
   await assert.rejects(open({ url: 'http://127.0.0.1:9/v1' }).similar('a', ['b']), /Cannot reach/)
+  reply = () => ({ body: 'private' })
+  await assert.rejects(open().similar('a', ['b']), error => /JSON/.test(String(error)) && !/priv/.test(String(error)))
+})
+
+test('does not follow the model to another address', async context => {
+  let reached = false
+  const other = createServer((_, response) => {
+    reached = true
+    response.end('{}')
+  })
+  context.after(() => other.close())
+  await once(other.listen(0, '127.0.0.1'), 'listening')
+  reply = () => ({ status: 307, location: `http://127.0.0.1:${(other.address() as AddressInfo).port}`, body: {} })
+  await assert.rejects(open().similar('a', ['b']), /answered 307/)
+  assert.equal(reached, false)
 })
 
 test('refuses an address or a name that is missing', () => {

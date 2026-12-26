@@ -171,6 +171,15 @@ test('add keeps the file inside the folder and refuses titles with no usable nam
   await assert.rejects(notebook.add('NUL', 'x'), /reserved/)
 })
 
+test('an error does not tell where the folder is', async () => {
+  const lost = await mkdtemp(join(tmpdir(), 'lost-'))
+  const notebook = await openNotebook(lost)
+  await rm(lost, { recursive: true })
+  for (const work of [notebook.list(), notebook.search('x'), notebook.read('x.md'), notebook.add('x', 'y')]) {
+    await assert.rejects(work, error => /ENOENT/.test(String(error)) && !String(error).includes('lost-'))
+  }
+})
+
 test('opening something that is not a folder fails with a clear message', async () => {
   await assert.rejects(openNotebook(join(folder, 'missing')), /Not a folder/)
   await assert.rejects(openNotebook(join(root, 'plain.md')), /Not a folder/)

@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path'
 
 const data = join(import.meta.dirname, 'data')
 const official = { repository: 'modelcontextprotocol/modelcontextprotocol', commit: 'c33716f4d9605b149876361fe8a924518018e89d' }
-const pages = /^docs\/((specification|docs)\/2026-07-28|extensions|registry|community)\/.+\.mdx$/
+const pages = /^(?!.*\.\.)docs\/((specification|docs)\/2026-07-28|extensions|registry|community)\/[\w./-]+\.mdx$/
 const generated = 'docs/specification/2026-07-28/schema.mdx'
 const collections = {
   scifact: 'cf10ab6856b15b0e670ef8ae5dae4e266c12d035',

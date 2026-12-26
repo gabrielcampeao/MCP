@@ -22,7 +22,7 @@ before(async () => {
 after(() => rm(folder, { recursive: true, force: true }))
 
 async function ask(args: string[], answer = '', env = {}) {
-  const child = spawn(process.execPath, [host, ...args], { stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, ...env } })
+  const child = spawn(process.execPath, [host, ...args], { stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, EMBED_URL: '', ...env } })
   let output = ''
   for (const stream of [child.stdout, child.stderr]) stream.on('data', chunk => { output += chunk })
   child.stdin.end(answer)
@@ -76,10 +76,12 @@ test('explains a broken answer and never shows the key', async () => {
     [200, { choices: [{ finish_reason: 'length', message: { content: 'half an ans' } }] }, /cut off after 1024 tokens/],
     [200, { choices: [{ finish_reason: 'stop', message: { content: null } }] }, /empty answer/],
     [200, { error: 'busy' }, /empty answer/],
-    [401, { error: `bad key ${secret}` }, /answered 401/]
+    [401, { error: `bad key ${secret}` }, /answered 401/],
+    [307, {}, /answered 307/],
+    [200, secret, /did not answer with JSON/]
   ]
   for (const [status, body, expected] of cases) {
-    const broken = createServer((_, response) => response.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(body)))
+    const broken = createServer((_, response) => response.writeHead(status, { 'content-type': 'application/json', location: 'http://127.0.0.1:9' }).end(typeof body === 'string' ? body : JSON.stringify(body)))
     await once(broken.listen(0, '127.0.0.1'), 'listening')
     const address = `http://127.0.0.1:${(broken.address() as AddressInfo).port}/v1`
     const { code, output } = await ask(['--notes', folder, 'Hello?'], '', { MODEL_URL: address, MODEL_NAME: 'x', MODEL_KEY: secret })

@@ -42,9 +42,17 @@ export function openMeaning({ url, model, key, prefix = '', cache = join(process
   let saving = true
   let learning: Promise<void> = load()
 
+  function stopSaving(error: Error) {
+    saving = false
+    console.error(`Cannot use the cache, so the vectors stay in memory: ${error.message}`)
+  }
+
   async function load() {
-    const lines = (await readFile(file, 'utf8').catch(() => '')).split('\n')
-    for (const line of lines) {
+    const text = await readFile(file, 'utf8').catch(error => {
+      if (error.code !== 'ENOENT') stopSaving(error)
+      return ''
+    })
+    for (const line of text.split('\n')) {
       const [, id, data] = line.match(/^([0-9a-f]{64}) ([\w+/]+=*)$/) ?? []
       const bytes = Buffer.from(data ?? '', 'base64')
       if (id && bytes.length && bytes.length % 4 === 0) known.set(id, new Float32Array(new Uint8Array(bytes).buffer))
@@ -54,11 +62,10 @@ export function openMeaning({ url, model, key, prefix = '', cache = join(process
   async function save(lines: string[]) {
     if (!saving) return
     try {
-      await mkdir(cache, { recursive: true })
-      await appendFile(file, `\n${lines.join('\n')}\n`)
+      await mkdir(cache, { recursive: true, mode: 0o700 })
+      await appendFile(file, `\n${lines.join('\n')}\n`, { mode: 0o600 })
     } catch (error) {
-      saving = false
-      console.error(`Cannot write the cache, so the vectors stay in memory: ${(error as Error).message}`)
+      stopSaving(error as Error)
     }
   }
 
@@ -67,12 +74,15 @@ export function openMeaning({ url, model, key, prefix = '', cache = join(process
       method: 'POST',
       headers: { 'content-type': 'application/json', ...(key && { authorization: `Bearer ${key}` }) },
       body: JSON.stringify({ model, input }),
+      redirect: 'manual',
       signal: AbortSignal.timeout(requestTimeout)
     }).catch(() => {
       throw new Error(`Cannot reach the embedding model at ${new URL(address).host}`)
     })
     if (!response.ok) throw new Error(`The embedding model answered ${response.status}`)
-    const { data = [] } = (await response.json()) as Reply
+    const { data = [] } = (await response.json().catch(() => {
+      throw new Error('The embedding model did not answer with JSON')
+    })) as Reply
     if (data.length !== input.length) throw new Error(`Sent ${input.length} text(s) to the embedding model and got ${data.length} back`)
     return data
       .sort((a, b) => a.index - b.index)
