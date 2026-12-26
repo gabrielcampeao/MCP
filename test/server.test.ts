@@ -97,14 +97,21 @@ for (const [name, options] of [['2026-07-28', current], ['the older handshake', 
       assert.match((contents[0] as { text: string }).text, /Tudo/)
     })
 
-    test('cuts a very long note and says how to read the rest', async () => {
-      await writeFile(join(folder, 'long.md'), `# Long\n\n${'word '.repeat(6000)}\n\n## Ending\n\nlast words\n`)
-      const whole = text(await client.callTool({ name: 'read_note', arguments: { note: 'long.md' } }))
-      const part = text(await client.callTool({ name: 'read_note', arguments: { note: 'long.md', heading: 'Ending' } }))
+    test('hands over a very long note in parts, with nothing lost', async () => {
+      const note = `# Long\n\n${'word '.repeat(9000)}end`
+      await writeFile(join(folder, 'long.md'), note)
+      let whole = ''
+      let calls = 0
+      for (let offset: number | undefined = 0; offset !== undefined && calls < 9; calls++) {
+        const part = text(await client.callTool({ name: 'read_note', arguments: { note: 'long.md', offset } }))
+        assert.ok(part.length < 20_200)
+        const next: RegExpMatchArray | null = part.match(/\n\n\[Characters \d+ to (\d+) of 45011\. Call read_note again with offset \1 for the rest\.\]$/)
+        whole += next ? part.slice(0, next.index) : part
+        offset = next ? Number(next[1]) : undefined
+      }
       await rm(join(folder, 'long.md'))
-      assert.ok(whole.length < 21_000)
-      assert.match(whole, /Cut at 20000 of 30\d\d\d characters\. Read one heading at a time: Long, Ending$/)
-      assert.equal(part, '## Ending\n\nlast words')
+      assert.equal(calls, 3)
+      assert.equal(whole, note)
     })
 
     test('fills the prompt and completes its argument', async () => {

@@ -1,6 +1,6 @@
 [
   {
-    "ms": 5,
+    "ms": 9,
     "from": "client",
     "message": {
       "method": "tools/list",
@@ -23,7 +23,7 @@
     }
   },
   {
-    "ms": 193,
+    "ms": 238,
     "from": "server",
     "message": {
       "result": {
@@ -146,7 +146,7 @@
     }
   },
   {
-    "ms": 1955,
+    "ms": 7137,
     "from": "client",
     "message": {
       "method": "tools/call",
@@ -174,7 +174,7 @@
     }
   },
   {
-    "ms": 1962,
+    "ms": 7145,
     "from": "server",
     "message": {
       "result": {

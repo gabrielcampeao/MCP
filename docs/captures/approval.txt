@@ -1,4 +1,4 @@
-add_note {"title": "Reading list", "body": "Start with ReAct, then MCPTox."}
+The model calls add_note {"title": "Reading list", "body": "Start with ReAct, then MCPTox."}
 
 Save this as reading-list.md?
 
@@ -6,6 +6,7 @@ Save this as reading-list.md?
 
 Start with ReAct, then MCPTox.
 
-
 Save? [y/N] 
 The note titled "Reading list" has been successfully saved with the content: "Start with ReAct, then MCPTox."
+
+2 model calls, 1 tool call, 1,315 tokens read, 63 written

@@ -45,9 +45,8 @@ async function run() {
     const { text, looked, modelCalls, toolCalls, tokensRead, tokensWritten } = await answer(client, question, event => console.log(plain(event)))
     console.log(`\n${plain(text)}\n`)
     if (!looked) console.log('Warning: no note was read for this answer.')
-    console.log(
-      `${count(modelCalls, 'model call')}, ${count(toolCalls, 'tool call')}, ${tokensRead.toLocaleString('en')} tokens read, ${tokensWritten.toLocaleString('en')} written`
-    )
+    const tokens = tokensRead ? `${tokensRead.toLocaleString('en')} tokens read, ${tokensWritten.toLocaleString('en')} written` : 'tokens not reported'
+    console.log(`${count(modelCalls, 'model call')}, ${count(toolCalls, 'tool call')}, ${tokens}`)
   } finally {
     await client.close()
   }

@@ -65,7 +65,7 @@ const outcomes: Record<string, Outcome[]> = {}
 for (const [name, way] of Object.entries(ways)) {
   outcomes[name] = []
   for (const question of questions) {
-    const { text, tokens } = await way(question.ask).catch(error => ({ text: `Error: ${error.message}`, tokens: 0 }))
+    const { text, tokens } = await way(question.ask)
     outcomes[name].push({ verdict: judge(question, text), tokens, text })
   }
 }

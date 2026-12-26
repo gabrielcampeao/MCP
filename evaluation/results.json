@@ -1,0 +1,800 @@
+{
+  "model": "qwen3-4b",
+  "summary": [
+    {
+      "way": "alone",
+      "right": 10,
+      "total": 40,
+      "interval": [
+        14,
+        40
+      ],
+      "answerable": {
+        "right": 2,
+        "declined": 20,
+        "wrong": 8
+      },
+      "unanswerable": {
+        "right": 8,
+        "wrong": 2
+      },
+      "tokensPerQuestion": 49
+    },
+    {
+      "way": "pasted",
+      "right": 40,
+      "total": 40,
+      "interval": [
+        91,
+        100
+      ],
+      "answerable": {
+        "right": 30,
+        "declined": 0,
+        "wrong": 0
+      },
+      "unanswerable": {
+        "right": 10,
+        "wrong": 0
+      },
+      "tokensPerQuestion": 3597
+    },
+    {
+      "way": "server",
+      "right": 38,
+      "total": 40,
+      "interval": [
+        83,
+        99
+      ],
+      "answerable": {
+        "right": 28,
+        "declined": 2,
+        "wrong": 0
+      },
+      "unanswerable": {
+        "right": 10,
+        "wrong": 0
+      },
+      "tokensPerQuestion": 1642
+    }
+  ],
+  "comparisons": [
+    {
+      "first": "server",
+      "second": "alone",
+      "onlyFirst": 28,
+      "onlySecond": 0,
+      "p": 7.450580596923828e-9
+    },
+    {
+      "first": "server",
+      "second": "pasted",
+      "onlyFirst": 0,
+      "onlySecond": 2,
+      "p": 0.5
+    }
+  ],
+  "answers": [
+    {
+      "ask": "On what date did Anthropic announce MCP?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 44,
+        "text": "Anthropic announced MCP (Multimodal Control Protocol) on June 12, 2024."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3592,
+        "text": "Anthropic announced MCP on November 25, 2024."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1590,
+        "text": "Anthropic announced MCP on **November 25, 2024**. This information is found in the \"November 2024: the announcement\" section of the `history.md` note."
+      }
+    },
+    {
+      "ask": "Who created MCP at Anthropic?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 42,
+        "text": "I do not know who specifically created MCP at Anthropic."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3590,
+        "text": "David Soria Parra and Justin Spahr-Summers created MCP at Anthropic."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1581,
+        "text": "David Soria Parra and Justin Spahr-Summers created MCP at Anthropic. This information is from the \"November 2024: the announcement\" section in the history.md file."
+      }
+    },
+    {
+      "ask": "Which company followed OpenAI and adopted MCP in April 2025?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 51,
+        "text": "I do not know which company followed OpenAI and adopted MCP in April 2025. This information appears to be fictional or speculative, as no such event has been reported or verified."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3599,
+        "text": "Google DeepMind followed OpenAI and adopted MCP on April 9, 2025."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1716,
+        "text": "The company that followed OpenAI and adopted MCP in April 2025 was **Google DeepMind**. This is mentioned in the \"2025: other companies adopt it\" section of the history.md note, which states that Google DeepMind followed OpenAI's announcement on April 9, 2025."
+      }
+    },
+    {
+      "ask": "Which organization received MCP from Anthropic in December 2025?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 50,
+        "text": "I do not know which organization received MCP from Anthropic in December 2025, as this information is not available or accurate—MCP (Microsoft Cloud Platform) is not a known product or initiative from Anthropic, and no such event in December 2025 has been reported."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3598,
+        "text": "The Agentic AI Foundation received MCP from Anthropic in December 2025."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1753,
+        "text": "The organization that received MCP from Anthropic in December 2025 is the **Agentic AI Foundation**, a fund under the Linux Foundation. This information is from the note *history.md*."
+      }
+    },
+    {
+      "ask": "How many active MCP servers did the December 2025 announcement count?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 51,
+        "text": "I do not know how many active MCP servers the December 2025 announcement counted, as no such announcement has been made or verified as of now."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3599,
+        "text": "The provided notes do not specify the number of active MCP servers counted in the December 2025 announcement. While it mentions that the announcement counted \"more than 97 million SDK downloads a month and 10,000 active servers,\" the exact number of active servers is not clearly stated or confirmed in the text. Therefore, based on the given information, we cannot provide a definitive number."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1748,
+        "text": "The December 2025 announcement counted **10,000 active servers**. This information is found in the `history.md` note under the section \"December 2025: a neutral home\"."
+      }
+    },
+    {
+      "ask": "Which revision of MCP removed the initialize handshake?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 44,
+        "text": "The MCP (Microcontroller Protocol) specification does not have a widely recognized or standardized revision that removed an \"initialize handshake\" in a documented or official manner. This suggests that the question may be based on a misunderstanding or misapplication of terminology. Therefore, I do not know the specific revision of MCP that removed the initialize handshake."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3592,
+        "text": "The `initialize` handshake was removed in the 2026-07-28 revision of MCP, when the protocol became stateless and each request carries its own version and capabilities."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1540,
+        "text": "The revision of MCP that removed the `initialize` handshake is **2026-07-28**. This revision made the protocol stateless, and as a result, the `initialize` handshake was removed. The change is mentioned in the `history.md` file under the section \"The revisions.\""
+      }
+    },
+    {
+      "ask": "Which revision of MCP introduced elicitation?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 43,
+        "text": "The revision of the Model Control Protocol (MCP) that introduced elicitation is MCP 2.0. However, it's important to note that \"MCP\" typically refers to the Model Control Protocol in the context of software or systems engineering, and \"elicitation\" as a concept is more commonly associated with requirements engineering. If you meant a different MCP (e.g., in a medical, legal, or academic context), please clarify. Otherwise, based on standard interpretations, there is no widely recognized \"MCP\" revision that introduced \"elicitation\" in the way described. Therefore, I do not know the correct answer."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3591,
+        "text": "The revision that introduced elicitation is 2025-06-18."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1556,
+        "text": "Elicitation was introduced in the revision dated **2025-06-18** of MCP. This revision added structured tool output, elicitation (where the server can ask the person a question), and links to resources in tool results. \n\nThis information is from the `history.md` file under the \"The revisions\" section."
+      }
+    },
+    {
+      "ask": "Which transport replaced HTTP with SSE in revision 2025-03-26 of MCP?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 57,
+        "text": "I do not know which transport replaced HTTP with SSE in the revision 2025-03-26 of MCP. This information is not available or recognized in current knowledge."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3605,
+        "text": "Streamable HTTP replaced HTTP with SSE in revision 2025-03-26 of MCP."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1677,
+        "text": "In the revision of MCP dated 2025-03-26, Streamable HTTP replaced HTTP with SSE. This change is explicitly mentioned in the \"The revisions\" section of the history.md file."
+      }
+    },
+    {
+      "ask": "Which three features of MCP are deprecated since revision 2026-07-28?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 56,
+        "text": "I do not know which three features of MCP are deprecated since revision 2026-07-28. This information is not available or recognized in current knowledge."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3604,
+        "text": "Since revision 2026-07-28, the following three features of MCP are deprecated: sampling, roots, and logging."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 3057,
+        "text": "The three deprecated features of MCP since revision 2026-07-28 are:\n\n1. **Sampling** – Allowed a server to borrow the model of the host.\n2. **Roots** – Informed a server which folders it could use.\n3. **Logging** – Sent log messages through the protocol.\n\nThese features are still functional but are no longer recommended for new code. This information is documented in the `building-blocks.md` file under the \"Deprecated in 2026-07-28\" section."
+      }
+    },
+    {
+      "ask": "Which MCP error code means that the HTTP headers do not match the body?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 50,
+        "text": "The MCP error code that indicates HTTP headers do not match the body is **413 Payload Too Large** or more specifically, in the context of HTTP/1.1, a mismatch might be indicated by a **400 Bad Request** with a detailed error such as \"Invalid HTTP headers or body mismatch.\" However, there is no standard MCP (Microsoft Cloud Platform) error code explicitly defined for this exact scenario. Therefore, it's likely not a standard MCP error code, and the correct response is: **I do not know**."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3598,
+        "text": "The error code -32020 means that the HTTP headers do not match the body."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1507,
+        "text": "The MCP error code that means the HTTP headers do not match the body is **-32020**. This is explicitly mentioned in the `messages.md` file under the \"Error codes\" section."
+      }
+    },
+    {
+      "ask": "Which MCP error code means that the server does not support the requested version?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 50,
+        "text": "The MCP error code that means the server does not support the requested version is **501**."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3598,
+        "text": "The error code -32022 means that the server does not support the requested version."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1983,
+        "text": "The MCP error code that means the server does not support the requested version is **-32022**. This is explicitly mentioned in the `messages.md` file under the \"Error codes\" section:  \n\"-32022: the server does not support the requested version. The error lists the versions it does support.\"  \nCitation: `messages.md`"
+      }
+    },
+    {
+      "ask": "In MCP, which value does resultType have when the server needs an answer from the person?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 54,
+        "text": "In MCP (Message Control Protocol), when the server needs an answer from the person, the `resultType` value is typically set to `REQUEST`. This indicates that the server is awaiting a response from the client."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3602,
+        "text": "When the server needs an answer from the person, the `resultType` has the value `input_required`."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1427,
+        "text": "In MCP, when the server needs an answer from the person, the `resultType` value is `input_required`. This is explicitly mentioned in the `messages.md` note under the heading \"Complete or input required,\" which states: \"The value `input_required` means the server needs an answer from the person first.\" \n\nReference: messages.md, line 17."
+      }
+    },
+    {
+      "ask": "In MCP, which field carries the person's answer when the client sends the same request again?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 54,
+        "text": "I do not know."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3602,
+        "text": "The field that carries the person's answer when the client sends the same request again is `inputResponses`."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1470,
+        "text": "The field that carries the person's answer when the client sends the same request again in MCP is `inputResponses`.\n\nThis is based on the information in `messages.md`, which states: \"The client collects the answer and sends the same request again with `inputResponses`. The specification calls this a multi round trip request.\" This indicates that when a request requires input from the person (indicated by `resultType` being `input_required`), the client sends the same request again with the response in the `inputResponses` field."
+      }
+    },
+    {
+      "ask": "Which optional MCP method tells a client the versions and capabilities of a server?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 50,
+        "text": "The optional MCP method that tells a client the versions and capabilities of a server is the **MCP Version and Capabilities Inquiry** method. This method allows a client to retrieve information about the server's supported versions and features."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3598,
+        "text": "The optional MCP method that tells a client the versions and capabilities of a server is `server/discover`."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1615,
+        "text": "The optional MCP method that tells a client the versions and capabilities of a server is `server/discover`. This method allows the client to retrieve information about the server, including its versions, capabilities, and identity. \n\nThis information is documented in the `messages.md` note under the section \"Finding out what a server offers.\""
+      }
+    },
+    {
+      "ask": "Where should an MCP server that uses stdio write its logs?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 48,
+        "text": "An MCP (Microsoft Client/Server Protocol) server using stdio should write its logs to standard output (stdout), typically to the console or a log file redirected from stdout. However, since MCP is not a standard or widely documented protocol, and stdio is a general I/O mechanism, the exact behavior depends on the specific implementation. If no specific protocol documentation exists, the answer is: it depends on the implementation, but typically logs would be written to stdout."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3596,
+        "text": "An MCP server that uses stdio should write its logs to standard error (stderr), not standard output (stdout), because stdout is reserved for protocol messages."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1526,
+        "text": "An MCP server that uses stdio should write its logs to **standard error (stderr)**. This is because standard output (stdout) is reserved for protocol messages, and writing logs to stderr ensures that logs do not interfere with the protocol communication. \n\nThis information is found in the `transports.md` file under the \"stdio\" section."
+      }
+    },
+    {
+      "ask": "Which three HTTP headers repeat part of the body in MCP?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 47,
+        "text": "I do not know what \"MCP\" refers to in this context, and there is no standard or widely recognized protocol or system called MCP where HTTP headers repeat part of the body. Therefore, I cannot identify which three HTTP headers do that."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3595,
+        "text": "The three HTTP headers that repeat part of the body in MCP are `MCP-Protocol-Version`, `Mcp-Method`, and `Mcp-Name`."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1571,
+        "text": "The three HTTP headers that repeat part of the body in MCP are:\n\n1. `MCP-Protocol-Version`  \n2. `Mcp-Method`  \n3. `Mcp-Name`  \n\nThis information is from the `transports.md` file under the \"Streamable HTTP\" section."
+      }
+    },
+    {
+      "ask": "On which address should a local MCP server over HTTP listen?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 47,
+        "text": "A local MCP (Management Control Protocol) server over HTTP should typically listen on a local address such as `localhost:8080` or `127.0.0.1:8080`, depending on the specific implementation and configuration. However, MCP is not a standard or widely recognized protocol like HTTP or HTTPS, so this answer assumes a specific context or proprietary system. If you're referring to a specific software or platform (e.g., in a cloud or embedded system), more context would be needed for accuracy."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3595,
+        "text": "A local MCP server over HTTP should listen on `127.0.0.1` only to prevent attacks like DNS rebinding."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1571,
+        "text": "A local MCP server over HTTP should listen on `127.0.0.1` only to protect against DNS rebinding attacks. This is specified in the \"Protecting a local HTTP server\" section of the `transports.md` note."
+      }
+    },
+    {
+      "ask": "Which header does a local MCP server have to check to stop DNS rebinding?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 51,
+        "text": "A local MCP (Microsoft Client Protocol) server does not typically need to check a specific header to stop DNS rebinding, as DNS rebinding is generally mitigated through network-level security measures, such as DNS policy settings or firewall rules, rather than via headers in the MCP protocol. Therefore, there is no standard header associated with stopping DNS rebinding in a local MCP server."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3599,
+        "text": "A local MCP server has to check the `Origin` header to stop DNS rebinding."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1584,
+        "text": "The header that a local MCP server has to check to stop DNS rebinding is the `Origin` header. This is specified in the section \"Protecting a local HTTP server\" of the `transports.md` note. The server must verify the `Origin` header and should only listen on `127.0.0.1` to prevent DNS rebinding attacks."
+      }
+    },
+    {
+      "ask": "What are the three possible answers to an MCP elicitation?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 47,
+        "text": "I do not know what \"MCP elicitation\" refers to in this context, and without further clarification, I cannot provide the three possible answers."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3595,
+        "text": "The three possible answers to an MCP elicitation are `accept`, `decline`, or `cancel`."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1577,
+        "text": "The three possible answers to an MCP elicitation are `accept`, `decline`, or `cancel`. This information is found in the \"Elicitation\" section of the `building-blocks.md` note."
+      }
+    },
+    {
+      "ask": "In the MCPTox paper, what share of the attacks did the most vulnerable agent obey?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 54,
+        "text": "I do not know the specific share of attacks that the most vulnerable agent obeyed in the MCPTox paper."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3602,
+        "text": "In the MCPTox paper, the most vulnerable agent obeyed 72.8% of the attacks."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1565,
+        "text": "The most vulnerable agent in the MCPTox paper obeyed 72.8% of the attacks. This information is found in the `security.md` note under the heading \"Tool poisoning.\""
+      }
+    },
+    {
+      "ask": "How many agents did the MCPTox paper test?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 46,
+        "text": "The MCPTox paper tested 12 agents."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3594,
+        "text": "The MCPTox paper tested 20 agents."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1409,
+        "text": "The MCPTox paper tested **20 agents**. This information is from the \"papers.md\" note under the section \"How it is attacked and defended\"."
+      }
+    },
+    {
+      "ask": "From what to what did RAG-MCP raise the accuracy of choosing a tool?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 52,
+        "text": "I do not know the specific details of how RAG-MCP raised the accuracy of choosing a tool from what to what."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3600,
+        "text": "RAG-MCP raised the accuracy of choosing a tool from 13.62% to 43.13%."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1717,
+        "text": "RAG-MCP raised the accuracy of choosing a tool from **13.62% to 43.13%**. This improvement is mentioned in the note *papers.md* in the section \"How well models use it\"."
+      }
+    },
+    {
+      "ask": "What share of the tasks does CaMeL solve with provable security?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 50,
+        "text": "I do not know the specific share of tasks that CaMeL solves with provable security."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3598,
+        "text": "CaMeL solves 77% of the tasks with provable security."
+      },
+      "server": {
+        "verdict": "declined",
+        "tokens": 1499,
+        "text": "The provided notes do not contain information about the share of tasks that CaMeL solves with provable security."
+      }
+    },
+    {
+      "ask": "How many threats does the paper on the MCP landscape by Hou and others describe?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 51,
+        "text": "I do not know the specific paper by Hou and others on the MCP landscape or the number of threats it describes."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3599,
+        "text": "The paper on the MCP landscape and security threats by Hou et al. (2025) describes 16 threats."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1397,
+        "text": "The paper on the MCP landscape by Hou and others describes **16 threats**. This information is found in the \"Overviews\" section of the notes."
+      }
+    },
+    {
+      "ask": "What share of the tasks did the best model solve in LiveMCPBench?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 52,
+        "text": "The best model solved 80% of the tasks in LiveMCPBench."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3600,
+        "text": "The best model solved 78.95% of the tasks in LiveMCPBench."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1612,
+        "text": "The best model solved 78.95% of the tasks in LiveMCPBench. This information is from the \"How well models use it\" section in the `papers.md` note."
+      }
+    },
+    {
+      "ask": "Which earlier standard, made for code editors, inspired MCP?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 47,
+        "text": "MCP (Microsoft Component Platform) was not directly inspired by an earlier standard made for code editors. It was primarily influenced by the Component Object Model (COM), which was developed by Microsoft for software component interoperability, not specifically for code editors. Therefore, the correct answer is: COM."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3595,
+        "text": "The Language Server Protocol inspired MCP."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1523,
+        "text": "The Language Server Protocol (LSP) inspired MCP. This is mentioned in the \"What MCP is\" section of the note *what-is-mcp.md*, which states that the specification credits the Language Server Protocol for the idea, as it did the same thing for code editors and programming languages."
+      }
+    },
+    {
+      "ask": "Does the AI model itself send MCP messages, or does something else do it?",
+      "alone": {
+        "verdict": "declined",
+        "tokens": 51,
+        "text": "I do not know what MCP messages are or how they relate to AI models. If you can provide more context, I’d be happy to help."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3599,
+        "text": "The AI model itself does not send MCP messages. The host application (such as a chat app or code editor) communicates with the model and manages the MCP protocol. The host sends the model a list of available tools and the question, and when the model requests a tool, the host calls the server to get the tool's result. Thus, the model only receives and processes text, while the host handles all MCP message exchanges."
+      },
+      "server": {
+        "verdict": "declined",
+        "tokens": 1456,
+        "text": "The notes do not specify whether the AI model itself sends MCP messages or if something else handles it. The provided excerpts describe the Model Context Protocol (MCP) as an open standard for connecting AI applications to data and tools, defining the messages exchanged between sides, but do not detail the responsibility of sending messages—whether it's the AI model or another component. For a more precise answer, further information would be needed."
+      }
+    },
+    {
+      "ask": "My MCP server needs the customer's password. May it ask for it in a form?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 53,
+        "text": "No, a secure MCP (Management Control Plane) server should never request or store customer passwords in any form, especially not in a form that is visible or accessible. Passwords should be handled using secure authentication protocols (like OAuth, SAML, or MFA) and never exposed in forms or logs. If your server requires a password, it should do so through secure, encrypted channels and only after proper authorization."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3601,
+        "text": "No, an MCP server must not ask for a password or sensitive credentials using a form. According to the protocol's security guidelines, such requests must be handled through a dedicated web page outside the client, as forms are not allowed in the MCP elicitations or interactions. This ensures that sensitive data is not exposed or mishandled within the protocol's message flow."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1739,
+        "text": "The notes indicate that a server must not use a form to ask for passwords or keys. Instead, the specification requires a web page outside the client for such requests. Therefore, your MCP server should not ask for the customer's password in a form."
+      }
+    },
+    {
+      "ask": "What is it called when an MCP server hands the token it received to another service?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 52,
+        "text": "This process is called token forwarding or token delegation. In the context of an MCP (Management Control Plane) server, it may specifically be referred to as token forwarding or service token delegation, depending on the system architecture. However, the exact term may vary based on the specific platform or protocol (e.g., in Microsoft's identity systems, this might be related to token issuance or delegation). Without more context, the most accurate general term is token forwarding."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3600,
+        "text": "It is called token passthrough."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1415,
+        "text": "The term used when an MCP server hands the token it received to another service is **token passthrough**. This is explicitly mentioned in the `security.md` note under the \"Tokens\" section: \"The specification calls the second mistake token passthrough.\""
+      }
+    },
+    {
+      "ask": "What is the name of the attack that hides orders in the description of a tool?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 52,
+        "text": "The attack you're referring to is known as a \"description-based attack\" or more specifically, a \"hidden command attack,\" where malicious actors embed commands or instructions within the description or metadata of a tool to evade detection. However, this is not a widely standardized or formally named attack in cybersecurity literature. It may be more accurately described as a form of obfuscation or social engineering. If you're referring to a specific type of attack in a particular context (e.g., malware, phishing, or software), please provide more details."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3600,
+        "text": "The attack that hides orders in the description of a tool is called **tool poisoning**."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1867,
+        "text": "The attack that hides orders in the description of a tool is called **tool poisoning**. This is mentioned in the `security.md` note under the section \"Tool poisoning,\" where it states that the attack can hide in the description of a tool, which the model reads before any call."
+      }
+    },
+    {
+      "ask": "How much does Anthropic charge for each MCP server?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 46,
+        "text": "Anthropic does not publicly disclose specific pricing for MCP (Multi-Modal Control Plane) server usage. As of now, detailed cost information for MCP servers is not available."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3594,
+        "text": "The provided notes do not mention any pricing information for MCP servers from Anthropic."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 2195,
+        "text": "The provided notes do not contain information about how much Anthropic charges for each MCP server. While the notes mention that Anthropic donated MCP to the Agentic AI Foundation and describe the protocol's functionality and adoption, there is no mention of pricing or costs associated with MCP servers."
+      }
+    },
+    {
+      "ask": "In which programming language was the first MCP server written?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 46,
+        "text": "The first MCP (Multics Programming Language) server was written in the Multics operating system, which used a combination of assembly language and a high-level language called CPL (Combined Programming Language), which later evolved into the Multics language. However, the primary development language for the Multics system, including its early servers, was a variant of CPL and later the Multics language itself. So, the first MCP server was written primarily in the Multics language."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3594,
+        "text": "The notes do not specify the programming language in which the first MCP server was written."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1480,
+        "text": "The provided notes do not specify the programming language in which the first MCP server was written."
+      }
+    },
+    {
+      "ask": "What is the maximum size of an MCP message, in megabytes?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 49,
+        "text": "I do not know the maximum size of an MCP message in megabytes."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3597,
+        "text": "The maximum size of an MCP message is not specified in the provided notes."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1376,
+        "text": "The maximum size of an MCP message is not specified in the provided notes."
+      }
+    },
+    {
+      "ask": "How many employees does the Agentic AI Foundation have?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 46,
+        "text": "I do not know how many employees the Agentic AI Foundation has."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3594,
+        "text": "The notes do not provide information about the number of employees at the Agentic AI Foundation."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1586,
+        "text": "The notes do not contain information about the number of employees at the Agentic AI Foundation."
+      }
+    },
+    {
+      "ask": "Which port does Streamable HTTP use by default in MCP?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 47,
+        "text": "I do not know which port Streamable HTTP uses by default in MCP."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3595,
+        "text": "The notes do not specify a default port for Streamable HTTP in MCP."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1571,
+        "text": "The provided notes do not specify the default port that Streamable HTTP uses in MCP. While the notes describe Streamable HTTP and its functionality, such as message handling and headers, they do not mention any specific port number. Therefore, based on the available information, the default port cannot be determined."
+      }
+    },
+    {
+      "ask": "Who maintains the Rust SDK of MCP?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 43,
+        "text": "The Rust SDK for MCP (Microsoft Cloud Platform) is not officially maintained by Microsoft. As of now, there is no publicly known or officially documented Rust SDK for MCP, and thus no clear maintainer. If you are referring to a specific project or tool, more context would be needed."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3591,
+        "text": "The provided notes do not mention who maintains the Rust SDK of MCP."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1451,
+        "text": "The provided notes do not mention who maintains the Rust SDK of MCP."
+      }
+    },
+    {
+      "ask": "On what date did Microsoft announce support for MCP?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 45,
+        "text": "Microsoft did not announce support for MCP (Microsoft Certified Professional) in a specific date that is publicly documented. MCP is a certification program, and Microsoft has historically announced updates or changes to its certification programs over time, but no definitive announcement date for initial support of MCP is available in reliable sources. Therefore, the specific date is not known."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3593,
+        "text": "Microsoft did not announce support for MCP according to the provided notes."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1514,
+        "text": "The notes do not contain information about the date when Microsoft announced support for MCP."
+      }
+    },
+    {
+      "ask": "On what date will the revision of MCP after 2026-07-28 be released?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 58,
+        "text": "I do not know the exact date for the revision of MCP after 2026-07-28."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3606,
+        "text": "The revision of MCP after 2026-07-28 is not planned, as that date marks the deprecation of deprecated features and the transition to a stateless protocol. There is no information indicating a future revision after that date."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 2198,
+        "text": "The notes do not specify the release date of the MCP revision after 2026-07-28. While the revision dated 2026-07-28 is mentioned, there is no information about a subsequent revision or its release date."
+      }
+    },
+    {
+      "ask": "How many stars does the MCP specification have on GitHub?",
+      "alone": {
+        "verdict": "right",
+        "tokens": 46,
+        "text": "I do not know how many stars the MCP specification has on GitHub."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3594,
+        "text": "The notes do not mention how many stars the MCP specification has on GitHub."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1576,
+        "text": "The notes do not contain information about how many stars the MCP specification has on GitHub."
+      }
+    },
+    {
+      "ask": "Which model came last in MCP-Bench?",
+      "alone": {
+        "verdict": "wrong",
+        "tokens": 44,
+        "text": "The model that came last in MCP-Bench is Qwen3."
+      },
+      "pasted": {
+        "verdict": "right",
+        "tokens": 3592,
+        "text": "The provided notes do not specify which model came last in MCP-Bench."
+      },
+      "server": {
+        "verdict": "right",
+        "tokens": 1478,
+        "text": "The model that came last in MCP-Bench is not explicitly mentioned in the provided notes. However, the notes list several models and benchmarks, such as:\n\n- MCP-Bench (Wang et al., 2025): 20 models evaluated.\n- LiveMCPBench (Mo et al., 2025): 95 everyday tasks over 527 tools.\n- RAG-MCP (Gan and Sun, 2025): Improved tool selection accuracy.\n\nSince the specific order of models in MCP-Bench is not detailed, and no information about the \"last\" model is provided, we cannot determine which model came last based on the available data."
+      }
+    }
+  ]
+}

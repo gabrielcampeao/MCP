@@ -48,20 +48,43 @@ function arrow(x1: number, y1: number, x2: number, y2: number, color: string) {
 const label = ({ message }: Entry) => message.method ?? message.result?.resultType ?? 'result'
 
 const cover: Drawing = theme => {
-  const [call, reply] = question.slice(-2) as [Entry, Entry]
-  const found = reply.message.result.structuredContent.results[0]
-  const row = (y: number, entry: Entry, color: string, value: string) =>
-    text(0, y, `${entry.ms} ms`, theme, { size: 15, mono: true, color: theme.muted }) +
-    text(84, y, entry.from, theme, { size: 15, mono: true, color }) +
-    text(152, y, value, theme, { size: 15, mono: true })
+  const steps = ['You ask', 'The model picks a tool', 'The MCP server runs it', 'You get an answer']
+  const starts = [0, 128, 384, 640]
   return {
-    height: 218,
+    height: 200,
     body:
       text(-3, 74, 'Model Context Protocol', theme, { size: 84, weight: 600 }) +
-      text(0, 114, 'What it is, how it talks, and a local server to see it happen', theme, { size: 23, color: theme.muted }) +
+      text(0, 114, 'How an AI model gets to use your files and tools', theme, { size: 23, color: theme.muted }) +
       line(0, 146, width, 146, theme.rule) +
-      row(178, call, theme.client, `${call.message.method}  ${call.message.params.name}  "${call.message.params.arguments.query}"`) +
-      row(206, reply, theme.server, `${reply.message.result.resultType}  ${found.note}, line ${found.line}: "${found.heading}"`)
+      steps.map((step, index) => text(starts[index] ?? 0, 186, step, theme, { size: 21, color: index === 2 ? theme.server : theme.ink })).join('') +
+      [[78, 118], [332, 374], [588, 630]].map(([from = 0, to = 0]) => arrow(from, 180, to, 180, theme.muted)).join('')
+  }
+}
+
+const steps: Drawing = theme => {
+  const node = (x: number, y: number, w: number, title: string, note: string) =>
+    block(x, y, w, 84, theme.block) + text(x + 16, y + 34, title, theme, { size: 21, weight: 600 }) + text(x + 16, y + 60, note, theme, { size: 16, color: theme.muted })
+  const step = (x: number, y: number, number: number, value: string, anchor: 'start' | 'middle' | 'end' = 'start') =>
+    text(x, y, `${number}. ${value}`, theme, { size: 17, anchor })
+  return {
+    height: 300,
+    body:
+      node(300, 0, 230, 'Model', 'decides what it needs') +
+      node(300, 196, 230, 'App', 'Claude Code, an editor, a chat') +
+      node(650, 196, 170, 'MCP server', 'searches the notes') +
+      text(0, 232, 'You', theme, { size: 21, weight: 600 }) +
+      arrow(50, 218, 292, 218, theme.ink) +
+      arrow(292, 258, 50, 258, theme.ink) +
+      step(171, 208, 1, 'question', 'middle') +
+      step(171, 282, 6, 'answer', 'middle') +
+      arrow(370, 188, 370, 92, theme.ink) +
+      arrow(460, 92, 460, 188, theme.ink) +
+      step(356, 146, 2, 'question and list of tools', 'end') +
+      step(474, 146, 3, '"please run search_notes"') +
+      arrow(538, 218, 642, 218, theme.client) +
+      arrow(642, 258, 538, 258, theme.server) +
+      step(590, 208, 4, 'call', 'middle') +
+      step(590, 282, 5, 'result', 'middle')
   }
 }
 
@@ -269,6 +292,7 @@ const transcript = async (name: string, command: string): Promise<Drawing> => {
 
 const drawings: Record<string, Drawing> = {
   cover,
+  steps,
   connectors,
   roles,
   exchange,

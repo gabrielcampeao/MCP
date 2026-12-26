@@ -86,6 +86,16 @@ test('explains a broken answer and never shows the key', async () => {
   }
 })
 
+test('does not invent a token count when the model sends none', async () => {
+  const silent = createServer((_, response) => response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: 'Hi' } }] })))
+  await once(silent.listen(0, '127.0.0.1'), 'listening')
+  const { code, output } = await ask(['--notes', folder, 'Hello?'], '', { MODEL_URL: `http://127.0.0.1:${(silent.address() as AddressInfo).port}/v1`, MODEL_NAME: 'x' })
+  silent.close()
+  assert.equal(code, 0, output)
+  assert.match(output, /Warning: no note was read/)
+  assert.match(output, /2 model calls, 0 tool calls, tokens not reported\n$/)
+})
+
 test('does not show a password written in the address', async () => {
   const { code, output } = await ask(['--notes', folder, 'Hello?'], '', { MODEL_URL: 'http://ana:hidden@127.0.0.1:9/v1', MODEL_NAME: 'x' })
   assert.equal(code, 1)

@@ -20,7 +20,7 @@ const instructions = [
 ].join(' ')
 
 const excerptLength = 700
-const longestNote = 20_000
+const partLength = 20_000
 const saveQuestion = z.object({ save: z.boolean().meta({ title: 'Save this note' }) })
 
 const say = (text: string): CallToolResult => ({ content: [{ type: 'text', text }] })
@@ -62,15 +62,16 @@ export function createServer(notebook: Notebook, options: { write: boolean }) {
       description: 'Read a whole note, or only the part under one heading.',
       inputSchema: z.object({
         note: z.string().describe('Note name as returned by search_notes, for example transports.md'),
-        heading: z.string().optional().describe('Heading to read, without the # signs')
+        heading: z.string().optional().describe('Heading to read, without the # signs'),
+        offset: z.number().int().min(0).default(0).describe('Where to continue a long note')
       }),
       annotations: { readOnlyHint: true, openWorldHint: false }
     },
-    async ({ note, heading }) => {
+    async ({ note, heading, offset }) => {
       const text = await notebook.read(note, heading)
-      if (text.length <= longestNote) return say(text)
-      const headings = (await notebook.headings(note)).join(', ')
-      return say(`${text.slice(0, longestNote)}\n\nCut at ${longestNote} of ${text.length} characters. Read one heading at a time: ${headings}`)
+      const end = offset + partLength
+      if (end >= text.length) return say(text.slice(offset))
+      return say(`${text.slice(offset, end)}\n\n[Characters ${offset} to ${end} of ${text.length}. Call read_note again with offset ${end} for the rest.]`)
     }
   )
 

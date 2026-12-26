@@ -1,6 +1,6 @@
 [
   {
-    "ms": 5,
+    "ms": 178,
     "from": "client",
     "message": {
       "method": "tools/list",
@@ -23,7 +23,7 @@
     }
   },
   {
-    "ms": 195,
+    "ms": 496,
     "from": "server",
     "message": {
       "result": {
@@ -177,7 +177,7 @@
     }
   },
   {
-    "ms": 3196,
+    "ms": 5454,
     "from": "client",
     "message": {
       "method": "tools/call",
@@ -205,7 +205,7 @@
     }
   },
   {
-    "ms": 3202,
+    "ms": 5464,
     "from": "server",
     "message": {
       "result": {
@@ -244,7 +244,7 @@
     }
   },
   {
-    "ms": 3207,
+    "ms": 5471,
     "from": "client",
     "message": {
       "method": "tools/call",
@@ -280,7 +280,7 @@
     }
   },
   {
-    "ms": 3212,
+    "ms": 5476,
     "from": "server",
     "message": {
       "result": {
