@@ -4,6 +4,7 @@ import { parseArgs } from 'node:util'
 import { localhostHostValidation, localhostOriginValidation, toNodeHandler } from '@modelcontextprotocol/node'
 import { createMcpHandler } from '@modelcontextprotocol/server'
 import { serveStdio } from '@modelcontextprotocol/server/stdio'
+import { meaningFromEnvironment } from './meaning.ts'
 import { openNotebook } from './notebook.ts'
 import { createServer } from './server.ts'
 
@@ -12,7 +13,8 @@ async function start() {
     options: { notes: { type: 'string' }, write: { type: 'boolean', default: false }, http: { type: 'string' } }
   })
   if (!values.notes) throw new Error('Tell the server which folder to use: --notes <folder>')
-  const notebook = await openNotebook(values.notes)
+  const notebook = await openNotebook(values.notes, { meaning: meaningFromEnvironment() })
+  notebook.prepare().catch(error => console.error(error.message))
 
   if (values.http === undefined) {
     serveStdio(() => createServer(notebook, { write: values.write }))

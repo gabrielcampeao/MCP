@@ -7,6 +7,7 @@ import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
+import { setTimeout } from 'node:timers/promises'
 
 const host = join(import.meta.dirname, '..', 'src', 'host.ts')
 const { MODEL_URL, MODEL_NAME } = process.env
@@ -100,4 +101,28 @@ test('does not show a password written in the address', async () => {
   const { code, output } = await ask(['--notes', folder, 'Hello?'], '', { MODEL_URL: 'http://ana:hidden@127.0.0.1:9/v1', MODEL_NAME: 'x' })
   assert.equal(code, 1)
   assert.doesNotMatch(output, /hidden/)
+})
+
+test('hands the embedding settings to the server', async () => {
+  let learned = (_: string | undefined) => {}
+  const key = new Promise<string | undefined>(resolve => { learned = resolve })
+  const embedding = createServer((request, response) => {
+    learned(request.headers.authorization)
+    response.writeHead(503).end()
+  })
+  const model = createServer(async (_, response) => {
+    await Promise.race([key, setTimeout(5_000, undefined, { ref: false })])
+    response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: 'Hi' } }] }))
+  })
+  const [embedUrl, modelUrl] = await Promise.all(
+    [embedding, model].map(async server => {
+      await once(server.listen(0, '127.0.0.1'), 'listening')
+      return `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`
+    })
+  )
+  const { code, output } = await ask(['--notes', folder, 'Hello?'], '', { MODEL_URL: modelUrl, MODEL_NAME: 'x', EMBED_URL: embedUrl, EMBED_MODEL: 'y', EMBED_KEY: 'not-a-real-key', XDG_CACHE_HOME: folder })
+  for (const server of [embedding, model]) server.close()
+  assert.equal(code, 0, output)
+  assert.equal(await Promise.race([key, setTimeout(100, 'never asked')]), 'Bearer not-a-real-key')
+  assert.ok(!output.includes('not-a-real-key'))
 })

@@ -53,6 +53,15 @@ test('returns every section that shares the same heading', async () => {
   assert.match(both, /first[\s\S]+second/)
 })
 
+test('reads documentation pages written in MDX', async () => {
+  await writeFile(join(root, 'page.mdx'), '---\ntitle: Page\n---\n\n## Usage\n\nxylophone\n')
+  const { hits } = await notebook.search('xylophone')
+  const names = (await notebook.list()).map(note => note.name)
+  await rm(join(root, 'page.mdx'))
+  assert.equal(hits[0]?.note, 'page.mdx')
+  assert.ok(names.includes('page.mdx'))
+})
+
 test('refuses names that are not in the list', async () => {
   for (const name of ['../outside/secret.md', 'link/secret.md', 'data.txt', 'node_modules/package.md', join(folder, 'outside', 'secret.md'), '']) {
     await assert.rejects(notebook.read(name), /No note named/, name)
@@ -61,7 +70,7 @@ test('refuses names that are not in the list', async () => {
 })
 
 test('search finds the right section and says where it is', async () => {
-  const [best] = await notebook.search('how does the host start a child process')
+  const { hits: [best] } = await notebook.search('how does the host start a child process')
   assert.equal(best?.note, 'transports.md')
   assert.equal(best?.heading, 'stdio')
   assert.equal(best?.line, 5)
@@ -69,7 +78,7 @@ test('search finds the right section and says where it is', async () => {
 })
 
 test('a # inside a code block is not a heading', async () => {
-  const hits = await notebook.search('shell comment')
+  const { hits } = await notebook.search('shell comment')
   assert.equal(hits[0]?.heading, 'stdio')
 })
 
@@ -91,29 +100,29 @@ test('three backticks used inside a sentence do not open a code block', async ()
 
 test('search keeps marks that change the letter in other scripts', async () => {
   await writeFile(join(root, 'kana.md'), '# Kana\n\nか\n')
-  const [plain, voiced] = [await notebook.search('か'), await notebook.search('が')]
+  const [plain, voiced] = [(await notebook.search('か')).hits, (await notebook.search('が')).hits]
   await rm(join(root, 'kana.md'))
   assert.equal(plain.length, 1)
   assert.deepEqual(voiced, [])
 })
 
 test('search ignores accents and Windows line endings', async () => {
-  const [best] = await notebook.search('CONEXAO')
+  const { hits: [best] } = await notebook.search('CONEXAO')
   assert.equal(best?.note, 'deep/windows.md')
   assert.equal(best?.heading, 'Olá')
   assert.doesNotMatch(best?.text ?? '', /\r|\uFEFF/)
 })
 
 test('search returns nothing when no word matches', async () => {
-  assert.deepEqual(await notebook.search('zanzibar'), [])
-  assert.deepEqual(await notebook.search('?!'), [])
+  assert.deepEqual((await notebook.search('zanzibar')).hits, [])
+  assert.deepEqual((await notebook.search('?!')).hits, [])
 })
 
 test('search skips a heading with nothing under it', async () => {
-  const hits = await notebook.search('Olá causa stdio transports')
+  const { hits } = await notebook.search('Olá causa stdio transports')
   assert.ok(hits.length > 0)
   await writeFile(join(root, 'bare.md'), '# Walrus\n\n## Habitat\n\nThe walrus lives on ice.\n')
-  const found = await notebook.search('walrus')
+  const { hits: found } = await notebook.search('walrus')
   await rm(join(root, 'bare.md'))
   assert.deepEqual(found.map(hit => hit.heading), ['Habitat'])
 })
@@ -126,7 +135,7 @@ test('a heading nested under the same heading is returned once', async () => {
 })
 
 test('search respects the limit', async () => {
-  assert.equal((await notebook.search('the a host process message', 1)).length, 1)
+  assert.equal((await notebook.search('the a host process message', 1)).hits.length, 1)
 })
 
 test('add writes a new note and never replaces one', async () => {

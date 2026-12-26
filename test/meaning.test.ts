@@ -1,0 +1,125 @@
+import assert from 'node:assert/strict'
+import { appendFile, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { createServer, type Server } from 'node:http'
+import type { AddressInfo } from 'node:net'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { after, before, beforeEach, test } from 'node:test'
+import { openMeaning } from '../src/meaning.ts'
+import { openNotebook } from '../src/notebook.ts'
+
+type Reply = { status?: number; body: unknown }
+
+let server: Server
+let url: string
+let cache: string
+let asked: string[][]
+let reply: (input: string[]) => Reply | Promise<Reply>
+
+const letters = (text: string) => [...'abcdefghijklmnopqrstuvwxyz'].map(letter => text.toLowerCase().split(letter).length - 1)
+const honest = (input: string[]) => ({ body: { data: input.map((text, index) => ({ index, embedding: letters(text) })).reverse() } })
+
+before(async () => {
+  server = createServer(async (request, response) => {
+    let body = ''
+    for await (const chunk of request) body += chunk
+    const { input } = JSON.parse(body) as { input: string[] }
+    asked.push(input)
+    const { status = 200, body: answer } = await reply(input)
+    response.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(answer))
+  })
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
+  url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`
+})
+
+beforeEach(async () => {
+  cache = await mkdtemp(join(tmpdir(), 'meaning-'))
+  asked = []
+  reply = honest
+})
+
+after(() => server.close())
+
+const open = (extra = {}) => openMeaning({ url, model: 'letters', cache, ...extra })
+
+test('compares the question with each text, whatever order the server answers in', async () => {
+  const [near = 0, far = 0] = await open().similar('banana', ['nab a nab', 'xyz'])
+  assert.ok(near > 0.9)
+  assert.equal(far, 0)
+})
+
+test('puts the prefix before the question and not before the texts', async () => {
+  await open({ prefix: 'Query: ' }).similar('banana', ['one'])
+  assert.deepEqual(asked, [['Query: banana'], ['one']])
+})
+
+test('asks for each text once, also after a restart', async () => {
+  await open().similar('first', ['one', 'two'])
+  asked = []
+  await open().similar('second', ['one', 'two', 'three'])
+  assert.deepEqual(asked, [['second'], ['three']])
+})
+
+test('keeps no text in the cache and survives a damaged line', async () => {
+  await open().similar('question', ['a private sentence'])
+  const [name = ''] = await readdir(cache)
+  assert.doesNotMatch(await readFile(join(cache, name), 'utf8'), /private|sentence|question/)
+  await appendFile(join(cache, name), 'broken line\nabc')
+  asked = []
+  const [score = 0] = await open().similar('private', ['a private sentence'])
+  assert.ok(score > 0)
+  assert.deepEqual(asked, [['private']])
+  await open().similar('private', ['another'])
+  asked = []
+  await open().similar('private', ['another'])
+  assert.deepEqual(asked, [['private']])
+})
+
+test('reads a long text in parts and keeps the best one', async () => {
+  const long = `${Array.from({ length: 1_500 }, (_, index) => index).join(' ')} banana`
+  const [score = 0] = await open().similar('banana', [long])
+  assert.ok(asked[1]?.every(part => part.length <= 2_000))
+  assert.equal(asked[1]?.join(''), long)
+  assert.ok(score > 0.05)
+})
+
+test('says what went wrong without showing the key', async () => {
+  reply = () => ({ status: 401, body: { error: 'bad key secret-key' } })
+  await assert.rejects(open({ key: 'secret-key' }).similar('a', ['b']), error => /401/.test(String(error)) && !/secret-key/.test(String(error)))
+  reply = () => ({ body: { data: [] } })
+  await assert.rejects(open().similar('a', ['b']), /1 text.* 0 back/)
+  reply = () => ({ body: { data: [{ index: 0, embedding: ['x'] }] } })
+  await assert.rejects(open().similar('a', ['b']), /not a list of numbers/)
+  await assert.rejects(open({ url: 'http://127.0.0.1:9/v1' }).similar('a', ['b']), /Cannot reach/)
+})
+
+test('refuses an address or a name that is missing', () => {
+  assert.throws(() => open({ url: 'nowhere' }), /EMBED_URL/)
+  assert.throws(() => open({ model: '' }), /EMBED_MODEL/)
+})
+
+test('the notebook finds a section that shares no word with the question', async () => {
+  const notes = await mkdtemp(join(tmpdir(), 'notes-'))
+  await writeFile(join(notes, 'a.md'), '# Fruit\n\nbanana nab\n')
+  await writeFile(join(notes, 'b.md'), '# Quick\n\nfox jumps\n')
+  const plainSearch = await (await openNotebook(notes)).search('ananab')
+  const { hits, notice } = await (await openNotebook(notes, { meaning: open() })).search('ananab')
+  await rm(notes, { recursive: true })
+  assert.deepEqual(plainSearch.hits, [])
+  assert.equal(hits[0]?.note, 'a.md')
+  assert.equal(notice, undefined)
+})
+
+test('the notebook falls back to words and says so when the model fails or is slow', async () => {
+  const notes = await mkdtemp(join(tmpdir(), 'notes-'))
+  await writeFile(join(notes, 'a.md'), '# Fruit\n\nbanana\n')
+  reply = () => ({ status: 500, body: {} })
+  const failed = await (await openNotebook(notes, { meaning: open() })).search('banana')
+  reply = async input => (await new Promise(resolve => setTimeout(resolve, 300)), honest(input))
+  const slow = await (await openNotebook(notes, { meaning: open(), patience: 50 })).search('banana')
+  await rm(notes, { recursive: true })
+  assert.equal(failed.hits[0]?.note, 'a.md')
+  assert.match(failed.notice ?? '', /words only.*500/)
+  assert.equal(slow.hits[0]?.note, 'a.md')
+  assert.match(slow.notice ?? '', /words only.*still reading/)
+})

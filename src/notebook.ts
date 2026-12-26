@@ -1,13 +1,16 @@
 import { readdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { join, relative, resolve, sep } from 'node:path'
+import type { Meaning } from './meaning.ts'
 import { plain } from './plain.ts'
+import { byWords, fold, merge, order, words } from './ranking.ts'
 
 export type Note = { name: string; title: string }
 export type Hit = { note: string; heading: string; line: number; score: number; text: string }
 export type Notebook = {
   list(): Promise<Note[]>
   read(name: string, heading?: string): Promise<string>
-  search(query: string, limit?: number): Promise<Hit[]>
+  search(query: string, limit?: number): Promise<{ hits: Hit[]; notice?: string }>
+  prepare(): Promise<void>
   draft(title: string, body: string): Promise<{ name: string; text: string }>
   add(title: string, body: string): Promise<string>
 }
@@ -15,11 +18,7 @@ export type Notebook = {
 type Section = { heading: string; level: number; line: number; lines: string[] }
 
 const reservedNames = /^(con|prn|aux|nul|com\d|lpt\d)$/
-const termSaturation = 1.2
-const lengthPenalty = 0.75
 
-const fold = (text: string) => text.normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC').toLowerCase()
-const words = (text: string): string[] => fold(text).match(/[\p{L}\p{M}\p{N}]+/gu) ?? []
 const clean = (text: string) => text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
 
 function split(text: string): Section[] {
@@ -48,7 +47,8 @@ function slug(title: string) {
   return `${name}.md`
 }
 
-export async function openNotebook(folder: string): Promise<Notebook> {
+export async function openNotebook(folder: string, options: { meaning?: Meaning; patience?: number } = {}): Promise<Notebook> {
+  const { meaning, patience = 20_000 } = options
   const root = resolve(folder)
   const isFolder = await stat(root).then(info => info.isDirectory(), () => false)
   if (!isFolder) throw new Error(`Not a folder: ${root}`)
@@ -59,7 +59,7 @@ export async function openNotebook(folder: string): Promise<Notebook> {
       if (entry.name.startsWith('.') || entry.name === 'node_modules') continue
       const path = join(folder, entry.name)
       if (entry.isDirectory()) found.push(...(await names(path)))
-      else if (entry.isFile() && entry.name.endsWith('.md')) found.push(relative(root, path).split(sep).join('/'))
+      else if (entry.isFile() && /\.mdx?$/.test(entry.name)) found.push(relative(root, path).split(sep).join('/'))
     }
     return found.sort()
   }
@@ -70,6 +70,26 @@ export async function openNotebook(folder: string): Promise<Notebook> {
       if (error.code === 'ENOENT') return ''
       throw error
     })
+
+  async function sections() {
+    const pages = await Promise.all(
+      (await names()).map(async note =>
+        split(await loadIfThere(note)).filter(hasText).map(section => {
+          const text = section.lines.join('\n').trim()
+          return { note, heading: section.heading, line: section.line, text, terms: words(text) }
+        })
+      )
+    )
+    return pages.flat()
+  }
+
+  async function soon<T>(work: Promise<T>): Promise<T> {
+    let timer: NodeJS.Timeout | undefined
+    const late = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error('The embedding model is still reading the notes')), patience)
+    })
+    return Promise.race([work, late]).finally(() => clearTimeout(timer))
+  }
 
   async function draft(title: string, body: string) {
     const heading = plain(title).replace(/\s+/g, ' ').trim()
@@ -100,36 +120,26 @@ export async function openNotebook(folder: string): Promise<Notebook> {
     },
 
     async search(query, limit = 5) {
-      const wanted = [...new Set(words(query))]
-      const entries = (
-        await Promise.all(
-          (await names()).map(async note =>
-            split(await loadIfThere(note)).filter(hasText).map(section => {
-              const text = section.lines.join('\n').trim()
-              return { note, heading: section.heading, line: section.line, text, terms: words(text) }
-            })
-          )
-        )
-      ).flat()
-      const average = entries.reduce((sum, entry) => sum + entry.terms.length, 0) / entries.length
-      const weights = new Map(
-        wanted.map(word => {
-          const holders = entries.filter(entry => entry.terms.includes(word)).length
-          return [word, Math.log(1 + (entries.length - holders + 0.5) / (holders + 0.5))]
-        })
-      )
-      return entries
-        .map(({ terms, ...entry }) => {
-          const damping = termSaturation * (1 - lengthPenalty + (lengthPenalty * terms.length) / average)
-          const score = wanted.reduce((sum, word) => {
-            const count = terms.filter(term => term === word).length
-            return sum + ((weights.get(word) ?? 0) * count * (termSaturation + 1)) / (count + damping)
-          }, 0)
-          return { ...entry, score: Number(score.toFixed(3)) }
-        })
-        .filter(entry => entry.score > 0)
-        .sort((a, b) => b.score - a.score)
-        .slice(0, limit)
+      const entries = await sections()
+      const scores = byWords(query, entries)
+      const show = (scores: number[]) =>
+        order(scores)
+          .slice(0, limit)
+          .flatMap(index => {
+            const { terms: _, ...entry } = entries[index] ?? { terms: [] }
+            return 'note' in entry ? [{ ...entry, score: Number((scores[index] ?? 0).toPrecision(4)) }] : []
+          })
+      if (!meaning) return { hits: show(scores) }
+      try {
+        const near = await soon(meaning.similar(query, entries.map(entry => entry.text)))
+        return { hits: show(merge([scores, near])) }
+      } catch (error) {
+        return { hits: show(scores), notice: `These results match words only. ${(error as Error).message}.` }
+      }
+    },
+
+    async prepare() {
+      await meaning?.learn((await sections()).map(entry => entry.text))
     },
 
     draft,

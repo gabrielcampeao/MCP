@@ -25,7 +25,8 @@ async function connect(notes: string, write: boolean, log?: string) {
   client.setRequestHandler('elicitation/create', async ({ params }) =>
     (await confirm(params.message)) ? { action: 'accept', content: { save: true } } : { action: 'decline' }
   )
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: [...tap, ...server] }))
+  const env = Object.fromEntries(Object.entries(process.env).flatMap(([name, value = '']) => (name.startsWith('EMBED_') ? [[name, value]] : [])))
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [...tap, ...server], env }))
   return client
 }
 

@@ -43,15 +43,16 @@ export function createServer(notebook: Notebook, options: { write: boolean }) {
       outputSchema: z.object({
         results: z.array(
           z.object({ note: z.string(), uri: z.string(), heading: z.string(), line: z.number(), score: z.number(), text: z.string() })
-        )
+        ),
+        notice: z.string().optional()
       }),
       annotations: { readOnlyHint: true, openWorldHint: false }
     },
     async ({ query, limit }) => {
-      const hits = await notebook.search(query, limit)
+      const { hits, notice } = await notebook.search(query, limit)
       const results = hits.map(hit => ({ ...hit, uri: toUri(hit.note), text: excerpt(hit.text) }))
-      const summary = results.map(hit => `${hit.note}, line ${hit.line}\n${hit.text}`).join('\n\n')
-      return { ...say(summary || `No note mentions "${query}".`), structuredContent: { results } }
+      const summary = results.map(hit => `${hit.note}, line ${hit.line}\n${hit.text}`).join('\n\n') || `No note mentions "${query}".`
+      return { ...say(notice ? `${summary}\n\n[${notice}]` : summary), structuredContent: { results, ...(notice && { notice }) } }
     }
   )
 
