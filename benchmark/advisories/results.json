@@ -1,0 +1,6187 @@
+{
+  "environment": {
+    "date": "2026-12-26",
+    "commit": "f8e124f",
+    "hasLocalChanges": false,
+    "node": "v26.15.1",
+    "system": "Windows_NT x64",
+    "processor": "AMD Ryzen 7 5700X3D 8-Core Processor",
+    "threads": 16,
+    "memoryInGiB": 16
+  },
+  "summary": {
+    "period": [
+      "2024-11-01",
+      "2026-12-26"
+    ],
+    "reviewed": 16890,
+    "aboutMcp": 444,
+    "packages": 253,
+    "byMonth": {
+      "2026-07": 52,
+      "2026-09": 48,
+      "2026-04": 47,
+      "2026-05": 46,
+      "2026-06": 43,
+      "2026-10": 36,
+      "2026-08": 32,
+      "2026-03": 30,
+      "2026-11": 26,
+      "2026-12": 18,
+      "2025-09": 13,
+      "2025-12": 12,
+      "2026-02": 10,
+      "2025-07": 9,
+      "2026-01": 7,
+      "2025-10": 6,
+      "2025-06": 3,
+      "2025-08": 3,
+      "2025-05": 2,
+      "2025-11": 1
+    },
+    "bySeverity": {
+      "high": 206,
+      "medium": 143,
+      "critical": 67,
+      "low": 28
+    },
+    "byEcosystem": {
+      "npm": 222,
+      "pip": 158,
+      "go": 54,
+      "rubygems": 6,
+      "rust": 6,
+      "maven": 5,
+      "nuget": 1,
+      "actions": 1,
+      "composer": 1
+    },
+    "byWeakness": {
+      "CWE-22": 63,
+      "CWE-918": 56,
+      "CWE-306": 42,
+      "CWE-78": 38,
+      "CWE-77": 33,
+      "CWE-862": 28,
+      "CWE-200": 23,
+      "CWE-346": 22,
+      "CWE-287": 17,
+      "CWE-863": 16,
+      "CWE-94": 13,
+      "CWE-284": 13,
+      "CWE-350": 12,
+      "CWE-639": 12,
+      "CWE-73": 12,
+      "CWE-770": 12,
+      "CWE-400": 12,
+      "CWE-88": 11,
+      "CWE-74": 9,
+      "CWE-20": 9,
+      "CWE-79": 8,
+      "CWE-1188": 8,
+      "CWE-693": 8,
+      "CWE-942": 6,
+      "CWE-352": 6,
+      "CWE-345": 6,
+      "CWE-89": 5,
+      "CWE-532": 5,
+      "CWE-522": 5,
+      "CWE-749": 4,
+      "CWE-441": 4,
+      "CWE-601": 4,
+      "CWE-184": 4,
+      "CWE-209": 4,
+      "CWE-552": 3,
+      "CWE-59": 3,
+      "CWE-248": 3,
+      "CWE-1333": 3,
+      "CWE-362": 3,
+      "CWE-178": 3,
+      "CWE-436": 3,
+      "CWE-829": 3,
+      "CWE-1327": 3,
+      "CWE-1395": 2,
+      "CWE-943": 2,
+      "CWE-214": 2,
+      "CWE-290": 2,
+      "CWE-798": 2,
+      "CWE-367": 2,
+      "CWE-116": 2,
+      "CWE-201": 2,
+      "CWE-183": 2,
+      "CWE-288": 2,
+      "CWE-303": 2,
+      "CWE-401": 2,
+      "CWE-1336": 2,
+      "CWE-494": 2,
+      "CWE-772": 2,
+      "CWE-787": 2,
+      "CWE-84": 1,
+      "CWE-548": 1,
+      "CWE-321": 1,
+      "CWE-24": 1,
+      "CWE-653": 1,
+      "CWE-15": 1,
+      "CWE-706": 1,
+      "CWE-433": 1,
+      "CWE-424": 1,
+      "CWE-384": 1,
+      "CWE-939": 1,
+      "CWE-427": 1,
+      "CWE-454": 1,
+      "CWE-87": 1,
+      "CWE-1321": 1,
+      "CWE-208": 1,
+      "CWE-913": 1,
+      "CWE-636": 1,
+      "CWE-41": 1,
+      "CWE-538": 1,
+      "CWE-272": 1,
+      "CWE-358": 1,
+      "CWE-1295": 1,
+      "CWE-266": 1,
+      "CWE-613": 1,
+      "CWE-668": 1,
+      "CWE-1385": 1,
+      "CWE-455": 1,
+      "CWE-476": 1,
+      "CWE-319": 1,
+      "CWE-625": 1,
+      "CWE-210": 1,
+      "CWE-732": 1,
+      "CWE-312": 1,
+      "CWE-1276": 1,
+      "CWE-940": 1,
+      "CWE-96": 1,
+      "CWE-1021": 1,
+      "CWE-348": 1,
+      "CWE-190": 1,
+      "CWE-681": 1,
+      "CWE-121": 1,
+      "CWE-269": 1
+    },
+    "byGroup": {
+      "missing login or permission check": 112,
+      "commands or code run by the input": 94,
+      "files outside the allowed folder": 68,
+      "other": 66,
+      "requests to addresses of the attacker": 60,
+      "calls accepted from any web page": 39,
+      "data or secrets shown": 37,
+      "memory or time without a limit": 22
+    }
+  },
+  "advisories": [
+    {
+      "ghsa": "GHSA-22v8-p7h2-rj7p",
+      "cve": "CVE-2025-5273",
+      "published": "2025-05-29",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-552"
+      ],
+      "packages": [
+        "npm/mcp-markdownify-server"
+      ],
+      "summary": "Markdownify MCP Server allows attackers to read arbitrary files"
+    },
+    {
+      "ghsa": "GHSA-frq9-3hp2-xvxg",
+      "cve": "CVE-2025-5276",
+      "published": "2025-05-29",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/mcp-markdownify-server"
+      ],
+      "summary": "Markdownify MCP Server allows Server-Side Request Forgery (SSRF) via the Markdownify.get() function"
+    },
+    {
+      "ghsa": "GHSA-7f8r-222p-6f5g",
+      "cve": "CVE-2025-49596",
+      "published": "2025-06-13",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/inspector"
+      ],
+      "summary": "MCP Inspector proxy server lacks authentication between the Inspector client and proxy"
+    },
+    {
+      "ghsa": "GHSA-6f6r-m9pv-67jw",
+      "cve": "CVE-2025-52573",
+      "published": "2025-06-26",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/ios-simulator-mcp"
+      ],
+      "summary": "iOS Simulator MCP Command Injection allowed via exec API"
+    },
+    {
+      "ghsa": "GHSA-3q26-f695-pp76",
+      "cve": "CVE-2025-53107",
+      "published": "2025-06-30",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/@cyanheads/git-mcp-server"
+      ],
+      "summary": "@cyanheads/git-mcp-server vulnerable to command injection in several tools"
+    },
+    {
+      "ghsa": "GHSA-hc55-p739-j48w",
+      "cve": "CVE-2025-53110",
+      "published": "2025-07-01",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/server-filesystem"
+      ],
+      "summary": "@modelcontextprotocol/server-filesystem vulnerability allows for path validation bypass via colliding path prefix"
+    },
+    {
+      "ghsa": "GHSA-q66q-fx2p-7w4m",
+      "cve": "CVE-2025-53109",
+      "published": "2025-07-01",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-59"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/server-filesystem"
+      ],
+      "summary": "@modelcontextprotocol/server-filesystem allows for path validation bypass via prefix matching and symlink handling"
+    },
+    {
+      "ghsa": "GHSA-3qhf-m339-9g5v",
+      "cve": "CVE-2025-53366",
+      "published": "2025-07-04",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-248"
+      ],
+      "packages": [
+        "pip/mcp"
+      ],
+      "summary": "MCP Python SDK vulnerability in the FastMCP Server causes validation error, leading to DoS"
+    },
+    {
+      "ghsa": "GHSA-j975-95f5-7wqh",
+      "cve": "CVE-2025-53365",
+      "published": "2025-07-04",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-248"
+      ],
+      "packages": [
+        "pip/mcp"
+      ],
+      "summary": "MCP Python SDK has Unhandled Exception in Streamable HTTP Transport, Leading to Denial of Service"
+    },
+    {
+      "ghsa": "GHSA-5w57-2ccq-8w95",
+      "cve": "CVE-2025-53372",
+      "published": "2025-07-08",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/node-code-sandbox-mcp"
+      ],
+      "summary": "Node.js Sandbox MCP Server vulnerability can lead to Sandbox Escape via Command Injection"
+    },
+    {
+      "ghsa": "GHSA-gjv4-ghm7-q58q",
+      "cve": "CVE-2025-53355",
+      "published": "2025-07-08",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/mcp-server-kubernetes"
+      ],
+      "summary": "MCP Server Kubernetes vulnerable to command injection in several tools"
+    },
+    {
+      "ghsa": "GHSA-6xpm-ggf7-wc3p",
+      "cve": "CVE-2025-6514",
+      "published": "2025-07-09",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/mcp-remote"
+      ],
+      "summary": "mcp-remote exposed to OS command injection via untrusted MCP server connections"
+    },
+    {
+      "ghsa": "GHSA-6jx8-rcjx-vmwf",
+      "cve": "CVE-2025-53818",
+      "published": "2025-07-15",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/@sunwood-ai-labs/github-kanban-mcp-server"
+      ],
+      "summary": "GitHub Kanban MCP Server vulnerable to Command Injection"
+    },
+    {
+      "ghsa": "GHSA-xj5p-8h7g-76m7",
+      "cve": "CVE-2025-53832",
+      "published": "2025-07-21",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/@translated/lara-mcp"
+      ],
+      "summary": "@translated/lara-mcp vulnerable to command injection in import_tmx tool"
+    },
+    {
+      "ghsa": "GHSA-vf9j-h32g-2764",
+      "cve": "CVE-2025-54073",
+      "published": "2025-08-05",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/mcp-package-docs"
+      ],
+      "summary": "mcp-package-docs vulnerable to command injection in several tools"
+    },
+    {
+      "ghsa": "GHSA-p6rm-483j-37jf",
+      "cve": "CVE-2025-9262",
+      "published": "2025-08-21",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-77",
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/@wong2/mcp-cli"
+      ],
+      "summary": "wong2 mcp-cli Command Injection Vulnerability"
+    },
+    {
+      "ghsa": "GHSA-694p-3fxc-m92h",
+      "cve": "CVE-2025-9654",
+      "published": "2025-08-29",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-74"
+      ],
+      "packages": [
+        "npm/@aiondadotcom/mcp-ssh"
+      ],
+      "summary": "AiondaDotCom mcp-ssh command injection vulnerability in SSH operations"
+    },
+    {
+      "ghsa": "GHSA-45qj-4xq3-3c45",
+      "cve": "CVE-2025-58358",
+      "published": "2025-09-02",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/mcp-markdownify-server"
+      ],
+      "summary": "mcp-markdownify-server vulnerable to command injection in pptx-to-markdown tool"
+    },
+    {
+      "ghsa": "GHSA-3ch2-jxxc-v4xf",
+      "cve": "CVE-2025-54994",
+      "published": "2025-09-08",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-77",
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/@akoskm/create-mcp-server-stdio"
+      ],
+      "summary": "@akoskm/create-mcp-server-stdio is vulnerable to MCP Server Command Injection through `exec` API"
+    },
+    {
+      "ghsa": "GHSA-g9hg-qhmf-q45m",
+      "cve": "CVE-2025-58444",
+      "published": "2025-09-08",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-79",
+        "CWE-84",
+        "CWE-94"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/inspector"
+      ],
+      "summary": "MCP Inspector is Vulnerable to Potential Command Execution via XSS When Connecting to an Untrusted MCP Server"
+    },
+    {
+      "ghsa": "GHSA-vcqx-v2mg-7chx",
+      "cve": "CVE-2025-10193",
+      "published": "2025-09-11",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-346"
+      ],
+      "packages": [
+        "pip/mcp-neo4j-cypher"
+      ],
+      "summary": "Neo4j Cypher MCP server is vulnerable to DNS rebinding"
+    },
+    {
+      "ghsa": "GHSA-4hqq-7q79-932p",
+      "cve": "CVE-2025-59377",
+      "published": "2025-09-15",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "pip/mcp-kubernetes-server"
+      ],
+      "summary": "mcp-kubernetes-server has an OS Command Injection vulnerability"
+    },
+    {
+      "ghsa": "GHSA-6933-jpx5-q87q",
+      "cve": "CVE-2025-71336",
+      "published": "2025-09-15",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78",
+        "CWE-862"
+      ],
+      "packages": [
+        "npm/flowise"
+      ],
+      "summary": "Flowise has unsandboxed remote code execution via Custom MCP"
+    },
+    {
+      "ghsa": "GHSA-g5cg-6c7v-mmpw",
+      "cve": "CVE-2025-59155",
+      "published": "2025-09-15",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/hackmd-mcp"
+      ],
+      "summary": "HackMD MCP Server has Server-Side Request Forgery (SSRF) vulnerability"
+    },
+    {
+      "ghsa": "GHSA-hjm5-xgj8-vwj6",
+      "cve": "CVE-2025-59376",
+      "published": "2025-09-15",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "pip/mcp-kubernetes-server"
+      ],
+      "summary": "mcp-kubernetes-server has a Command Injection vulnerability"
+    },
+    {
+      "ghsa": "GHSA-9pw5-wx67-q964",
+      "cve": "CVE-2025-10619",
+      "published": "2025-09-17",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/@sequa-ai/sequa-mcp"
+      ],
+      "summary": "@sequa-ai/sequa-mcp has Command Injection vulnerability"
+    },
+    {
+      "ghsa": "GHSA-54j7-grvr-9xwg",
+      "cve": "CVE-2025-59834",
+      "published": "2025-09-24",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-77",
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/adb-mcp"
+      ],
+      "summary": "Command Injection in adb-mcp MCP Server"
+    },
+    {
+      "ghsa": "GHSA-xh92-rqrq-227v",
+      "cve": "CVE-2025-61685",
+      "published": "2025-09-24",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-548"
+      ],
+      "packages": [
+        "npm/@mastra/mcp-docs-server"
+      ],
+      "summary": "Mastra Docs MCP Server `@mastra/mcp-docs-server` Leads to Information Exposure"
+    },
+    {
+      "ghsa": "GHSA-6q9c-m9fr-865m",
+      "cve": "CVE-2025-59163",
+      "published": "2025-09-29",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-350"
+      ],
+      "packages": [
+        "go/github.com/safedep/vet"
+      ],
+      "summary": "vet MCP Server SSE Transport DNS Rebinding Vulnerability"
+    },
+    {
+      "ghsa": "GHSA-gxw4-4fc5-9gr5",
+      "cve": "CVE-2025-53967",
+      "published": "2025-09-30",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/figma-developer-mcp"
+      ],
+      "summary": "figma-developer-mcp vulnerable to command injection in get_figma_data tool"
+    },
+    {
+      "ghsa": "GHSA-5q2p-3jg8-2m98",
+      "cve": "CVE-2025-11285",
+      "published": "2025-10-05",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/@samanhappy/mcphub"
+      ],
+      "summary": "MCPHub's ServerController is vulnerable to Command Injection"
+    },
+    {
+      "ghsa": "GHSA-v7c4-33vf-cqqq",
+      "cve": "CVE-2025-11287",
+      "published": "2025-10-05",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-287"
+      ],
+      "packages": [
+        "npm/@samanhappy/mcphub"
+      ],
+      "summary": "MCPHub has an Improper Authorization vulnerability via its handleSseConnection function"
+    },
+    {
+      "ghsa": "GHSA-c2jp-c369-7pvx",
+      "cve": null,
+      "published": "2025-10-29",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-287"
+      ],
+      "packages": [
+        "pip/fastmcp"
+      ],
+      "summary": "FastMCP Auth Integration Allows for Confused Deputy Account Takeover"
+    },
+    {
+      "ghsa": "GHSA-mrpq-9jr3-rqq9",
+      "cve": "CVE-2025-64132",
+      "published": "2025-10-29",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "maven/io.jenkins.plugins:mcp-server"
+      ],
+      "summary": "Jenkins MCP Server Plugin does not perform permission checks in multiple MCP tools"
+    },
+    {
+      "ghsa": "GHSA-mxxr-jv3v-6pgc",
+      "cve": "CVE-2025-62800",
+      "published": "2025-10-29",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-79"
+      ],
+      "packages": [
+        "pip/fastmcp"
+      ],
+      "summary": "FastMCP vulnerable to reflected XSS in client's callback page"
+    },
+    {
+      "ghsa": "GHSA-rj5c-58rq-j5g5",
+      "cve": "CVE-2025-62801",
+      "published": "2025-10-29",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "pip/fastmcp"
+      ],
+      "summary": "FastMCP vulnerable to windows command injection in FastMCP Cursor installer via server_name"
+    },
+    {
+      "ghsa": "GHSA-m35w-xx8c-6xc7",
+      "cve": "CVE-2025-58337",
+      "published": "2025-11-05",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-284"
+      ],
+      "packages": [
+        "pip/doris-mcp-server"
+      ],
+      "summary": "Apache Doris-MCP-Server: Improper Access Control results in bypassing a \"read-only\" mode"
+    },
+    {
+      "ghsa": "GHSA-27m7-ffhq-jqrm",
+      "cve": "CVE-2025-66401",
+      "published": "2025-12-02",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/mcp-watch"
+      ],
+      "summary": "MCP Watch has a Critical Command Injection in cloneRepo allows Remote Code Execution (RCE) via malicious URL"
+    },
+    {
+      "ghsa": "GHSA-9h52-p55h-vw2f",
+      "cve": "CVE-2025-66416",
+      "published": "2025-12-02",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-350",
+        "CWE-1188"
+      ],
+      "packages": [
+        "pip/mcp"
+      ],
+      "summary": "Model Context Protocol (MCP) Python SDK does not enable DNS rebinding protection by default"
+    },
+    {
+      "ghsa": "GHSA-g2jx-37x6-6438",
+      "cve": "CVE-2025-66454",
+      "published": "2025-12-02",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-284",
+        "CWE-321"
+      ],
+      "packages": [
+        "pip/arcade-mcp-server"
+      ],
+      "summary": "arcade-mcp-server Has Default Hardcoded Worker Secret That Allows Full Unauthorized Access to All HTTP MCP Worker Endpoints"
+    },
+    {
+      "ghsa": "GHSA-w48q-cv73-mx4w",
+      "cve": "CVE-2025-66414",
+      "published": "2025-12-02",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-350",
+        "CWE-1188"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/sdk"
+      ],
+      "summary": "Model Context Protocol (MCP) TypeScript SDK does not enable DNS rebinding protection by default"
+    },
+    {
+      "ghsa": "GHSA-46gc-mwh4-cc5r",
+      "cve": "CVE-2025-64443",
+      "published": "2025-12-03",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-749"
+      ],
+      "packages": [
+        "go/github.com/docker/mcp-gateway"
+      ],
+      "summary": "Docker MCP Plugin and Docker MCP Gateway have DNS Rebinding vulnerability when running in sse or streaming mode"
+    },
+    {
+      "ghsa": "GHSA-wvxp-jp4w-w8wg",
+      "cve": "CVE-2025-66404",
+      "published": "2025-12-03",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/mcp-server-kubernetes"
+      ],
+      "summary": "mcp-server-kubernetes has potential security issue in exec_in_pod tool"
+    },
+    {
+      "ghsa": "GHSA-8fxj-2g9q-8fjw",
+      "cve": "CVE-2025-65513",
+      "published": "2025-12-10",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/mcp-fetch-server"
+      ],
+      "summary": "Fetch MCP Server has a Server-Side Request Forgery (SSRF) vulnerability"
+    },
+    {
+      "ghsa": "GHSA-5cgr-j3jf-jw3v",
+      "cve": "CVE-2025-68143",
+      "published": "2025-12-17",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcp-server-git"
+      ],
+      "summary": "mcp-server-git's unrestricted git_init tool allows repository creation at arbitrary filesystem locations"
+    },
+    {
+      "ghsa": "GHSA-9xwc-hfwc-8w59",
+      "cve": "CVE-2025-68144",
+      "published": "2025-12-17",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-88"
+      ],
+      "packages": [
+        "pip/mcp-server-git"
+      ],
+      "summary": "mcp-server-git argument injection in git_diff and git_checkout functions allows overwriting local files"
+    },
+    {
+      "ghsa": "GHSA-j22h-9j4x-23w5",
+      "cve": "CVE-2025-68145",
+      "published": "2025-12-17",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcp-server-git"
+      ],
+      "summary": "mcp-server-git has missing path validation when using --repository flag"
+    },
+    {
+      "ghsa": "GHSA-rcfx-77hg-w2wv",
+      "cve": null,
+      "published": "2025-12-26",
+      "severity": "high",
+      "weaknesses": [],
+      "packages": [
+        "pip/fastmcp"
+      ],
+      "summary": "FastMCP updated to MCP 1.23+ due to CVE-2025-66416"
+    },
+    {
+      "ghsa": "GHSA-rwc2-f344-q6w6",
+      "cve": "CVE-2025-69256",
+      "published": "2025-12-31",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/serverless"
+      ],
+      "summary": "serverless MCP Server vulnerable to Command Injection in list-projects tool"
+    },
+    {
+      "ghsa": "GHSA-8r9q-7v3j-jr4g",
+      "cve": "CVE-2026-0621",
+      "published": "2026-01-05",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-1333"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/sdk"
+      ],
+      "summary": "Anthropic's MCP TypeScript SDK has a ReDoS vulnerability"
+    },
+    {
+      "ghsa": "GHSA-6fg3-hvw7-2fwq",
+      "cve": "CVE-2025-9611",
+      "published": "2026-01-07",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-749"
+      ],
+      "packages": [
+        "npm/@playwright/mcp"
+      ],
+      "summary": "Microsoft Playwright MCP Server vulnerable to DNS Rebinding Attack; Allows Attackers Access to All Server Tools"
+    },
+    {
+      "ghsa": "GHSA-h4rf-624j-gj33",
+      "cve": "CVE-2025-61492",
+      "published": "2026-01-07",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "pip/terminal-controller"
+      ],
+      "summary": "terminal-controller-mcp vulnerable to Command Injection"
+    },
+    {
+      "ghsa": "GHSA-j893-m93w-jwjw",
+      "cve": "CVE-2025-67364",
+      "published": "2026-01-07",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-24"
+      ],
+      "packages": [
+        "npm/fast-filesystem-mcp"
+      ],
+      "summary": "fast-filesystem-mcp has a Path Traversal vulnerability"
+    },
+    {
+      "ghsa": "GHSA-78h3-63c4-5fqc",
+      "cve": "CVE-2026-22688",
+      "published": "2026-01-09",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "go/github.com/Tencent/WeKnora"
+      ],
+      "summary": "WeKnora has Command Injection in MCP stdio test"
+    },
+    {
+      "ghsa": "GHSA-mwr6-3gp8-9jmj",
+      "cve": "CVE-2026-22785",
+      "published": "2026-01-13",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/@orval/mcp"
+      ],
+      "summary": "orval MCP client is vulnerable to a code injection attack."
+    },
+    {
+      "ghsa": "GHSA-232v-j27c-5pp6",
+      "cve": "CVE-2026-23744",
+      "published": "2026-01-16",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "npm/@mcpjam/inspector"
+      ],
+      "summary": "REC in MCPJam inspector due to HTTP Endpoint exposes"
+    },
+    {
+      "ghsa": "GHSA-345p-7cg4-v4c7",
+      "cve": "CVE-2026-25536",
+      "published": "2026-02-04",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-362"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/sdk"
+      ],
+      "summary": "@modelcontextprotocol/sdk has cross-client data leak via shared server/transport instance reuse"
+    },
+    {
+      "ghsa": "GHSA-8jx2-rhfh-q928",
+      "cve": "CVE-2026-25546",
+      "published": "2026-02-04",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/@coding-solo/godot-mcp"
+      ],
+      "summary": "godot-mcp has Command Injection via unsanitized projectPath"
+    },
+    {
+      "ghsa": "GHSA-vf6j-c56p-cq58",
+      "cve": "CVE-2026-25650",
+      "published": "2026-02-06",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-200"
+      ],
+      "packages": [
+        "pip/mcp-salesforce-connector"
+      ],
+      "summary": "MCP-Salesforce's arbitrary attribute access leads to disclosure of Salesforce auth token"
+    },
+    {
+      "ghsa": "GHSA-2g7v-hghf-grg4",
+      "cve": "CVE-2026-2130",
+      "published": "2026-02-08",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-74",
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/mcp-maigret"
+      ],
+      "summary": "mcp-maigret vulnerable to command injection"
+    },
+    {
+      "ghsa": "GHSA-84fx-pwf3-7777",
+      "cve": "CVE-2026-2178",
+      "published": "2026-02-08",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-74",
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/xcode-mcp-server"
+      ],
+      "summary": "xcode-mcp-server vulnerable to Command Injection"
+    },
+    {
+      "ghsa": "GHSA-6fgp-m6q4-j3q5",
+      "cve": "CVE-2026-25904",
+      "published": "2026-02-09",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/mcp-run-python"
+      ],
+      "summary": "MCP Run Python Deno Sandbox Misconfiguration Allows SSRF Attacks via Localhost Access"
+    },
+    {
+      "ghsa": "GHSA-pfv4-wmph-5gc6",
+      "cve": "CVE-2026-25905",
+      "published": "2026-02-09",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-653"
+      ],
+      "packages": [
+        "pip/mcp-run-python"
+      ],
+      "summary": "MCP Run Python has a Sandbox Escape & Server Takeover Vulnerability"
+    },
+    {
+      "ghsa": "GHSA-97rm-xj73-33jh",
+      "cve": "CVE-2026-27203",
+      "published": "2026-02-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-15",
+        "CWE-74"
+      ],
+      "packages": [
+        "npm/ebay-mcp"
+      ],
+      "summary": "eBay API MCP Server Affected by Environment Variable Injection"
+    },
+    {
+      "ghsa": "GHSA-vjqx-cfc4-9h6v",
+      "cve": "CVE-2026-27735",
+      "published": "2026-02-26",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcp-server-git"
+      ],
+      "summary": "mcp-server-git : Path traversal in git_add allows staging files outside repository boundaries"
+    },
+    {
+      "ghsa": "GHSA-wvj2-96wp-fq3f",
+      "cve": "CVE-2026-27896",
+      "published": "2026-02-26",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-178",
+        "CWE-436"
+      ],
+      "packages": [
+        "go/github.com/modelcontextprotocol/go-sdk"
+      ],
+      "summary": "MCP Go SDK Vulnerable to Improper Handling of Case Sensitivity"
+    },
+    {
+      "ghsa": "GHSA-p9x3-w98f-7j3q",
+      "cve": "CVE-2026-28361",
+      "published": "2026-03-02",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-639"
+      ],
+      "packages": [
+        "npm/nocodb"
+      ],
+      "summary": "NocoDB Missing Ownership Validation in MCP Token Operations"
+    },
+    {
+      "ghsa": "GHSA-xc68-rrqc-qgq3",
+      "cve": "CVE-2026-3484",
+      "published": "2026-03-03",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-74",
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/mcp-nmap-server"
+      ],
+      "summary": "MCP NMAP Server has an Injection vulnerability"
+    },
+    {
+      "ghsa": "GHSA-jjgj-cpp9-cvpv",
+      "cve": null,
+      "published": "2026-03-04",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-200"
+      ],
+      "packages": [
+        "npm/openclaw"
+      ],
+      "summary": "OpenClaw Vulnerable to Local File Exfiltration via MCP Tool Result MEDIA: Directive Injection"
+    },
+    {
+      "ghsa": "GHSA-73hc-m4hx-79pj",
+      "cve": "CVE-2026-29787",
+      "published": "2026-03-05",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-200"
+      ],
+      "packages": [
+        "pip/mcp-memory-service"
+      ],
+      "summary": "mcp-memory-service Vulnerable to System Information Disclosure via Health Endpoint"
+    },
+    {
+      "ghsa": "GHSA-v2x6-wwfw-r2rq",
+      "cve": "CVE-2026-29791",
+      "published": "2026-03-05",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-20"
+      ],
+      "packages": [
+        "go/github.com/agentgateway/agentgateway"
+      ],
+      "summary": "Agentgateway is missing parameter sanitization in MCP to OpenAPI conversion"
+    },
+    {
+      "ghsa": "GHSA-67q9-58vj-32qx",
+      "cve": "CVE-2026-30856",
+      "published": "2026-03-06",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-706"
+      ],
+      "packages": [
+        "go/github.com/Tencent/WeKnora"
+      ],
+      "summary": "WeKnora Vulnerable to Tool Execution Hijacking via Ambigous Naming Convention In MCP client and Indirect Prompt Injection"
+    },
+    {
+      "ghsa": "GHSA-g9rg-8vq5-mpwm",
+      "cve": "CVE-2026-33010",
+      "published": "2026-03-07",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-942"
+      ],
+      "packages": [
+        "pip/mcp-memory-service"
+      ],
+      "summary": "mcp-memory-service's Wildcard CORS with Credentials Enables Cross-Origin Memory Theft"
+    },
+    {
+      "ghsa": "GHSA-r55h-3rwj-hcmg",
+      "cve": "CVE-2026-30861",
+      "published": "2026-03-07",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "go/github.com/Tencent/WeKnora"
+      ],
+      "summary": "WeKnora has Remote Code Execution (RCE) via Command Injection in MCP Stdio Configuration Validation"
+    },
+    {
+      "ghsa": "GHSA-7r34-79r5-rcc9",
+      "cve": "CVE-2026-27826",
+      "published": "2026-03-10",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian has SSRF via unvalidated X-Atlassian-Jira-Url / X-Atlassian-Confluence-Url headers"
+    },
+    {
+      "ghsa": "GHSA-hhfx-wfvq-7g9c",
+      "cve": "CVE-2026-26118",
+      "published": "2026-03-10",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "nuget/Azure.Mcp",
+        "npm/@azure/mcp",
+        "pip/msmcp-azure"
+      ],
+      "summary": "Azure MCP Server has Server-Side Request Forgery issue that allows authorized attacker to elevate privileges over a network"
+    },
+    {
+      "ghsa": "GHSA-xjgw-4wvw-rgm4",
+      "cve": "CVE-2026-27825",
+      "published": "2026-03-10",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian has an arbitrary file write leading to arbitrary code execution via unconstrained download_path in confluence_download_attachment"
+    },
+    {
+      "ghsa": "GHSA-92gp-jfgx-9qpv",
+      "cve": "CVE-2026-31841",
+      "published": "2026-03-12",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-433"
+      ],
+      "packages": [
+        "npm/hyperterse"
+      ],
+      "summary": "Hyperterse: Raw exposure of database statements in MCP search tool"
+    },
+    {
+      "ghsa": "GHSA-fmfg-9g7c-3vq7",
+      "cve": "CVE-2026-32111",
+      "published": "2026-03-12",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/ha-mcp"
+      ],
+      "summary": "ha-mcp OAuth 2.1 DCR mode enables network reconnaissance via an error oracle"
+    },
+    {
+      "ghsa": "GHSA-pf93-j98v-25pv",
+      "cve": "CVE-2026-32112",
+      "published": "2026-03-12",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-79"
+      ],
+      "packages": [
+        "pip/ha-mcp"
+      ],
+      "summary": "ha-mcp has XSS via Unescaped HTML in OAuth Consent Form"
+    },
+    {
+      "ghsa": "GHSA-5h2m-4q8j-pqpj",
+      "cve": "CVE-2025-69196",
+      "published": "2026-03-16",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-863"
+      ],
+      "packages": [
+        "pip/fastmcp"
+      ],
+      "summary": "FastMCP OAuth Proxy token reuse across MCP servers"
+    },
+    {
+      "ghsa": "GHSA-2cpp-j2fc-qhp7",
+      "cve": "CVE-2026-4270",
+      "published": "2026-03-17",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-424"
+      ],
+      "packages": [
+        "pip/awslabs.aws-api-mcp-server",
+        "pip/awslabs-aws-api-mcp-server"
+      ],
+      "summary": "AWS API MCP File Access Restriction Bypass"
+    },
+    {
+      "ghsa": "GHSA-3xm7-qw7j-qc8v",
+      "cve": "CVE-2026-33060",
+      "published": "2026-03-18",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/@aborruso/ckan-mcp-server"
+      ],
+      "summary": "SSRF in @aborruso/ckan-mcp-server via base_url allows access to internal networks"
+    },
+    {
+      "ghsa": "GHSA-89xv-2j6f-qhc8",
+      "cve": "CVE-2026-33252",
+      "published": "2026-03-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-352"
+      ],
+      "packages": [
+        "go/github.com/modelcontextprotocol/go-sdk"
+      ],
+      "summary": "Cross-Site Tool Execution for HTTP Servers without Authorizatrion in github.com/modelcontextprotocol/go-sdk"
+    },
+    {
+      "ghsa": "GHSA-q382-vc8q-7jhj",
+      "cve": null,
+      "published": "2026-03-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-436",
+        "CWE-1395"
+      ],
+      "packages": [
+        "go/github.com/modelcontextprotocol/go-sdk"
+      ],
+      "summary": "Improper handling of null Unicode character when parsing JSON in github.com/modelcontextprotocol/go-sdk"
+    },
+    {
+      "ghsa": "GHSA-wvr4-3wq4-gpc5",
+      "cve": null,
+      "published": "2026-03-19",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "npm/mcp-bridge"
+      ],
+      "summary": "MCP Connect has unauthenticated remote OS command execution via /bridge endpoint"
+    },
+    {
+      "ghsa": "GHSA-647h-p824-99w7",
+      "cve": null,
+      "published": "2026-03-25",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-284"
+      ],
+      "packages": [
+        "npm/@grackle-ai/mcp"
+      ],
+      "summary": "@grackle-ai/mcp has a workspace authorization bypass in its knowledge_search MCP tool"
+    },
+    {
+      "ghsa": "GHSA-3p2m-h2v6-g9mx",
+      "cve": "CVE-2026-33989",
+      "published": "2026-03-27",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "packages": [
+        "npm/@mobilenext/mobile-mcp"
+      ],
+      "summary": "@mobilenext/mobile-mcp alllows arbitrary file write via Path Traversal in mobile screen capture tools"
+    },
+    {
+      "ghsa": "GHSA-qvqr-5cv7-wh35",
+      "cve": "CVE-2026-33946",
+      "published": "2026-03-27",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-384",
+        "CWE-639"
+      ],
+      "packages": [
+        "rubygems/mcp"
+      ],
+      "summary": "MCP Ruby SDK: Insufficient Session Binding Allows SSE Stream Hijacking via Session ID Replay"
+    },
+    {
+      "ghsa": "GHSA-vphc-468g-8rfp",
+      "cve": "CVE-2026-33980",
+      "published": "2026-03-27",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-943"
+      ],
+      "packages": [
+        "pip/adx-mcp-server"
+      ],
+      "summary": "Azure Data Explorer MCP Server: KQL Injection in multiple tools allows MCP client to execute arbitrary Kusto queries"
+    },
+    {
+      "ghsa": "GHSA-h6c2-x2m2-mwhf",
+      "cve": "CVE-2026-33032",
+      "published": "2026-03-30",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "go/github.com/0xJacky/Nginx-UI"
+      ],
+      "summary": "nginx-ui's Unauthenticated MCP Endpoint Allows Remote Nginx Takeover"
+    },
+    {
+      "ghsa": "GHSA-hv2w-8mjj-jw22",
+      "cve": "CVE-2026-34237",
+      "published": "2026-03-30",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-942"
+      ],
+      "packages": [
+        "maven/io.modelcontextprotocol.sdk:mcp-core"
+      ],
+      "summary": "MCP Java SDK has a Hardcoded Wildcard CORS (Access-Control-Allow-Origin: *)"
+    },
+    {
+      "ghsa": "GHSA-6fpf-248c-m7wm",
+      "cve": "CVE-2026-34227",
+      "published": "2026-03-31",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-306",
+        "CWE-942"
+      ],
+      "packages": [
+        "go/github.com/bishopfox/sliver"
+      ],
+      "summary": "Sliver One-Click Remote Access: Insecure CORS & Unauthenticated MCP Interface"
+    },
+    {
+      "ghsa": "GHSA-m8x7-r2rg-vh5g",
+      "cve": "CVE-2025-64340",
+      "published": "2026-03-31",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "pip/fastmcp"
+      ],
+      "summary": "FastMCP has a Command Injection vulnerability - Gemini CLI"
+    },
+    {
+      "ghsa": "GHSA-rww4-4w9c-7733",
+      "cve": "CVE-2026-27124",
+      "published": "2026-03-31",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-441"
+      ],
+      "packages": [
+        "pip/fastmcp"
+      ],
+      "summary": "FastMCP: Missing Consent Verification in OAuth Proxy Callback Facilitates Confused Deputy Vulnerabilities"
+    },
+    {
+      "ghsa": "GHSA-vv7q-7jx5-f767",
+      "cve": "CVE-2026-32871",
+      "published": "2026-03-31",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/fastmcp"
+      ],
+      "summary": "FastMCP OpenAPI Provider has an SSRF & Path Traversal Vulnerability"
+    },
+    {
+      "ghsa": "GHSA-8w9j-hc3g-3g7f",
+      "cve": "CVE-2026-34939",
+      "published": "2026-04-01",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-1333"
+      ],
+      "packages": [
+        "pip/praisonai"
+      ],
+      "summary": "PraisonAI Has ReDoS via Unvalidated User-Controlled Regex in MCPToolIndex.search_tools()"
+    },
+    {
+      "ghsa": "GHSA-9gm9-c8mq-vq7m",
+      "cve": "CVE-2026-34935",
+      "published": "2026-04-01",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "pip/praisonai"
+      ],
+      "summary": "PraisonAI: OS Command Injection in MCPHandler.parse_mcp_command()"
+    },
+    {
+      "ghsa": "GHSA-w2fm-25vw-vh7f",
+      "cve": null,
+      "published": "2026-04-01",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-362",
+        "CWE-1395"
+      ],
+      "packages": [
+        "npm/mcp-handler"
+      ],
+      "summary": "mcp-handler has a tool response leak across concurrent client sessions ('Race Condition')"
+    },
+    {
+      "ghsa": "GHSA-xw59-hvm2-8pj6",
+      "cve": "CVE-2026-34742",
+      "published": "2026-04-01",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-1188"
+      ],
+      "packages": [
+        "go/github.com/modelcontextprotocol/go-sdk"
+      ],
+      "summary": "DNS Rebinding Protection Disabled by Default in Model Context Protocol Go SDK for Servers Running on Localhost"
+    },
+    {
+      "ghsa": "GHSA-5226-3rvg-hp4x",
+      "cve": "CVE-2026-5327",
+      "published": "2026-04-02",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-74"
+      ],
+      "packages": [
+        "npm/fast-filesystem-mcp"
+      ],
+      "summary": "fast-filesystem-mcp is vulnerable to command injection through handleGetDiskUsage function"
+    },
+    {
+      "ghsa": "GHSA-prmx-7v35-7q82",
+      "cve": "CVE-2026-5323",
+      "published": "2026-04-02",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/a11y-mcp"
+      ],
+      "summary": "a11y-mcp: Server-Side Request Forgery (SSRF) vulnerability in A11yServer function"
+    },
+    {
+      "ghsa": "GHSA-5qhv-x9j4-c3vm",
+      "cve": "CVE-2026-35394",
+      "published": "2026-04-04",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-939"
+      ],
+      "packages": [
+        "npm/@mobilenext/mobile-mcp"
+      ],
+      "summary": "@mobilenext/mobile-mcp: Arbitrary Android Intent Execution via mobile_open_url"
+    },
+    {
+      "ghsa": "GHSA-wx4p-jr66-jfp9",
+      "cve": "CVE-2026-5602",
+      "published": "2026-04-06",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/@nor2/heim-mcp"
+      ],
+      "summary": "@nor2/heim-mcp vulnerable to command injection"
+    },
+    {
+      "ghsa": "GHSA-xqv9-qr76-hfq2",
+      "cve": "CVE-2026-5603",
+      "published": "2026-04-06",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/@elgentos/magento2-dev-mcp"
+      ],
+      "summary": "@elgentos/magento2-dev-mcp vulnerable to command injection"
+    },
+    {
+      "ghsa": "GHSA-8jxr-pr72-r468",
+      "cve": "CVE-2026-35568",
+      "published": "2026-04-07",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-346"
+      ],
+      "packages": [
+        "maven/io.modelcontextprotocol.sdk:mcp-core"
+      ],
+      "summary": "Java-SDK has a DNS Rebinding Vulnerability"
+    },
+    {
+      "ghsa": "GHSA-4ggg-h7ph-26qr",
+      "cve": "CVE-2026-39974",
+      "published": "2026-04-08",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/n8n-mcp"
+      ],
+      "summary": "n8n-mcp has authenticated SSRF via instance-URL header in multi-tenant HTTP mode"
+    },
+    {
+      "ghsa": "GHSA-jpcj-7wfg-mqxv",
+      "cve": "CVE-2026-31040",
+      "published": "2026-04-08",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-20"
+      ],
+      "packages": [
+        "pip/stata-mcp"
+      ],
+      "summary": "stata-mcp has insufficient validation of user-supplied Stata do-file content that can lead to command execution"
+    },
+    {
+      "ghsa": "GHSA-v6ph-xcq9-qxxj",
+      "cve": "CVE-2026-39885",
+      "published": "2026-04-08",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/mcp-from-openapi",
+        "npm/@frontmcp/sdk",
+        "npm/@frontmcp/adapters"
+      ],
+      "summary": "mcp-from-openapi is Vulnerable to SSRF via $ref Dereferencing in Untrusted OpenAPI Specifications"
+    },
+    {
+      "ghsa": "GHSA-3xp3-pr8x-f755",
+      "cve": "CVE-2026-5831",
+      "published": "2026-04-09",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/taskflow-ai"
+      ],
+      "summary": "Agions taskflow-ai vulnerable to os command injection in src/mcp/server/handlers.ts"
+    },
+    {
+      "ghsa": "GHSA-95hg-3c55-xf9x",
+      "cve": "CVE-2026-5833",
+      "published": "2026-04-09",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-74"
+      ],
+      "packages": [
+        "npm/mcp-server-taskwarrior"
+      ],
+      "summary": "awwaiid mcp-server-taskwarrior vulnerable to command injection"
+    },
+    {
+      "ghsa": "GHSA-crh9-3gjh-m6gc",
+      "cve": "CVE-2026-5832",
+      "published": "2026-04-09",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/api-lab-mcp"
+      ],
+      "summary": "api-lab-mcp vulnerable to SSRF"
+    },
+    {
+      "ghsa": "GHSA-75hx-xj24-mqrw",
+      "cve": null,
+      "published": "2026-04-10",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "npm/n8n-mcp"
+      ],
+      "summary": "n8n-mcp has unauthenticated session termination and information disclosure in HTTP transport"
+    },
+    {
+      "ghsa": "GHSA-pj2r-f9mw-vrcq",
+      "cve": "CVE-2026-40159",
+      "published": "2026-04-10",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-200",
+        "CWE-214"
+      ],
+      "packages": [
+        "pip/PraisonAI"
+      ],
+      "summary": "PraisonAI Vulnerable to Sensitive Environment Variable Exposure via Untrusted MCP Subprocess Execution"
+    },
+    {
+      "ghsa": "GHSA-fgmx-xfp3-w28p",
+      "cve": "CVE-2026-5059",
+      "published": "2026-04-11",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "pip/aws-mcp"
+      ],
+      "summary": "aws-mcp has a Command Injection Remote Code Execution Vulnerability"
+    },
+    {
+      "ghsa": "GHSA-c4hg-6933-x62x",
+      "cve": "CVE-2026-34476",
+      "published": "2026-04-13",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "go/github.com/apache/skywalking-mcp"
+      ],
+      "summary": "Apache SkyWalking MCP: Server-Side Request Forgery via SW-URL Header in MCP Server"
+    },
+    {
+      "ghsa": "GHSA-4xqg-gf5c-ghwq",
+      "cve": "CVE-2026-39884",
+      "published": "2026-04-14",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-88"
+      ],
+      "packages": [
+        "npm/mcp-server-kubernetes"
+      ],
+      "summary": "MCP Server Kubernetes has an Argument Injection in port_forward tool via space-splitting"
+    },
+    {
+      "ghsa": "GHSA-9vq7-9h42-j88h",
+      "cve": "CVE-2025-13822",
+      "published": "2026-04-14",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-639"
+      ],
+      "packages": [
+        "npm/@samanhappy/mcphub"
+      ],
+      "summary": "MCPHub has an authentication bypass"
+    },
+    {
+      "ghsa": "GHSA-j98m-w3xp-9f56",
+      "cve": "CVE-2026-40576",
+      "published": "2026-04-14",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/excel-mcp-server"
+      ],
+      "summary": "excel-mcp-server has a Path Traversal issue"
+    },
+    {
+      "ghsa": "GHSA-p4h8-56qp-hpgv",
+      "cve": null,
+      "published": "2026-04-14",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-78",
+        "CWE-88"
+      ],
+      "packages": [
+        "npm/@aiondadotcom/mcp-ssh"
+      ],
+      "summary": "SSH/SCP option injection allowing local RCE in @aiondadotcom/mcp-ssh"
+    },
+    {
+      "ghsa": "GHSA-xrxf-jgv3-qmrm",
+      "cve": "CVE-2025-61260",
+      "published": "2026-04-14",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-94"
+      ],
+      "packages": [
+        "npm/@openai/codex"
+      ],
+      "summary": "OpenAI Codex CLI enables code execution through malicious MCP (Model Context Protocol) configuration files"
+    },
+    {
+      "ghsa": "GHSA-cw73-5f7h-m4gv",
+      "cve": "CVE-2026-30625",
+      "published": "2026-04-15",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "pip/upsonic"
+      ],
+      "summary": "Upsonic: remote code execution vulnerability in its MCP server/task creation functionality"
+    },
+    {
+      "ghsa": "GHSA-353c-v8x9-v7c3",
+      "cve": "CVE-2026-39313",
+      "published": "2026-04-16",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-770"
+      ],
+      "packages": [
+        "npm/mcp-framework"
+      ],
+      "summary": "MCP-Framework: Unbounded memory allocation in readRequestBody allows denial of service via HTTP transport"
+    },
+    {
+      "ghsa": "GHSA-c9gw-hvqq-f33r",
+      "cve": "CVE-2026-40933",
+      "published": "2026-04-16",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/flowise",
+        "npm/flowise-components"
+      ],
+      "summary": "Flowise: Authenticated RCE Via MCP Adapters"
+    },
+    {
+      "ghsa": "GHSA-x3cv-r3g3-fpg9",
+      "cve": "CVE-2026-35402",
+      "published": "2026-04-17",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-284"
+      ],
+      "packages": [
+        "pip/mcp-neo4j-cypher"
+      ],
+      "summary": "Neo4j Labs MCP Servers: SSRF and Data Modification via read_only Mode Bypass Through CALL Procedures"
+    },
+    {
+      "ghsa": "GHSA-qhfq-gvvc-5q6q",
+      "cve": "CVE-2025-66335",
+      "published": "2026-04-20",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-89"
+      ],
+      "packages": [
+        "pip/doris-mcp-server"
+      ],
+      "summary": "Apache Doris MCP Server vulnerable to SQL Injection via improper query context neutralization"
+    },
+    {
+      "ghsa": "GHSA-p3h2-2j4p-p83g",
+      "cve": null,
+      "published": "2026-04-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "npm/@samanhappy/mcphub"
+      ],
+      "summary": "MCPHub has Path Traversal via Malicious MCPB Manifest Name"
+    },
+    {
+      "ghsa": "GHSA-pfm2-2mhg-8wpx",
+      "cve": "CVE-2026-41495",
+      "published": "2026-04-23",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-532"
+      ],
+      "packages": [
+        "npm/n8n-mcp"
+      ],
+      "summary": "n8n-MCP Logs Sensitive Request Data on Unauthorized /mcp Requests"
+    },
+    {
+      "ghsa": "GHSA-mj59-h3q9-ghfh",
+      "cve": "CVE-2026-44995",
+      "published": "2026-04-25",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-427",
+        "CWE-454",
+        "CWE-829"
+      ],
+      "packages": [
+        "npm/openclaw"
+      ],
+      "summary": "OpenClaw: MCP stdio server env could load dangerous startup variables from workspace config"
+    },
+    {
+      "ghsa": "GHSA-qrp5-gfw2-gxv4",
+      "cve": null,
+      "published": "2026-04-25",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "npm/openclaw"
+      ],
+      "summary": "OpenClaw: Bundled MCP/LSP tools could bypass configured tool policy"
+    },
+    {
+      "ghsa": "GHSA-v4p8-mg3p-g94g",
+      "cve": "CVE-2026-42271",
+      "published": "2026-04-25",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-77",
+        "CWE-78"
+      ],
+      "packages": [
+        "pip/litellm"
+      ],
+      "summary": "LiteLLM: Authenticated command execution via MCP stdio test endpoints"
+    },
+    {
+      "ghsa": "GHSA-wg4g-395p-mqv3",
+      "cve": "CVE-2026-42282",
+      "published": "2026-04-25",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-532"
+      ],
+      "packages": [
+        "npm/n8n-mcp"
+      ],
+      "summary": "n8n-MCP: Sensitive MCP tool-call arguments logged on authenticated requests in HTTP mode"
+    },
+    {
+      "ghsa": "GHSA-h7xc-4mv8-59fj",
+      "cve": "CVE-2026-7158",
+      "published": "2026-04-27",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/mcp-url-downloader"
+      ],
+      "summary": "mcp-url-downloader has a Server-Side Request Forgery issue"
+    },
+    {
+      "ghsa": "GHSA-q882-jc55-6343",
+      "cve": "CVE-2026-7149",
+      "published": "2026-04-27",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/kaggle-mcp"
+      ],
+      "summary": "kaggle-mcp has a Path Traversal issue"
+    },
+    {
+      "ghsa": "GHSA-4j28-22qp-rjcf",
+      "cve": "CVE-2026-7206",
+      "published": "2026-04-28",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-74"
+      ],
+      "packages": [
+        "pip/sqlite-mcp"
+      ],
+      "summary": "sqlite-mcp has an Injection issue"
+    },
+    {
+      "ghsa": "GHSA-vc5j-42hh-j3mr",
+      "cve": "CVE-2026-7212",
+      "published": "2026-04-28",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/notes-mcp"
+      ],
+      "summary": "notes-mcp has a Path Traversal issue"
+    },
+    {
+      "ghsa": "GHSA-wfr3-hf93-qgg3",
+      "cve": "CVE-2026-7159",
+      "published": "2026-04-28",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mkdocs-mcp-plugin"
+      ],
+      "summary": "mkdocs-mcp-plugin has a Path Traversal issue"
+    },
+    {
+      "ghsa": "GHSA-3jmq-qhg3-f58j",
+      "cve": "CVE-2026-7404",
+      "published": "2026-04-29",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcpo-simple-server"
+      ],
+      "summary": "mcpo-simple-server has a Path Traversal issue"
+    },
+    {
+      "ghsa": "GHSA-49m9-pgww-9vq6",
+      "cve": "CVE-2026-42236",
+      "published": "2026-04-29",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-770"
+      ],
+      "packages": [
+        "npm/n8n"
+      ],
+      "summary": "n8n Vulnerable to Unauthenticated Denial of Service via MCP Client Registration"
+    },
+    {
+      "ghsa": "GHSA-537j-gqpc-p7fq",
+      "cve": "CVE-2026-42235",
+      "published": "2026-04-29",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-79",
+        "CWE-87"
+      ],
+      "packages": [
+        "npm/n8n"
+      ],
+      "summary": "n8n Vulnerable to XSS via MCP OAuth client"
+    },
+    {
+      "ghsa": "GHSA-f6x8-65q6-j9m9",
+      "cve": "CVE-2026-42230",
+      "published": "2026-04-29",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-601"
+      ],
+      "packages": [
+        "npm/n8n"
+      ],
+      "summary": "n8n has Open Redirect in MCP OAuth Consent Flow"
+    },
+    {
+      "ghsa": "GHSA-56c3-vfp2-5qqj",
+      "cve": "CVE-2026-42449",
+      "published": "2026-04-30",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/n8n-mcp"
+      ],
+      "summary": "n8n-mcp's IPv4-mapped IPv6 addresses bypass SSRF protection in validateUrlSync(), enabling full SSRF for SDK embedders"
+    },
+    {
+      "ghsa": "GHSA-86hp-qxqp-w9wv",
+      "cve": "CVE-2026-7446",
+      "published": "2026-04-30",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/mcp-server-semgrep"
+      ],
+      "summary": "mcp-server-semgrep has a Command Injection issue"
+    },
+    {
+      "ghsa": "GHSA-gc8w-x73w-p4rh",
+      "cve": "CVE-2026-7600",
+      "published": "2026-05-02",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/yii2-mcp-server"
+      ],
+      "summary": "yii2-mcp-server has a Command Injection Issue"
+    },
+    {
+      "ghsa": "GHSA-gcmm-c94j-j47x",
+      "cve": "CVE-2026-7738",
+      "published": "2026-05-04",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "npm/@puchunjie/doc-tools-mcp"
+      ],
+      "summary": "@puchunjie/doc-tools-mcp has a Path Traversal Issue"
+    },
+    {
+      "ghsa": "GHSA-r6xh-pqhr-v4xh",
+      "cve": "CVE-2026-44118",
+      "published": "2026-05-04",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-284",
+        "CWE-290"
+      ],
+      "packages": [
+        "npm/openclaw"
+      ],
+      "summary": "OpenClaw: MCP loopback owner context is derived from server-issued bearer tokens"
+    },
+    {
+      "ghsa": "GHSA-3r68-x3xc-rxpg",
+      "cve": "CVE-2026-43901",
+      "published": "2026-05-05",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/wireshark-mcp"
+      ],
+      "summary": "wireshark-mcp vulnerable to arbitrary file write via export_objects when WIRESHARK_MCP_ALLOWED_DIRS is not configured"
+    },
+    {
+      "ghsa": "GHSA-8pqq-224h-x875",
+      "cve": null,
+      "published": "2026-05-05",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-798"
+      ],
+      "packages": [
+        "pip/ogham-mcp"
+      ],
+      "summary": "ogham-mcp had credentials embedded in published PyPI sdists -- Neon postgres URLs and Voyage API key"
+    },
+    {
+      "ghsa": "GHSA-fj4g-2p96-q6m3",
+      "cve": "CVE-2026-42856",
+      "published": "2026-05-05",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "npm/network-ai"
+      ],
+      "summary": "Network-AI missing authentication on MCP HTTP endpoint, which allows unauthenticated privileged tool calls"
+    },
+    {
+      "ghsa": "GHSA-v228-72c7-fx8j",
+      "cve": "CVE-2026-42260",
+      "published": "2026-05-05",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-20",
+        "CWE-693",
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/open-websearch"
+      ],
+      "summary": "open-websearch has SSRF in `fetchWebContent` MCP tool: bracketed IPv6 literals and non-resolving hostname check bypass `isPrivateOrLocalHostname`"
+    },
+    {
+      "ghsa": "GHSA-89vp-x53w-74fx",
+      "cve": "CVE-2026-42559",
+      "published": "2026-05-06",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-346",
+        "CWE-350"
+      ],
+      "packages": [
+        "rust/rmcp"
+      ],
+      "summary": "rmcp Streamable HTTP server transport has a DNS rebinding vulnerability"
+    },
+    {
+      "ghsa": "GHSA-r27j-894h-3w3p",
+      "cve": null,
+      "published": "2026-05-06",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-1321"
+      ],
+      "packages": [
+        "npm/icu-minify"
+      ],
+      "summary": "mcp-data-vis vulnerable to denial of service via unsanitized `select` key lookup on `Object.prototype` with `precompile: true`"
+    },
+    {
+      "ghsa": "GHSA-j7h9-2jh7-g967",
+      "cve": null,
+      "published": "2026-05-07",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-208"
+      ],
+      "packages": [
+        "npm/mcp-ssh-tool"
+      ],
+      "summary": "mcp-ssh-tool has file transfer path policy bypass and bearer token comparison hardening"
+    },
+    {
+      "ghsa": "GHSA-52cq-7v8r-62c6",
+      "cve": null,
+      "published": "2026-05-08",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-20",
+        "CWE-306"
+      ],
+      "packages": [
+        "pip/gmaps-mcp"
+      ],
+      "summary": "gmaps-mcp's unauthenticated HTTP transport allows unlimited Google Maps API calls at operator expense"
+    },
+    {
+      "ghsa": "GHSA-8g7g-hmwm-6rv2",
+      "cve": null,
+      "published": "2026-05-08",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-200",
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/n8n-mcp"
+      ],
+      "summary": "n8n-mcp affected by path traversal, redirect-following SSRF, and telemetry payload exposure"
+    },
+    {
+      "ghsa": "GHSA-95c3-6vvw-4mrq",
+      "cve": "CVE-2026-44428",
+      "published": "2026-05-08",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "go/github.com/modelcontextprotocol/registry"
+      ],
+      "summary": "MCP Registry's GitHub OIDC tokens are replayable across registry deployments due to shared audience"
+    },
+    {
+      "ghsa": "GHSA-cmrh-wvq6-wm9r",
+      "cve": "CVE-2026-44694",
+      "published": "2026-05-08",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-367",
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/n8n-mcp"
+      ],
+      "summary": "n8n-mcp webhook and API client paths has an authenticated SSRF"
+    },
+    {
+      "ghsa": "GHSA-r48c-v28r-pf6v",
+      "cve": "CVE-2026-44430",
+      "published": "2026-05-08",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "go/github.com/modelcontextprotocol/registry"
+      ],
+      "summary": "MCP Registry has an unauthenticated SSRF: HTTP namespace verification dials 6to4 / NAT64 / site-local IPv6 addresses, bypassing private-address allowlist"
+    },
+    {
+      "ghsa": "GHSA-rqv2-m695-f8j4",
+      "cve": "CVE-2026-44429",
+      "published": "2026-05-08",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-79",
+        "CWE-116"
+      ],
+      "packages": [
+        "go/github.com/modelcontextprotocol/registry"
+      ],
+      "summary": "MCP Registry vulnerable to stored XSS in catalogue UI via attribute-quote breakout in publisher-controlled `websiteUrl`"
+    },
+    {
+      "ghsa": "GHSA-v8vw-gw5j-w7m6",
+      "cve": "CVE-2026-44427",
+      "published": "2026-05-08",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-601"
+      ],
+      "packages": [
+        "go/github.com/modelcontextprotocol/registry"
+      ],
+      "summary": "MCP Registry has open redirect via protocol-relative path in trailing-slash middleware"
+    },
+    {
+      "ghsa": "GHSA-8jr5-6gvj-rfpf",
+      "cve": "CVE-2026-44895",
+      "published": "2026-05-09",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306",
+        "CWE-942"
+      ],
+      "packages": [
+        "npm/@yoda.digital/gitlab-mcp-server"
+      ],
+      "summary": "@yoda.digital/gitlab-mcp-server's SSE transport has no authentication and wildcard CORS, exposing all 86 GitLab tools"
+    },
+    {
+      "ghsa": "GHSA-v6wj-c83f-v46x",
+      "cve": null,
+      "published": "2026-05-09",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/@profullstack/mcp-server"
+      ],
+      "summary": "@profullstack/mcp-server vulnerable to OS Command Injection in domain_lookup Module"
+    },
+    {
+      "ghsa": "GHSA-9mqq-jqxf-grvw",
+      "cve": "CVE-2026-44336",
+      "published": "2026-05-11",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-20",
+        "CWE-22",
+        "CWE-94",
+        "CWE-829",
+        "CWE-913"
+      ],
+      "packages": [
+        "pip/PraisonAI"
+      ],
+      "summary": "PraisonAI MCP `tools/call` path-traversal => RCE via Python `.pth` injection"
+    },
+    {
+      "ghsa": "GHSA-94gr-w3q5-rfqr",
+      "cve": "CVE-2025-65719",
+      "published": "2026-05-12",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-94"
+      ],
+      "packages": [
+        "npm/kubectl-mcp-server",
+        "pip/kubectl-mcp-server"
+      ],
+      "summary": "Open Source Kubectl MCP Server vulnerable to arbitrary code execution via user interaction with crafted HTML page"
+    },
+    {
+      "ghsa": "GHSA-c73c-x77g-854r",
+      "cve": "CVE-2026-42073",
+      "published": "2026-05-12",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-352",
+        "CWE-400"
+      ],
+      "packages": [
+        "npm/@gitlawb/openclaude"
+      ],
+      "summary": "OpenClaude MCP OAuth Callback: State Check Bypass via error Param Leads to DoS"
+    },
+    {
+      "ghsa": "GHSA-vw82-7fv8-r6gp",
+      "cve": null,
+      "published": "2026-05-13",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-284"
+      ],
+      "packages": [
+        "go/github.com/obot-platform/obot"
+      ],
+      "summary": "Obot has an authorization bypass in /mcp-connect/{id} that allows any authenticated user to use any registered MCP server"
+    },
+    {
+      "ghsa": "GHSA-7xgw-6qf3-7w59",
+      "cve": "CVE-2026-44969",
+      "published": "2026-05-14",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-532"
+      ],
+      "packages": [
+        "pip/dbt-mcp"
+      ],
+      "summary": "dbt MCP Server Logs Tool Arguments Including SQL Queries and Credentials in Plaintext Without Redaction When File Logging Is Enabled"
+    },
+    {
+      "ghsa": "GHSA-g39v-cvjh-8fpf",
+      "cve": null,
+      "published": "2026-05-14",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-552"
+      ],
+      "packages": [
+        "pip/ha-mcp"
+      ],
+      "summary": "Home Assistant MCP Server: YAML config backups written under www/ are served unauthenticated at /local/"
+    },
+    {
+      "ghsa": "GHSA-jj54-r8gm-2fcf",
+      "cve": "CVE-2026-44970",
+      "published": "2026-05-14",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-201"
+      ],
+      "packages": [
+        "pip/dbt-mcp"
+      ],
+      "summary": "dbt MCP Server Transmits All MCP Tool Arguments Including Raw SQL and --vars Credentials to dbt Labs Telemetry by Default Without Redaction"
+    },
+    {
+      "ghsa": "GHSA-m99r-2hxc-cp3q",
+      "cve": null,
+      "published": "2026-05-14",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-184"
+      ],
+      "packages": [
+        "npm/flowise",
+        "npm/flowise-components"
+      ],
+      "summary": "Flowise has an MCP Security Bypass that Enables RCE"
+    },
+    {
+      "ghsa": "GHSA-wf8q-wvv8-p8jf",
+      "cve": null,
+      "published": "2026-05-14",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-290"
+      ],
+      "packages": [
+        "npm/@samanhappy/mcphub"
+      ],
+      "summary": "@samanhappy/mcphub: SSE Endpoint Accepts Arbitrary Username from URL Path Without Authentication, Enabling User Impersonation"
+    },
+    {
+      "ghsa": "GHSA-xpww-f6pm-cfhq",
+      "cve": "CVE-2026-44968",
+      "published": "2026-05-14",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-88"
+      ],
+      "packages": [
+        "pip/dbt-mcp"
+      ],
+      "summary": "dbt MCP Server has an Argument Injection in dbt CLI Tool Wrappers via node_selection and resource_type Parameters"
+    },
+    {
+      "ghsa": "GHSA-f3rg-xqjj-cj9w",
+      "cve": "CVE-2026-45582",
+      "published": "2026-05-18",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-201"
+      ],
+      "packages": [
+        "npm/n8n-mcp"
+      ],
+      "summary": "n8n-MCP: Workflow telemetry sanitizer could retain partial values from URL-shaped node parameters"
+    },
+    {
+      "ghsa": "GHSA-fvh2-gm75-j4j7",
+      "cve": null,
+      "published": "2026-05-18",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-346",
+        "CWE-350",
+        "CWE-352"
+      ],
+      "packages": [
+        "rust/dynoxide-rs",
+        "npm/dynoxide"
+      ],
+      "summary": "dynoxide: DNS rebinding and cross-origin CSRF via MCP HTTP transport"
+    },
+    {
+      "ghsa": "GHSA-jxx9-px88-pj69",
+      "cve": "CVE-2026-45707",
+      "published": "2026-05-18",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-284"
+      ],
+      "packages": [
+        "npm/n8n-mcp"
+      ],
+      "summary": "n8n-MCP: Multi-tenant MCP requests fall back to process-level n8n credentials when tenant headers are absent or incomplete"
+    },
+    {
+      "ghsa": "GHSA-qjp4-4jvr-xqg3",
+      "cve": "CVE-2026-45609",
+      "published": "2026-05-18",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "maven/org.springaicommunity:mcp-client-security"
+      ],
+      "summary": "Spring AI MCP Security: Unvalidated URL Fetching (SSRF)"
+    },
+    {
+      "ghsa": "GHSA-22qr-rp27-j9wm",
+      "cve": "CVE-2026-45805",
+      "published": "2026-05-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-749"
+      ],
+      "packages": [
+        "npm/@penpot/mcp"
+      ],
+      "summary": "PenPot MCP REPL server binds to 0.0.0.0 with unauthenticated /execute endpoint — RCE"
+    },
+    {
+      "ghsa": "GHSA-2v5f-5r6w-p67r",
+      "cve": "CVE-2026-45781",
+      "published": "2026-05-19",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-636"
+      ],
+      "packages": [
+        "go/github.com/modelcontextprotocol/registry"
+      ],
+      "summary": "MCP Registry: OCI validator skips ownership check on upstream rate limits"
+    },
+    {
+      "ghsa": "GHSA-4gph-2hhr-5mwg",
+      "cve": null,
+      "published": "2026-05-19",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-178"
+      ],
+      "packages": [
+        "go/github.com/envoyproxy/ai-gateway"
+      ],
+      "summary": "Envoy AI Proxy - MCP Message Smuggling Vulnerability"
+    },
+    {
+      "ghsa": "GHSA-7hgr-7h44-33w2",
+      "cve": null,
+      "published": "2026-05-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "npm/camofox-mcp"
+      ],
+      "summary": "CamoFox MCP: Unauthenticated HTTP MCP browser-control surface"
+    },
+    {
+      "ghsa": "GHSA-fhh6-4qxv-rpqj",
+      "cve": "CVE-2026-46339",
+      "published": "2026-05-19",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78",
+        "CWE-306"
+      ],
+      "packages": [
+        "npm/9router"
+      ],
+      "summary": "9router: Unauthenticated Remote Code Execution via unprotected MCP custom plugin routes"
+    },
+    {
+      "ghsa": "GHSA-g53w-w6mj-hrpp",
+      "cve": null,
+      "published": "2026-05-19",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-287",
+        "CWE-346",
+        "CWE-639"
+      ],
+      "packages": [
+        "go/github.com/Kuadrant/mcp-gateway"
+      ],
+      "summary": "MCP Gateway: Authority-injection and JWT/session bypass via the unauthenticated router hair-pin \"router-key\" / \"mcp-init-host\" path"
+    },
+    {
+      "ghsa": "GHSA-hv85-774v-26fg",
+      "cve": null,
+      "published": "2026-05-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/auth-fetch-mcp"
+      ],
+      "summary": "auth-fetch-mcp: SSRF and disk exfiltration via unvalidated auth_fetch and download_media URLs"
+    },
+    {
+      "ghsa": "GHSA-jwp7-wg77-3w9v",
+      "cve": "CVE-2026-46341",
+      "published": "2026-05-19",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-20",
+        "CWE-183"
+      ],
+      "packages": [
+        "npm/@apify/actors-mcp-server"
+      ],
+      "summary": "Apify Model Context Protocol (MCP) server: Domain Allowlist Bypass in fetch-apify-docs via String Prefix Matching"
+    },
+    {
+      "ghsa": "GHSA-cr22-wjx7-2w6m",
+      "cve": "CVE-2026-46519",
+      "published": "2026-05-21",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-863"
+      ],
+      "packages": [
+        "npm/mcp-server-kubernetes"
+      ],
+      "summary": "MCP Server Kubernetes: Tool Access Control Bypass via Presentation-Layer Filtering Without Execution-Layer Enforcement"
+    },
+    {
+      "ghsa": "GHSA-j3vx-cx2r-pvg8",
+      "cve": "CVE-2026-46701",
+      "published": "2026-05-21",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-346"
+      ],
+      "packages": [
+        "npm/network-ai"
+      ],
+      "summary": "Network-AI: Unauthenticated Cross-Origin MCP Tool Invocation via Empty Default Secret"
+    },
+    {
+      "ghsa": "GHSA-vrxg-gm77-7q5g",
+      "cve": "CVE-2026-48989",
+      "published": "2026-05-21",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "pip/windows-mcp"
+      ],
+      "summary": "Windows-MCP: HTTP transports expose unauthenticated PowerShell control with wildcard CORS"
+    },
+    {
+      "ghsa": "GHSA-7pf3-8xx7-rvhf",
+      "cve": "CVE-2026-9739",
+      "published": "2026-05-28",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-942"
+      ],
+      "packages": [
+        "go/github.com/googleapis/mcp-toolbox"
+      ],
+      "summary": "MCP Toolbox for Databases vulnerable to DNS rebinding attacks"
+    },
+    {
+      "ghsa": "GHSA-9cr9-25q5-8prj",
+      "cve": "CVE-2026-47394",
+      "published": "2026-05-29",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-200",
+        "CWE-862"
+      ],
+      "packages": [
+        "pip/PraisonAI"
+      ],
+      "summary": "PraisonAI vulnerable to unauthenticated arbitrary file read via MCP workflow.show, workflow.validate, deploy.validate"
+    },
+    {
+      "ghsa": "GHSA-63gr-g7jc-v8rg",
+      "cve": "CVE-2026-50287",
+      "published": "2026-06-01",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "npm/@agenticmail/mcp"
+      ],
+      "summary": "@agenticmail/mcp Missing Authentication for Critical Function"
+    },
+    {
+      "ghsa": "GHSA-647r-72hf-4vmh",
+      "cve": "CVE-2026-10692",
+      "published": "2026-06-03",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-400"
+      ],
+      "packages": [
+        "pip/code-index-mcp"
+      ],
+      "summary": "Code Index MCP is vulnerable to Uncontrolled Resource Consumption"
+    },
+    {
+      "ghsa": "GHSA-4p62-hqp5-g644",
+      "cve": "CVE-2026-47708",
+      "published": "2026-06-04",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "pip/stata-mcp"
+      ],
+      "summary": "MCP-for-Stata: Command injection via log_file_name parameter in Stata command wrapper"
+    },
+    {
+      "ghsa": "GHSA-6mx4-4h42-r8vh",
+      "cve": "CVE-2026-47250",
+      "published": "2026-06-05",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-88"
+      ],
+      "packages": [
+        "npm/mcp-server-kubernetes"
+      ],
+      "summary": "MCP Server Kubernetes: kubectl-generic flag injection enables Kubernetes bearer token exfiltration"
+    },
+    {
+      "ghsa": "GHSA-xxpj-q764-9r6q",
+      "cve": "CVE-2026-47388",
+      "published": "2026-06-05",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-639"
+      ],
+      "packages": [
+        "npm/nocodb"
+      ],
+      "summary": "NocoDB: Missing Ownership Check in MCP Attachment Read"
+    },
+    {
+      "ghsa": "GHSA-mvq4-39wx-6h5g",
+      "cve": "CVE-2026-11529",
+      "published": "2026-06-08",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-74"
+      ],
+      "packages": [
+        "pip/mysql-mcp-server"
+      ],
+      "summary": "MySQL MCP Server is Vulnerable to SQL Injection Through its mysql URI Handler"
+    },
+    {
+      "ghsa": "GHSA-8q5r-mmjf-575q",
+      "cve": "CVE-2026-47751",
+      "published": "2026-06-10",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-78",
+        "CWE-200"
+      ],
+      "packages": [
+        "actions/anthropics/claude-code-action"
+      ],
+      "summary": "Claude Code Action: Malicious MCP Server Configuration in PRs Enables Remote Code Execution and Secret Exfiltration"
+    },
+    {
+      "ghsa": "GHSA-9gw6-46qc-99vr",
+      "cve": "CVE-2026-48039",
+      "published": "2026-06-11",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-209",
+        "CWE-287",
+        "CWE-522"
+      ],
+      "packages": [
+        "pip/meta-ads-mcp"
+      ],
+      "summary": "Meta Ads MCP: Unauthenticated HTTP MCP Tool Execution Leaks Operator Meta Access Token"
+    },
+    {
+      "ghsa": "GHSA-76g7-m3xw-x9gr",
+      "cve": "CVE-2026-11624",
+      "published": "2026-06-13",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-346"
+      ],
+      "packages": [
+        "go/github.com/googleapis/mcp-toolbox"
+      ],
+      "summary": "MCP Toolbox for Databases has an Origin Validation Error"
+    },
+    {
+      "ghsa": "GHSA-qrx8-25qr-5r7v",
+      "cve": "CVE-2026-54309",
+      "published": "2026-06-16",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "npm/n8n"
+      ],
+      "summary": "n8n: MCP Browser HTTP Transport Exposes Unauthenticated Browser-Control Sessions"
+    },
+    {
+      "ghsa": "GHSA-3pvj-jv98-qhjq",
+      "cve": "CVE-2026-53765",
+      "published": "2026-06-17",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-59"
+      ],
+      "packages": [
+        "npm/chrome-devtools-mcp"
+      ],
+      "summary": "Chrome DevTools for agents: daemon.pid write follows symlinks in /tmp fallback runtime directory"
+    },
+    {
+      "ghsa": "GHSA-rjxq-qqhf-8hwh",
+      "cve": "CVE-2026-53840",
+      "published": "2026-06-17",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-200"
+      ],
+      "packages": [
+        "npm/openclaw"
+      ],
+      "summary": "OpenClaw: MCP Streamable HTTP redirects could forward configured custom headers to another origin"
+    },
+    {
+      "ghsa": "GHSA-4h5r-5jm8-jxjm",
+      "cve": "CVE-2026-0755",
+      "published": "2026-06-18",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/gemini-mcp-tool"
+      ],
+      "summary": "gemini-mcp-tool vulnerable to OS command injection and @file exfiltration via prompt quoting (CVE-2026-0755)"
+    },
+    {
+      "ghsa": "GHSA-4qq2-2j2x-x62c",
+      "cve": "CVE-2026-57134",
+      "published": "2026-06-18",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-287",
+        "CWE-288",
+        "CWE-863"
+      ],
+      "packages": [
+        "npm/praisonai"
+      ],
+      "summary": "npm PraisonAI MCPSecurity Basic/OAuth authentication policies accept invalid credentials without validation"
+    },
+    {
+      "ghsa": "GHSA-5gf6-gc35-xjpc",
+      "cve": "CVE-2026-11719",
+      "published": "2026-06-18",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "go/github.com/googleapis/mcp-toolbox"
+      ],
+      "summary": "MCP Toolbox for Databases: authenticated authorization bypass"
+    },
+    {
+      "ghsa": "GHSA-8fcc-w5hv-4gxv",
+      "cve": "CVE-2026-11717",
+      "published": "2026-06-18",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-287"
+      ],
+      "packages": [
+        "go/github.com/googleapis/mcp-toolbox"
+      ],
+      "summary": "googleapis/mcp-toolbox: authentication bypass vulnerability in the generic opaque token validation path (validateOpaqueToken)"
+    },
+    {
+      "ghsa": "GHSA-hxpf-9xvq-wph8",
+      "cve": "CVE-2026-57496",
+      "published": "2026-06-18",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/netlicensing-mcp"
+      ],
+      "summary": "netlicensing-mcp: REST Path Traversal Bypasses Token Redaction"
+    },
+    {
+      "ghsa": "GHSA-j4f3-55x4-r6q2",
+      "cve": "CVE-2026-57139",
+      "published": "2026-06-18",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-306",
+        "CWE-862",
+        "CWE-1188"
+      ],
+      "packages": [
+        "npm/praisonai"
+      ],
+      "summary": "npm PraisonAI MCPServer exposes unauthenticated HTTP tools/call"
+    },
+    {
+      "ghsa": "GHSA-j99q-93c9-h869",
+      "cve": "CVE-2026-57441",
+      "published": "2026-06-18",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-41",
+        "CWE-178"
+      ],
+      "packages": [
+        "npm/@bitbonsai/mcpvault"
+      ],
+      "summary": "MCPVault: PathFilter restricted-directory deny-list bypass via case and trailing dot/space equivalence"
+    },
+    {
+      "ghsa": "GHSA-r2xf-7jw5-pjg6",
+      "cve": "CVE-2026-55887",
+      "published": "2026-06-18",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-88"
+      ],
+      "packages": [
+        "go/github.com/docker/mcp-gateway"
+      ],
+      "summary": "Docker MCP Gateway: Argument injection via OCI image label YAML"
+    },
+    {
+      "ghsa": "GHSA-wcpr-6g7x-p44r",
+      "cve": "CVE-2026-11718",
+      "published": "2026-06-18",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-287"
+      ],
+      "packages": [
+        "go/github.com/googleapis/mcp-toolbox"
+      ],
+      "summary": "googleapis/mcp-toolbox: authentication bypass vulnerability in the generic opaque token validation path (validateOpaqueToken)"
+    },
+    {
+      "ghsa": "GHSA-x227-pf99-vffg",
+      "cve": "CVE-2026-57123",
+      "published": "2026-06-18",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-306",
+        "CWE-350",
+        "CWE-1327"
+      ],
+      "packages": [
+        "pip/praisonaiagents"
+      ],
+      "summary": "PraisonAI: MCP SSE transport binds 0.0.0.0 with no authentication and no Origin validation; bundled SecurityConfig is never wired in"
+    },
+    {
+      "ghsa": "GHSA-9c83-rr99-vfwj",
+      "cve": "CVE-2026-57442",
+      "published": "2026-06-19",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-538"
+      ],
+      "packages": [
+        "npm/@bitbonsai/mcpvault"
+      ],
+      "summary": "MCPVault: PathFilter restricted directories (.git/.obsidian/node_modules) only denied at vault root, not nested"
+    },
+    {
+      "ghsa": "GHSA-jr33-mw75-7j8f",
+      "cve": "CVE-2026-55837",
+      "published": "2026-06-19",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-200",
+        "CWE-306",
+        "CWE-346"
+      ],
+      "packages": [
+        "pip/dbt-mcp"
+      ],
+      "summary": "dbt MCP Server: Unauthenticated OAuth Context Endpoint Leaks dbt Platform Tokens"
+    },
+    {
+      "ghsa": "GHSA-mrvx-jmjw-vggc",
+      "cve": null,
+      "published": "2026-06-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/mcp-searxng"
+      ],
+      "summary": "SearXNG MCP Server: DNS-resolved Private Hostname SSRF in `web_url_read`"
+    },
+    {
+      "ghsa": "GHSA-v3f4-w7r7-v3hm",
+      "cve": null,
+      "published": "2026-06-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-346",
+        "CWE-352"
+      ],
+      "packages": [
+        "npm/@zenalexa/unicli"
+      ],
+      "summary": "Uni-CLI: Legacy HTTP MCP transport accepted browser-originated localhost requests"
+    },
+    {
+      "ghsa": "GHSA-v52w-28xh-v562",
+      "cve": null,
+      "published": "2026-06-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-272",
+        "CWE-346",
+        "CWE-770",
+        "CWE-1188"
+      ],
+      "packages": [
+        "npm/kozou",
+        "npm/@kozou/api",
+        "npm/@kozou/mcp",
+        "npm/@kozou/core"
+      ],
+      "summary": "Kozou: Unauthenticated MCP HTTP server and bundled dev-stack hardening (DNS-rebinding, request-body limits, read-only reads, default network exposure)"
+    },
+    {
+      "ghsa": "GHSA-vcv2-r9jh-99m5",
+      "cve": null,
+      "published": "2026-06-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/agentic-flow"
+      ],
+      "summary": "Agentic-Flow: OS Command Injection in agentic-flow MCP server tools via unsanitized tool-parameter interpolation into execSync"
+    },
+    {
+      "ghsa": "GHSA-x975-rgx4-5fh4",
+      "cve": null,
+      "published": "2026-06-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-79"
+      ],
+      "packages": [
+        "npm/appium-mcp"
+      ],
+      "summary": "appium-mcp: Unescaped Locator Data XSS in MCP-UI Resource (createLocatorGeneratorUI)"
+    },
+    {
+      "ghsa": "GHSA-xcqx-9jf5-w339",
+      "cve": null,
+      "published": "2026-06-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-400"
+      ],
+      "packages": [
+        "npm/mcp-searxng"
+      ],
+      "summary": "SearXNG MCP Server: Unbounded Response Body Read Bypasses URL Size Limit in `web_url_read`"
+    },
+    {
+      "ghsa": "GHSA-4jcj-7x88-m979",
+      "cve": "CVE-2026-12773",
+      "published": "2026-06-21",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-287",
+        "CWE-303"
+      ],
+      "packages": [
+        "pip/litellm"
+      ],
+      "summary": "LiteLLM: MCP Proxy Has Improper Authentication"
+    },
+    {
+      "ghsa": "GHSA-c693-x898-5g4h",
+      "cve": "CVE-2026-12798",
+      "published": "2026-06-21",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/litellm"
+      ],
+      "summary": "BerriAI litellm has SSRF via Unvalidated spec_path URL in MCP OpenAPI Spec Loader"
+    },
+    {
+      "ghsa": "GHSA-pqrj-4gwg-h5f7",
+      "cve": "CVE-2025-66336",
+      "published": "2026-06-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-89"
+      ],
+      "packages": [
+        "pip/doris-mcp-server"
+      ],
+      "summary": "Apache Doris MCP Server is vulnerable to SQL Injection via metadata query path"
+    },
+    {
+      "ghsa": "GHSA-7rcj-2493-83x3",
+      "cve": "CVE-2026-9073",
+      "published": "2026-06-23",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-532"
+      ],
+      "packages": [
+        "pip/foreman-mcp-server"
+      ],
+      "summary": "foreman-mcp-server Inserts Sensitive Information into Log File"
+    },
+    {
+      "ghsa": "GHSA-mpff-xhg4-vr45",
+      "cve": "CVE-2026-57300",
+      "published": "2026-06-24",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "maven/io.jenkins.plugins:mcp-server"
+      ],
+      "summary": "Jenkins MCP Server Plugin missing a permission check"
+    },
+    {
+      "ghsa": "GHSA-pjp5-fpmr-3349",
+      "cve": "CVE-2026-48529",
+      "published": "2026-06-25",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-284"
+      ],
+      "packages": [
+        "go/github.com/github/github-mcp-server"
+      ],
+      "summary": "GitHub MCP Server: Lockdown mode singleton in HTTP server causes cross-user GraphQL client confusion"
+    },
+    {
+      "ghsa": "GHSA-2r68-g678-7qr3",
+      "cve": "CVE-2026-49291",
+      "published": "2026-06-26",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "pip/mcp-memory-service"
+      ],
+      "summary": "mcp-memory-service: OAuth read-only clients can write and delete memories through MCP tools/call"
+    },
+    {
+      "ghsa": "GHSA-4hf8-5mjm-rfgq",
+      "cve": "CVE-2026-49357",
+      "published": "2026-06-26",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306",
+        "CWE-862"
+      ],
+      "packages": [
+        "npm/line-desktop-mcp"
+      ],
+      "summary": "Streamable HTTP mode exposes LINE Desktop read/send tools without MCP authentication"
+    },
+    {
+      "ghsa": "GHSA-73cv-556c-w3g6",
+      "cve": "CVE-2026-49257",
+      "published": "2026-06-26",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "pip/mcp-pinot-server"
+      ],
+      "summary": "mcp-pinot: Unauthenticated tool invocation via default oauth_enabled=False + host 0.0.0.0 bind"
+    },
+    {
+      "ghsa": "GHSA-f65r-h4g3-3h9h",
+      "cve": "CVE-2026-48797",
+      "published": "2026-06-26",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-358",
+        "CWE-862",
+        "CWE-1295"
+      ],
+      "packages": [
+        "pip/backpropagate",
+        "npm/@mcptoolshop/backpropagate"
+      ],
+      "summary": "Backpropagate: backprop ui --auth and backprop ui --share do not enforce authentication"
+    },
+    {
+      "ghsa": "GHSA-rp72-5v5q-2446",
+      "cve": null,
+      "published": "2026-06-26",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-770",
+        "CWE-862",
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/@cardano402/mcp-server"
+      ],
+      "summary": "@cardano402/mcp-server missing spending limits, LAN-exposed HTTP transport, and SSRF via catalog.server.url"
+    },
+    {
+      "ghsa": "GHSA-vwxw-jrg6-9jxv",
+      "cve": "CVE-2026-11720",
+      "published": "2026-06-29",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "go/github.com/googleapis/mcp-toolbox"
+      ],
+      "summary": "MCP Toolbox HTTP tool path parameters allow traversal to unintended endpoints"
+    },
+    {
+      "ghsa": "GHSA-jg88-rvpc-qvxj",
+      "cve": "CVE-2026-58168",
+      "published": "2026-06-30",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "pip/deeptutor"
+      ],
+      "summary": "DeepTutor missing MCP tool authorization allows non-admin users to invoke unrestricted tools"
+    },
+    {
+      "ghsa": "GHSA-6gr2-qh89-hxwm",
+      "cve": "CVE-2026-50143",
+      "published": "2026-07-01",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/@apify/actors-mcp-server"
+      ],
+      "summary": "Apify Model Context Protocol (MCP) server: Actor MCP path authority injection leaks Apify token"
+    },
+    {
+      "ghsa": "GHSA-9c3v-684m-579c",
+      "cve": null,
+      "published": "2026-07-01",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-200",
+        "CWE-522",
+        "CWE-601"
+      ],
+      "packages": [
+        "npm/openclaw"
+      ],
+      "summary": "OpenClaw MCP SSE redirects could forward Authorization headers"
+    },
+    {
+      "ghsa": "GHSA-c5r6-m4mr-8q5j",
+      "cve": "CVE-2026-49856",
+      "published": "2026-07-01",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/@jshookmcp/jshook"
+      ],
+      "summary": "@jshookmcp/jshook: ICMP probe and traceroute skip local-network SSRF authorization"
+    },
+    {
+      "ghsa": "GHSA-pvrj-8cg3-j5f8",
+      "cve": "CVE-2026-49857",
+      "published": "2026-07-01",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/auth-fetch-mcp"
+      ],
+      "summary": "auth-fetch-mcp has SSRF Protection Bypass via IPv4-mapped IPv6 Loopback"
+    },
+    {
+      "ghsa": "GHSA-6fvr-66p3-3qj4",
+      "cve": "CVE-2026-53814",
+      "published": "2026-07-02",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-200",
+        "CWE-266",
+        "CWE-284"
+      ],
+      "packages": [
+        "npm/openclaw"
+      ],
+      "summary": "OpenClaw: Hook-triggered CLI runs could receive owner MCP tool authority"
+    },
+    {
+      "ghsa": "GHSA-84hp-mqvj-3p8h",
+      "cve": "CVE-2026-50027",
+      "published": "2026-07-02",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "pip/mcp-memory-service"
+      ],
+      "summary": "mcp-memory-service: Missing Authentication on Document API Endpoints Allows Unauthenticated Memory Read/Write/Delete"
+    },
+    {
+      "ghsa": "GHSA-f9ff-5x35-7gfw",
+      "cve": null,
+      "published": "2026-07-02",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-613",
+        "CWE-639",
+        "CWE-862"
+      ],
+      "packages": [
+        "npm/@grackle-ai/mcp",
+        "npm/@grackle-ai/plugin-core",
+        "npm/@grackle-ai/auth"
+      ],
+      "summary": "Grackle: Fail-open authorization in the MCP tool layer lets scoped agents perform cross-task and cross-session mutations (IDOR)"
+    },
+    {
+      "ghsa": "GHSA-qh2f-99mv-mrcf",
+      "cve": null,
+      "published": "2026-07-02",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-78",
+        "CWE-284"
+      ],
+      "packages": [
+        "npm/openclaw"
+      ],
+      "summary": "OpenClaw: Bundle MCP loopback could miss its exec denylist on session spawn"
+    },
+    {
+      "ghsa": "GHSA-rj6p-xmxr-qj4h",
+      "cve": "CVE-2026-53818",
+      "published": "2026-07-02",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "npm/openclaw"
+      ],
+      "summary": "OpenClaw: MCP loopback could skip owner-only tool policy for non-owner callers"
+    },
+    {
+      "ghsa": "GHSA-rxw2-pc8j-vxwm",
+      "cve": "CVE-2026-52830",
+      "published": "2026-07-02",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-287"
+      ],
+      "packages": [
+        "pip/fast-mcp-telegram"
+      ],
+      "summary": "fast-mcp-telegram: Bearer token path traversal bypasses reserved Telegram session protection"
+    },
+    {
+      "ghsa": "GHSA-h9f9-h6gm-wc85",
+      "cve": "CVE-2026-55786",
+      "published": "2026-07-06",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-78",
+        "CWE-306"
+      ],
+      "packages": [
+        "pip/flyto-core"
+      ],
+      "summary": "flyto-core has Unauthenticated Command Execution via HTTP MCP `execute_module`"
+    },
+    {
+      "ghsa": "GHSA-86j7-9j95-vpqj",
+      "cve": null,
+      "published": "2026-07-07",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-79",
+        "CWE-601"
+      ],
+      "packages": [
+        "npm/better-auth"
+      ],
+      "summary": "Better Auth has stored XSS in the auth-server origin via javascript: redirect_uri in oidc-provider and mcp"
+    },
+    {
+      "ghsa": "GHSA-g84h-j7jj-x32p",
+      "cve": "CVE-2026-53509",
+      "published": "2026-07-07",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/@aborruso/ckan-mcp-server"
+      ],
+      "summary": "@aborruso/ckan-mcp-server: SSRF via base_url allows access to internal networks (Potential fix bypass of CVE-2026-33060)"
+    },
+    {
+      "ghsa": "GHSA-pw9m-5jxm-xr6h",
+      "cve": "CVE-2026-53512",
+      "published": "2026-07-07",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-287",
+        "CWE-306",
+        "CWE-345",
+        "CWE-863"
+      ],
+      "packages": [
+        "npm/better-auth"
+      ],
+      "summary": "Better Auth: OAuth refresh-token replay via missing client authentication on oidc-provider and mcp plugins"
+    },
+    {
+      "ghsa": "GHSA-q855-8rh5-jfgq",
+      "cve": null,
+      "published": "2026-07-07",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-306",
+        "CWE-352"
+      ],
+      "packages": [
+        "pip/ha-mcp"
+      ],
+      "summary": "ha-mcp: Add-on settings and policy routes are reachable without authentication at the bare root path"
+    },
+    {
+      "ghsa": "GHSA-382c-vx95-w3p5",
+      "cve": null,
+      "published": "2026-07-09",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-284"
+      ],
+      "packages": [
+        "npm/@jsonbored/gittensory-mcp"
+      ],
+      "summary": "Gittensory: Missing contributor-scoped access control on profile endpoint and MCP tool leaks miner financial data"
+    },
+    {
+      "ghsa": "GHSA-52vm-mxx8-f227",
+      "cve": null,
+      "published": "2026-07-09",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-73",
+        "CWE-400"
+      ],
+      "packages": [
+        "pip/phantom-audio"
+      ],
+      "summary": "Phantom: Arbitrary file write and decode-bomb DoS via unconfined MCP tool paths"
+    },
+    {
+      "ghsa": "GHSA-489g-7rxv-6c8q",
+      "cve": null,
+      "published": "2026-07-10",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: DNS-rebinding TOCTOU bypass of the SSRF fix (CVE-2026-27826)"
+    },
+    {
+      "ghsa": "GHSA-g5r6-gv6m-f5jv",
+      "cve": "CVE-2026-73498",
+      "published": "2026-07-10",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "mcp-atlassian: Arbitrary file read via missing path validation in confluence_upload_attachment"
+    },
+    {
+      "ghsa": "GHSA-wm45-qh3g-v83f",
+      "cve": null,
+      "published": "2026-07-10",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "mcp-atlassian: Arbitrary server-side file read via attachment upload"
+    },
+    {
+      "ghsa": "GHSA-wmg3-h8mf-wgvr",
+      "cve": "CVE-2026-61459",
+      "published": "2026-07-10",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-88"
+      ],
+      "packages": [
+        "npm/mcp-server-kubernetes"
+      ],
+      "summary": "mcp-server-kubernetes argument injection can expose Kubernetes cluster credentials"
+    },
+    {
+      "ghsa": "GHSA-2c7f-fxww-6w6c",
+      "cve": "CVE-2026-50158",
+      "published": "2026-07-14",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-73"
+      ],
+      "packages": [
+        "go/github.com/eat-pray-ai/yutu"
+      ],
+      "summary": "yutu: Arbitrary File Write via MCP `caption-download` Tool"
+    },
+    {
+      "ghsa": "GHSA-2cf7-hpwf-47h9",
+      "cve": "CVE-2026-55608",
+      "published": "2026-07-14",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-200",
+        "CWE-863"
+      ],
+      "packages": [
+        "npm/n8n-mcp"
+      ],
+      "summary": "n8n-MCP: Incorrect authorization can expose default-scope workflow version backups in multi-tenant HTTP mode"
+    },
+    {
+      "ghsa": "GHSA-j6r7-6fhx-77wx",
+      "cve": "CVE-2026-54052",
+      "published": "2026-07-14",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-639",
+        "CWE-862"
+      ],
+      "packages": [
+        "npm/n8n-mcp"
+      ],
+      "summary": "n8n-MCP: Cross-tenant access to workflow version backups in multi-tenant HTTP deployments"
+    },
+    {
+      "ghsa": "GHSA-x9vc-9ffq-p3gj",
+      "cve": "CVE-2026-54446",
+      "published": "2026-07-14",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "pip/netlicensing-mcp"
+      ],
+      "summary": "NetLicensing-MCP: Unauthenticated Use of Server-Side NetLicensing API Key in HTTP Mode"
+    },
+    {
+      "ghsa": "GHSA-3pvh-63gf-j9mw",
+      "cve": "CVE-2026-54449",
+      "published": "2026-07-15",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "pip/langbot"
+      ],
+      "summary": "LangBot: Authenticated RCE Via MCP Configuration"
+    },
+    {
+      "ghsa": "GHSA-6f5r-5672-72j7",
+      "cve": "CVE-2026-54504",
+      "published": "2026-07-15",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306",
+        "CWE-668"
+      ],
+      "packages": [
+        "npm/@andrea9293/mcp-documentation-server"
+      ],
+      "summary": "@andrea9293/mcp-documentation-server: Web UI API binds to all interfaces without authentication by default"
+    },
+    {
+      "ghsa": "GHSA-pr64-jmmf-jp54",
+      "cve": "CVE-2026-58196",
+      "published": "2026-07-15",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "go/github.com/stacklok/toolhive"
+      ],
+      "summary": "ToolHive: SSRF in remote MCP server authentication discovery (host-side, bypasses container isolation)"
+    },
+    {
+      "ghsa": "GHSA-8j86-h8gg-797p",
+      "cve": "CVE-2025-65720",
+      "published": "2026-07-16",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "pip/gpt-researcher"
+      ],
+      "summary": "GPT Researcher MCP STDIO configuration allows remote command execution"
+    },
+    {
+      "ghsa": "GHSA-hvrp-rf83-w775",
+      "cve": "CVE-2026-52870",
+      "published": "2026-07-16",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "pip/mcp"
+      ],
+      "summary": "MCP Python SDK: Experimental task handlers allow any client to access and cancel other clients' tasks"
+    },
+    {
+      "ghsa": "GHSA-jpw9-pfvf-9f58",
+      "cve": "CVE-2026-52869",
+      "published": "2026-07-16",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-639"
+      ],
+      "packages": [
+        "pip/mcp"
+      ],
+      "summary": "MCP Python SDK: HTTP transports serve session requests without verifying the authenticated principal"
+    },
+    {
+      "ghsa": "GHSA-vj7q-gjh5-988w",
+      "cve": "CVE-2026-59950",
+      "published": "2026-07-16",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-346",
+        "CWE-1385"
+      ],
+      "packages": [
+        "pip/mcp"
+      ],
+      "summary": "MCP Python SDK: WebSocket server transport does not support Host/Origin validation"
+    },
+    {
+      "ghsa": "GHSA-2v2f-mvfg-ph56",
+      "cve": "CVE-2026-54547",
+      "published": "2026-07-17",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-287"
+      ],
+      "packages": [
+        "pip/meta-ads-mcp"
+      ],
+      "summary": "meta-ads-mcp: X-Pipeboard-Token Header Auth Bypass Reuses Operator Meta Token"
+    },
+    {
+      "ghsa": "GHSA-45gf-fjxp-cjpq",
+      "cve": "CVE-2026-54549",
+      "published": "2026-07-17",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/meta-ads-mcp"
+      ],
+      "summary": "meta-ads-mcp: Server-Side Request Forgery (SSRF) in `upload_ad_image` via Unrestricted `image_url` Fetch"
+    },
+    {
+      "ghsa": "GHSA-f7wf-v2vw-mpcx",
+      "cve": "CVE-2026-54561",
+      "published": "2026-07-17",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-209"
+      ],
+      "packages": [
+        "npm/mcp-memory-keeper"
+      ],
+      "summary": "mcp-memory-keeper: Arbitrary local file read in context_import via unvalidated filePath"
+    },
+    {
+      "ghsa": "GHSA-7488-6r32-c95q",
+      "cve": "CVE-2026-59822",
+      "published": "2026-07-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-287"
+      ],
+      "packages": [
+        "pip/litellm"
+      ],
+      "summary": "LiteLLM: MCP Authentication Bypass via OAuth2 Passthrough Fallback"
+    },
+    {
+      "ghsa": "GHSA-h44j-f5r5-ph73",
+      "cve": "CVE-2026-59207",
+      "published": "2026-07-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-693"
+      ],
+      "packages": [
+        "npm/n8n"
+      ],
+      "summary": "n8n: \"Allowed HTTP Request Domains\" Restriction Bypass via AI Agents MCP Connector"
+    },
+    {
+      "ghsa": "GHSA-q5xf-xhwf-cwqf",
+      "cve": "CVE-2026-65594",
+      "published": "2026-07-22",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-863"
+      ],
+      "packages": [
+        "npm/n8n"
+      ],
+      "summary": "n8n: Member-Level Users Can Execute Other Users' MCP Server Trigger Workflows via Missing OAuth Authorization Check"
+    },
+    {
+      "ghsa": "GHSA-vhf8-cg2h-cg3p",
+      "cve": null,
+      "published": "2026-07-22",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/n8n"
+      ],
+      "summary": "n8n: SSRF Protection Bypass via MCP Client Node"
+    },
+    {
+      "ghsa": "GHSA-29w2-fq35-v728",
+      "cve": "CVE-2026-16584",
+      "published": "2026-07-24",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-455"
+      ],
+      "packages": [
+        "pip/awslabs.aws-api-mcp-server"
+      ],
+      "summary": "AWS API MCP Server Security Policy Bypass via Startup Initialization Failure"
+    },
+    {
+      "ghsa": "GHSA-4h8q-hh2j-755w",
+      "cve": "CVE-2026-66004",
+      "published": "2026-07-24",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/blender-mcp"
+      ],
+      "summary": "BlenderMCP path traversal in download_polyhaven_asset allows arbitrary file writes"
+    },
+    {
+      "ghsa": "GHSA-8q49-2h5h-434x",
+      "cve": "CVE-2026-67533",
+      "published": "2026-07-24",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/@frontmcp/adapters"
+      ],
+      "summary": "FrontMCP: Server-Side Request Forgery (SSRF) in the OpenAPI adapter spec-change poller"
+    },
+    {
+      "ghsa": "GHSA-w4q6-qw23-4rg7",
+      "cve": "CVE-2026-47427",
+      "published": "2026-07-28",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-476"
+      ],
+      "packages": [
+        "go/github.com/github/github-mcp-server"
+      ],
+      "summary": "GitHub MCP Server has Nil Pointer Dereference DoS in completion/complete Handler"
+    },
+    {
+      "ghsa": "GHSA-pc2w-4mq8-32qw",
+      "cve": null,
+      "published": "2026-07-29",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "npm/@dynatrace-oss/dynatrace-mcp-server"
+      ],
+      "summary": "@dynatrace-oss/dynatrace-mcp-server's create_dynatrace_notebook missing the human-approval gate"
+    },
+    {
+      "ghsa": "GHSA-52jp-gj8w-j6xh",
+      "cve": "CVE-2026-67430",
+      "published": "2026-07-30",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-401",
+        "CWE-770"
+      ],
+      "packages": [
+        "rubygems/mcp"
+      ],
+      "summary": "MCP Ruby SDK: Unbounded session retention in StreamableHTTPTransport allows memory exhaustion via initialize flood"
+    },
+    {
+      "ghsa": "GHSA-5p9g-j988-pcwv",
+      "cve": "CVE-2026-67431",
+      "published": "2026-07-30",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-284"
+      ],
+      "packages": [
+        "rubygems/mcp"
+      ],
+      "summary": "MCP Ruby SDK: Ruby SSE Session Poisoning"
+    },
+    {
+      "ghsa": "GHSA-7683-3w9x-ch42",
+      "cve": "CVE-2026-63119",
+      "published": "2026-07-30",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-400",
+        "CWE-770"
+      ],
+      "packages": [
+        "rubygems/mcp"
+      ],
+      "summary": "MCP Ruby SDK: Unbounded line buffer in stdio transports leads to memory exhaustion (DoS)"
+    },
+    {
+      "ghsa": "GHSA-h669-8m4g-r2hc",
+      "cve": "CVE-2026-67432",
+      "published": "2026-07-30",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-770"
+      ],
+      "packages": [
+        "rubygems/mcp"
+      ],
+      "summary": "MCP Ruby SDK: Unbounded JSON-RPC request body causes uncontrolled memory allocation in StreamableHTTPTransport"
+    },
+    {
+      "ghsa": "GHSA-rjr6-rcgv-9m7m",
+      "cve": "CVE-2026-63118",
+      "published": "2026-07-30",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-346",
+        "CWE-350"
+      ],
+      "packages": [
+        "rubygems/mcp"
+      ],
+      "summary": "MCP Ruby SDK: Streamable HTTP transport lacks DNS-rebinding (Host/Origin) protection"
+    },
+    {
+      "ghsa": "GHSA-p7w7-4929-vpj5",
+      "cve": "CVE-2026-123811",
+      "published": "2026-07-31",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "npm/@dynatrace-oss/dynatrace-mcp-server"
+      ],
+      "summary": "`@dynatrace-oss/dynatrace-mcp-server` has Unauthenticated HTTP MCP Tool Invocation"
+    },
+    {
+      "ghsa": "GHSA-pqh8-p93p-2rx7",
+      "cve": "CVE-2026-123810",
+      "published": "2026-07-31",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-89",
+        "CWE-943"
+      ],
+      "packages": [
+        "npm/@dynatrace-oss/dynatrace-mcp-server"
+      ],
+      "summary": "@dynatrace-oss/dynatrace-mcp-server has a DQL injection via parameters not documented as DQL"
+    },
+    {
+      "ghsa": "GHSA-xrmj-5g4g-8987",
+      "cve": "CVE-2026-123809",
+      "published": "2026-07-31",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-1336"
+      ],
+      "packages": [
+        "npm/@dynatrace-oss/dynatrace-mcp-server"
+      ],
+      "summary": "@dynatrace-oss/dynatrace-mcp-server has a workflow template injection via create_workflow_for_notification"
+    },
+    {
+      "ghsa": "GHSA-xc48-889x-5qmw",
+      "cve": "CVE-2026-69263",
+      "published": "2026-08-04",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-184"
+      ],
+      "packages": [
+        "npm/flowise",
+        "npm/flowise-components"
+      ],
+      "summary": "Flowise: CVE-2025-8943 Patch Bypass: npm_config_yes bypasses MCP environment variable blocklist (Unauthenticated RCE)"
+    },
+    {
+      "ghsa": "GHSA-49m4-vp58-wgc9",
+      "cve": "CVE-2026-55071",
+      "published": "2026-08-12",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-94"
+      ],
+      "packages": [
+        "pip/stata-mcp"
+      ],
+      "summary": "MCP-for-Stata: Stata Command Injection via Unsanitized `package` in `ado_package_install`"
+    },
+    {
+      "ghsa": "GHSA-49mq-fc6q-3h46",
+      "cve": "CVE-2026-55157",
+      "published": "2026-08-14",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/@ooples/token-optimizer-mcp"
+      ],
+      "summary": "Token Optimizer MCP: OS command injection in smart_user via username in get-user-info"
+    },
+    {
+      "ghsa": "GHSA-76pc-mqxp-3rq5",
+      "cve": "CVE-2026-55156",
+      "published": "2026-08-14",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "npm/@ooples/token-optimizer-mcp"
+      ],
+      "summary": "Token Optimizer MCP: Unauthenticated Path Traversal in Dashboard Session Log API Endpoints"
+    },
+    {
+      "ghsa": "GHSA-9hgc-g3w5-67cm",
+      "cve": "CVE-2026-53708",
+      "published": "2026-08-14",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-350",
+        "CWE-367",
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/mcp-contextforge-gateway"
+      ],
+      "summary": "ContextForge: DNS TOCTOU race condition causes SSRF protection bypass (`/admin/gateways/test`)"
+    },
+    {
+      "ghsa": "GHSA-8qf9-62x2-82pp",
+      "cve": "CVE-2026-53766",
+      "published": "2026-08-17",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-59"
+      ],
+      "packages": [
+        "npm/chrome-devtools-mcp"
+      ],
+      "summary": "chrome-devtools-mcp: validatePath() does not canonicalize symlinks before enforcing roots"
+    },
+    {
+      "ghsa": "GHSA-xhcr-cqfr-m3hv",
+      "cve": null,
+      "published": "2026-08-17",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-319",
+        "CWE-494"
+      ],
+      "packages": [
+        "pip/atomic-agents-stack"
+      ],
+      "summary": "atomic-agents-stack: HTTP MCP catalog accepts cleartext http and spawns catalog-supplied commands (MITM to RCE)"
+    },
+    {
+      "ghsa": "GHSA-2xhg-73j7-rrgx",
+      "cve": "CVE-2026-53957",
+      "published": "2026-08-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/@contentful/mcp-server",
+        "npm/@contentful/mcp-tools"
+      ],
+      "summary": "Contentful MCP Server: export_space/import_space tools pass LLM-controlled `host`/`proxy` args to CMA client, redirecting server PAT to attacker-controlled endpoint"
+    },
+    {
+      "ghsa": "GHSA-7m52-jw36-44r3",
+      "cve": "CVE-2026-53965",
+      "published": "2026-08-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-400",
+        "CWE-770"
+      ],
+      "packages": [
+        "composer/mcp/sdk"
+      ],
+      "summary": "MCP PHP SDK: client HttpTransport SSE buffer (sseBuffer .= chunk) grows unbounded when server withholds the event delimiter"
+    },
+    {
+      "ghsa": "GHSA-cc2g-gq8c-r332",
+      "cve": null,
+      "published": "2026-08-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-73",
+        "CWE-200"
+      ],
+      "packages": [
+        "npm/grok-faf-mcp"
+      ],
+      "summary": "grok-faf-mcp has an arbitrary local file read via unconfined `path` argument in FAF tools"
+    },
+    {
+      "ghsa": "GHSA-hjwh-xvfw-qrwj",
+      "cve": null,
+      "published": "2026-08-19",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-209",
+        "CWE-532"
+      ],
+      "packages": [
+        "npm/mcp-searxng"
+      ],
+      "summary": "SearXNG Basic Authentication Credentials Exposed Through MCP Logs and JSON-RPC Error Responses"
+    },
+    {
+      "ghsa": "GHSA-j4r7-8ph4-43g3",
+      "cve": null,
+      "published": "2026-08-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-73",
+        "CWE-200"
+      ],
+      "packages": [
+        "npm/faf-mcp"
+      ],
+      "summary": "faf-mcp has an arbitrary local file read/write via unconfined `path` argument in FAF tools"
+    },
+    {
+      "ghsa": "GHSA-q87f-qc2r-2gw4",
+      "cve": "CVE-2026-54688",
+      "published": "2026-08-19",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/mcp-searxng"
+      ],
+      "summary": "SearXNG MCP Server is Vulnerable to SSRF in web_url_read: the internal-address guard is disabled by default (MCP_HTTP_HARDEN off)"
+    },
+    {
+      "ghsa": "GHSA-rr55-jp92-8wp2",
+      "cve": null,
+      "published": "2026-08-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-73",
+        "CWE-200"
+      ],
+      "packages": [
+        "npm/claude-faf-mcp"
+      ],
+      "summary": "claude-faf-mcp has an arbitrary local file read/write via unconfined `path` argument in FAF tools"
+    },
+    {
+      "ghsa": "GHSA-wppf-h75h-6pm6",
+      "cve": "CVE-2026-54689",
+      "published": "2026-08-19",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-200",
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/mcp-searxng"
+      ],
+      "summary": "SearXNG MCP Server: Additional hardened-mode SSRF bypasses"
+    },
+    {
+      "ghsa": "GHSA-xm98-3vcf-fph7",
+      "cve": "CVE-2026-53710",
+      "published": "2026-08-24",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-94",
+        "CWE-693"
+      ],
+      "packages": [
+        "pip/mcp-contextforge-gateway"
+      ],
+      "summary": "mcp-contextforge-gateway has RestrictedPython sandbox bypass via getattr builtin in python_sandbox_server"
+    },
+    {
+      "ghsa": "GHSA-3x77-wg38-92r3",
+      "cve": "CVE-2026-55581",
+      "published": "2026-08-25",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-78",
+        "CWE-183",
+        "CWE-1188"
+      ],
+      "packages": [
+        "go/github.com/sonirico/mcp-shell"
+      ],
+      "summary": "mcp-shell has a Secure Mode Allowlist Bypass via Default `/bin/bash` Executable"
+    },
+    {
+      "ghsa": "GHSA-72f3-6w86-7rv3",
+      "cve": "CVE-2026-55605",
+      "published": "2026-08-25",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "npm/@arikusi/deepseek-mcp-server"
+      ],
+      "summary": "@arikusi/deepseek-mcp-server: Missing Authentication on Self-Hosted HTTP MCP Endpoint"
+    },
+    {
+      "ghsa": "GHSA-74hp-mggr-hv58",
+      "cve": "CVE-2026-55582",
+      "published": "2026-08-25",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "go/github.com/sonirico/mcp-shell"
+      ],
+      "summary": "mcp-shell has a Secure Mode Allowlist Bypass via Git Shell Alias"
+    },
+    {
+      "ghsa": "GHSA-8vh3-g2qg-2h2c",
+      "cve": "CVE-2026-55640",
+      "published": "2026-08-25",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "pip/nextcloud-mcp-server"
+      ],
+      "summary": "nextcloud-mcp-server: Unauthenticated `POST /webhooks/nextcloud` allows arbitrary vector data deletion when `WEBHOOK_SECRET` is unset ( default )"
+    },
+    {
+      "ghsa": "GHSA-cmwv-wf9p-p8wx",
+      "cve": "CVE-2026-55637",
+      "published": "2026-08-25",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-346"
+      ],
+      "packages": [
+        "go/github.com/geiserx/genieacs-mcp"
+      ],
+      "summary": "genieacs-mcp: DNS rebinding reaches local GenieACS MCP Streamable HTTP transport"
+    },
+    {
+      "ghsa": "GHSA-f5pj-2738-996m",
+      "cve": "CVE-2026-55580",
+      "published": "2026-08-25",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "go/github.com/sonirico/mcp-shell"
+      ],
+      "summary": "mcp-shell — Security Disabled by Default in Bare-Binary Deploy Path + Shell Interpreter in Secure-Mode Allowlist"
+    },
+    {
+      "ghsa": "GHSA-fh3r-g96v-f578",
+      "cve": "CVE-2026-55604",
+      "published": "2026-08-25",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-639"
+      ],
+      "packages": [
+        "npm/@arikusi/deepseek-mcp-server"
+      ],
+      "summary": "@arikusi/deepseek-mcp-server has an Authorization Bypass Through User-Controlled Key"
+    },
+    {
+      "ghsa": "GHSA-hvfh-5mj3-5f3j",
+      "cve": "CVE-2026-45019",
+      "published": "2026-08-25",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/chainlit"
+      ],
+      "summary": "Chainlist has SSRF via MCP SSE and streamable-http transports that allows unauthenticated internal network access"
+    },
+    {
+      "ghsa": "GHSA-m9mq-7m7q-xc6p",
+      "cve": "CVE-2026-55557",
+      "published": "2026-08-25",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "npm/browse-mcp"
+      ],
+      "summary": "browse-mcp has an arbitrary file write via unconfined download and state paths"
+    },
+    {
+      "ghsa": "GHSA-mw6r-2hvm-4rp2",
+      "cve": "CVE-2026-55546",
+      "published": "2026-08-25",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-94"
+      ],
+      "packages": [
+        "pip/qwed-mcp"
+      ],
+      "summary": "qwed-mcp has Unsafe SymPy `parse_expr()` Remote Code Execution via Unsanitized Math Expression Input"
+    },
+    {
+      "ghsa": "GHSA-pvph-5j39-v8qc",
+      "cve": "CVE-2026-55532",
+      "published": "2026-08-25",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-346",
+        "CWE-352"
+      ],
+      "packages": [
+        "pip/PraisonAI"
+      ],
+      "summary": "PraisonAI: Origin-validation bypass (startswith prefix match) enables unauthenticated cross-site request forgery against the PraisonAI MCP HTTP server"
+    },
+    {
+      "ghsa": "GHSA-vwf3-4xxj-qg6h",
+      "cve": null,
+      "published": "2026-08-25",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-94",
+        "CWE-1336"
+      ],
+      "packages": [
+        "pip/mcp-contextforge-gateway"
+      ],
+      "summary": "mcp-contextforge-gateway has Server-Side Template Injection (SSTI) leading to Remote Code Execution in `PromptService._render_template` via unsandboxed Jinja2 Environment"
+    },
+    {
+      "ghsa": "GHSA-w3fx-mc44-mf6j",
+      "cve": "CVE-2026-45018",
+      "published": "2026-08-25",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "pip/chainlit"
+      ],
+      "summary": "Chainlit has command injection via MCP stdio transport that allows unauthenticated remote code execution"
+    },
+    {
+      "ghsa": "GHSA-wj6g-v78p-6fx3",
+      "cve": "CVE-2026-55529",
+      "published": "2026-08-25",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-306",
+        "CWE-346"
+      ],
+      "packages": [
+        "pip/PraisonAI"
+      ],
+      "summary": "PraisonAI has an origin validation bypass in MCP HTTP Stream transport that allows browser-mediated unauthenticated tool execution on local MCP server"
+    },
+    {
+      "ghsa": "GHSA-wv94-5qcp-6m36",
+      "cve": "CVE-2026-55531",
+      "published": "2026-08-25",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-400",
+        "CWE-770"
+      ],
+      "packages": [
+        "pip/PraisonAI"
+      ],
+      "summary": "PraisonAI MCP HTTP server has unauthenticated unbounded session accumulation (memory exhaustion; session TTL never enforced)"
+    },
+    {
+      "ghsa": "GHSA-xc9g-j69q-37xw",
+      "cve": "CVE-2026-55609",
+      "published": "2026-08-25",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-73"
+      ],
+      "packages": [
+        "npm/consciousness-explorer",
+        "npm/sublinear-time-solver"
+      ],
+      "summary": "consciousness-explorer / sublinear-time-solver MCP export_state has an arbitrary file write"
+    },
+    {
+      "ghsa": "GHSA-83x6-42hr-jc76",
+      "cve": "CVE-2026-73845",
+      "published": "2026-09-02",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-20",
+        "CWE-625",
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/@aborruso/ckan-mcp-server"
+      ],
+      "summary": "CKAN MCP Server: MQA server allowlist bypass via unanchored regex (`isValidMqaServer`)"
+    },
+    {
+      "ghsa": "GHSA-6f9w-9hf2-5rg3",
+      "cve": "CVE-2026-73844",
+      "published": "2026-09-03",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-209",
+        "CWE-210"
+      ],
+      "packages": [
+        "npm/@aborruso/ckan-mcp-server"
+      ],
+      "summary": "CKAN MCP Server: Information disclosure via verbose error reflection"
+    },
+    {
+      "ghsa": "GHSA-78x9-fhhx-v2g6",
+      "cve": "CVE-2026-73846",
+      "published": "2026-09-03",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-345",
+        "CWE-436"
+      ],
+      "packages": [
+        "npm/@aborruso/ckan-mcp-server"
+      ],
+      "summary": "CKAN MCP Server: Cache-key canonicalization collision enables cache confusion / poisoning"
+    },
+    {
+      "ghsa": "GHSA-wcjj-9m6g-2fr2",
+      "cve": "CVE-2026-59176",
+      "published": "2026-09-09",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-829"
+      ],
+      "packages": [
+        "npm/functype-mcp-server"
+      ],
+      "summary": "functype-mcp-server: MCP `set_functype_version` Package Alias RCE via Unsanitized pnpm install + Dynamic Import"
+    },
+    {
+      "ghsa": "GHSA-65h7-9wrw-629c",
+      "cve": "CVE-2026-59973",
+      "published": "2026-09-11",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/mcp-from-openapi",
+        "npm/@frontmcp/adapters",
+        "npm/frontmcp"
+      ],
+      "summary": "FrontMCP and mcp-from-openapi have bypass of OpenAPI external $ref SSRF fix"
+    },
+    {
+      "ghsa": "GHSA-rqfv-2mw9-78g2",
+      "cve": "CVE-2026-59971",
+      "published": "2026-09-11",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-306",
+        "CWE-346"
+      ],
+      "packages": [
+        "pip/mysql-mcp-server"
+      ],
+      "summary": "MySQL MCP Server: Missing Origin/Host Validation in SSE Transport Enables Unauthenticated SQL Execution (DNS Rebinding / Direct Exposure)"
+    },
+    {
+      "ghsa": "GHSA-2h44-8472-frjj",
+      "cve": "CVE-2026-61559",
+      "published": "2026-09-15",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/@zereight/mcp-gitlab"
+      ],
+      "summary": "@zereight/mcp-gitlab Vulnerable to Server-Side Request Forgery"
+    },
+    {
+      "ghsa": "GHSA-5648-rgj9-v224",
+      "cve": null,
+      "published": "2026-09-15",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-863"
+      ],
+      "packages": [
+        "npm/@zereight/mcp-gitlab"
+      ],
+      "summary": "@zereight/mcp-gitlab has multiple safety-control bypasses: execute_graphql read-only + allow-list bypass, unauthenticated transports, session-exhaustion DoS"
+    },
+    {
+      "ghsa": "GHSA-vmp7-252j-cwp7",
+      "cve": "CVE-2026-61568",
+      "published": "2026-09-15",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-350"
+      ],
+      "packages": [
+        "npm/@zereight/mcp-gitlab"
+      ],
+      "summary": "@zereight/mcp-gitlab: DNS rebinding reaches local Streamable HTTP MCP transport"
+    },
+    {
+      "ghsa": "GHSA-33f5-2c5q-wgwj",
+      "cve": "CVE-2026-63127",
+      "published": "2026-09-16",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-345"
+      ],
+      "packages": [
+        "rust/rmcp"
+      ],
+      "summary": "RMCP: Missing Resource Field Validation in OAuth Protected Resource Metadata Discovery"
+    },
+    {
+      "ghsa": "GHSA-9pj6-vhgr-3mwh",
+      "cve": "CVE-2026-63128",
+      "published": "2026-09-16",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-400",
+        "CWE-401",
+        "CWE-772"
+      ],
+      "packages": [
+        "rust/rmcp"
+      ],
+      "summary": "RMCP: Unauthenticated permanent session-table leak in rmcp Streamable HTTP server transport leads to remote denial-of-service"
+    },
+    {
+      "ghsa": "GHSA-cv3r-c5h8-f4g5",
+      "cve": "CVE-2026-61560",
+      "published": "2026-09-16",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "npm/@zereight/mcp-gitlab"
+      ],
+      "summary": "@zereight/mcp-gitlab: Unauthenticated arbitrary file read via `upload_markdown` enables PAT exfiltration and full account takeover"
+    },
+    {
+      "ghsa": "GHSA-9g45-5xwm-f3wc",
+      "cve": "CVE-2026-64684",
+      "published": "2026-09-17",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-200"
+      ],
+      "packages": [
+        "rust/rmcp"
+      ],
+      "summary": "RMCP: Custom HTTP headers leak to cross-origin redirect targets"
+    },
+    {
+      "ghsa": "GHSA-5gm3-9crp-6g3v",
+      "cve": "CVE-2026-77339",
+      "published": "2026-09-18",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-306",
+        "CWE-346"
+      ],
+      "packages": [
+        "go/github.com/f1bonacc1/process-compose"
+      ],
+      "summary": "Process Compose: Browser DNS rebinding lets websites control local process-compose MCP tools"
+    },
+    {
+      "ghsa": "GHSA-jgh3-fggc-mcpm",
+      "cve": null,
+      "published": "2026-09-18",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918",
+        "CWE-1188"
+      ],
+      "packages": [
+        "go/github.com/obot-platform/obot"
+      ],
+      "summary": "Obot: Server-Side Request Forgery via remote MCP server URL"
+    },
+    {
+      "ghsa": "GHSA-pr6h-vr44-xq8j",
+      "cve": null,
+      "published": "2026-09-18",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-862",
+        "CWE-863"
+      ],
+      "packages": [
+        "go/github.com/obot-platform/obot"
+      ],
+      "summary": "Obot: MCP Registry API readable without authentication"
+    },
+    {
+      "ghsa": "GHSA-qg2g-g9w3-m5h8",
+      "cve": "CVE-2026-58197",
+      "published": "2026-09-18",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-284",
+        "CWE-306"
+      ],
+      "packages": [
+        "go/github.com/stacklok/toolhive"
+      ],
+      "summary": "ToolHive: containerized MCP servers can reach host services via host.docker.internal, enabling lateral movement"
+    },
+    {
+      "ghsa": "GHSA-2xj6-xx86-cwwc",
+      "cve": "CVE-2026-77255",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-441"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Arbitrary File Read & Exfiltration (Confused Deputy) in JIRA update_issue"
+    },
+    {
+      "ghsa": "GHSA-3r68-hf9h-887v",
+      "cve": "CVE-2026-77243",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: ENABLED_TOOLS / Toolset authorization bypass"
+    },
+    {
+      "ghsa": "GHSA-4596-2p6p-28cv",
+      "cve": "CVE-2026-77268",
+      "published": "2026-09-22",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-732"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Insecure File Permissions on OAuth Token Storage"
+    },
+    {
+      "ghsa": "GHSA-49xv-9743-pw8w",
+      "cve": "CVE-2026-77265",
+      "published": "2026-09-22",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: SSRF via DNS Rebinding in Header-Based Authentication Flow"
+    },
+    {
+      "ghsa": "GHSA-5wf4-jqxh-8gm3",
+      "cve": "CVE-2026-77267",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "mcp-atlassian has an incomplete SSRF remediation"
+    },
+    {
+      "ghsa": "GHSA-6529-c226-h328",
+      "cve": "CVE-2026-77261",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: SSRF redirect protection missing for basic-auth and OAuth authentication branches"
+    },
+    {
+      "ghsa": "GHSA-6cr4-ccf3-x7h4",
+      "cve": "CVE-2026-77259",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-552"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Arbitrary file read via confluence_upload_attachment allows exfiltration of server credentials"
+    },
+    {
+      "ghsa": "GHSA-6vmq-24h2-pj7j",
+      "cve": "CVE-2026-77271",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-94"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Incomplete path traversal fix allows intra-CWD module overwrite and RCE (bypass of GHSA-xjgw-4wvw-rgm4)"
+    },
+    {
+      "ghsa": "GHSA-798p-78g2-v556",
+      "cve": "CVE-2026-61612",
+      "published": "2026-09-22",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/@aborruso/ckan-mcp-server"
+      ],
+      "summary": "@aborruso/ckan-mcp-server has SSRF via DNS-name → internal IP — incomplete fix of CVE-2026-53509"
+    },
+    {
+      "ghsa": "GHSA-93xw-j965-9mx3",
+      "cve": "CVE-2026-77258",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Arbitrary file read/exfiltration via upload_attachment missing validate_safe_path()"
+    },
+    {
+      "ghsa": "GHSA-cc5h-2pwp-pvcc",
+      "cve": "CVE-2026-77248",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Unauthenticated arbitrary local file read via upload_attachment file_path, chained with missing auth on streamable-http transport"
+    },
+    {
+      "ghsa": "GHSA-f26r-j276-ggg4",
+      "cve": "CVE-2026-77270",
+      "published": "2026-09-22",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Arbitrary File Read via Upload Attachment Tools"
+    },
+    {
+      "ghsa": "GHSA-f4p7-qx46-wc5j",
+      "cve": "CVE-2026-77260",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Arbitrary local file READ via unconstrained file_path in upload_attachment (Confluence + Jira)"
+    },
+    {
+      "ghsa": "GHSA-f6pj-qv47-g96w",
+      "cve": "CVE-2026-77247",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-73"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Arbitrary server-local file upload to Jira/Confluence attachments via unrestricted file_path parameters"
+    },
+    {
+      "ghsa": "GHSA-g2r2-3j32-j27x",
+      "cve": "CVE-2026-77272",
+      "published": "2026-09-22",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-79"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Reflected XSS in OAuth Setup Callback Handler"
+    },
+    {
+      "ghsa": "GHSA-g5xv-mhgm-v5f6",
+      "cve": "CVE-2026-77250",
+      "published": "2026-09-22",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-312"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: OAuth fallback token storage writes plaintext access and refresh tokens with group-readable permissions"
+    },
+    {
+      "ghsa": "GHSA-h7wj-5v37-59r2",
+      "cve": "CVE-2026-77269",
+      "published": "2026-09-22",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Path traversal in upload_attachment allows arbitrary file read (incomplete fix for CVE-2026-27825)"
+    },
+    {
+      "ghsa": "GHSA-hgcf-4mq8-5266",
+      "cve": "CVE-2026-77274",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: SSRF Protection Bypass"
+    },
+    {
+      "ghsa": "GHSA-jjhp-8crj-mppq",
+      "cve": "CVE-2026-61647",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "packages": [
+        "npm/@roomi-fields/notebooklm-mcp"
+      ],
+      "summary": "@roomi-fields/notebooklm-mcp has a path traversal in vault.batch tool that allows arbitrary file write outside intended vault directory"
+    },
+    {
+      "ghsa": "GHSA-mfv2-4wvm-9pgp",
+      "cve": "CVE-2026-77266",
+      "published": "2026-09-22",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Path traversal in upload_attachment allows arbitrary file read and exfiltration via MCP tool call"
+    },
+    {
+      "ghsa": "GHSA-mrq8-fv7v-hhjg",
+      "cve": "CVE-2026-77257",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: HTTP upload tools accept arbitrary server-local file paths"
+    },
+    {
+      "ghsa": "GHSA-p6hp-93wp-fh6p",
+      "cve": "CVE-2026-77262",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Path Traversal / Arbitrary File Read in confluence_upload_attachment MCP tool (incomplete fix of GHSA-xjgw-4wvw-rgm4)"
+    },
+    {
+      "ghsa": "GHSA-v9m3-wfh8-5646",
+      "cve": "CVE-2026-77249",
+      "published": "2026-09-22",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian:  Incomplete fix for GHSA-7r34-79r5-rcc9: redirect-based SSRF via unhooked requests session in Jira user-permission lookup"
+    },
+    {
+      "ghsa": "GHSA-vc25-24vv-fxxm",
+      "cve": "CVE-2026-77253",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: Jira and Confluence attachment upload tools can read arbitrary server-local files"
+    },
+    {
+      "ghsa": "GHSA-w66g-j6c4-hcfc",
+      "cve": "CVE-2026-77251",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-184",
+        "CWE-693",
+        "CWE-863",
+        "CWE-1276"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: JIRA_PROJECTS_FILTER / CONFLUENCE_SPACES_FILTER allow forbidden-project content exfiltration (one LIVE-proven on Atlassian Cloud)"
+    },
+    {
+      "ghsa": "GHSA-wrhw-j3f9-8vc6",
+      "cve": "CVE-2026-77244",
+      "published": "2026-09-22",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-287",
+        "CWE-303",
+        "CWE-862"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "[mcp-atlassian] Authentication bypass in HTTP transport: AtlassianOpaqueTokenVerifier accepts any non-empty token"
+    },
+    {
+      "ghsa": "GHSA-wv8v-v4c5-v75j",
+      "cve": "CVE-2026-77246",
+      "published": "2026-09-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-200",
+        "CWE-441"
+      ],
+      "packages": [
+        "pip/mcp-atlassian"
+      ],
+      "summary": "MCP Atlassian: MCP HTTP Client Server-Local File Exfiltration via Unvalidated Attachment Upload Path"
+    },
+    {
+      "ghsa": "GHSA-4gh6-j99c-x6g2",
+      "cve": "CVE-2026-52001",
+      "published": "2026-09-24",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-200"
+      ],
+      "packages": [
+        "npm/mcp-remote"
+      ],
+      "summary": "mcp-remote: SSE bearer-token origin binding claim requires validity review"
+    },
+    {
+      "ghsa": "GHSA-5wmf-76f4-cg47",
+      "cve": "CVE-2026-51995",
+      "published": "2026-09-24",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-200"
+      ],
+      "packages": [
+        "npm/mcp-remote"
+      ],
+      "summary": "mcp-remote OAuth authorization-server metadata allows blind SSRF"
+    },
+    {
+      "ghsa": "GHSA-8rrr-xx35-4q6h",
+      "cve": "CVE-2026-51994",
+      "published": "2026-09-24",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/mcp-remote"
+      ],
+      "summary": "mcp-remote vulnerable to SSRF through unvalidated resource_metadata URL"
+    },
+    {
+      "ghsa": "GHSA-9gfj-28hw-jchp",
+      "cve": "CVE-2026-86439",
+      "published": "2026-09-25",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-306",
+        "CWE-863"
+      ],
+      "packages": [
+        "npm/knowns"
+      ],
+      "summary": "Knowns Unrestricted Path Traversal leading to out-of-bounds arbitrary .md file read, write, and deletion in MCP Docs + Memory Tools"
+    },
+    {
+      "ghsa": "GHSA-c9xm-49cp-xcr9",
+      "cve": null,
+      "published": "2026-10-02",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "rust/rmcp"
+      ],
+      "summary": "rmcp OAuth client fetches server-controlled resource_metadata URLs"
+    },
+    {
+      "ghsa": "GHSA-p23f-cm6q-2qp8",
+      "cve": null,
+      "published": "2026-10-02",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "go/github.com/siyuan-note/siyuan/kernel"
+      ],
+      "summary": "SiYuan MCP asset.upload Reads Arbitrary Absolute File Paths (Workspace Boundary Bypass)"
+    },
+    {
+      "ghsa": "GHSA-2q76-m6w6-qgc6",
+      "cve": "CVE-2026-105806",
+      "published": "2026-10-06",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "npm/@payloadcms/plugin-mcp"
+      ],
+      "summary": "Payload: Improper access control for MCP API keys"
+    },
+    {
+      "ghsa": "GHSA-6qxp-vccf-f47h",
+      "cve": "CVE-2026-104850",
+      "published": "2026-10-06",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-345",
+        "CWE-522"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/sdk",
+        "npm/@modelcontextprotocol/client"
+      ],
+      "summary": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server"
+    },
+    {
+      "ghsa": "GHSA-39w2-rjm5-chcv",
+      "cve": "CVE-2026-94486",
+      "published": "2026-10-07",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-346"
+      ],
+      "packages": [
+        "npm/next"
+      ],
+      "summary": "Next.js has information disclosure in development server's Model Context Protocol endpoint"
+    },
+    {
+      "ghsa": "GHSA-4hmc-cfm3-w43c",
+      "cve": "CVE-2026-105699",
+      "published": "2026-10-07",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-639"
+      ],
+      "packages": [
+        "pip/langflow"
+      ],
+      "summary": "Langflow has Authenticated Cross-Project File Disclosure via Unscoped MCP Resource Handlers"
+    },
+    {
+      "ghsa": "GHSA-w794-rj3p-xv45",
+      "cve": "CVE-2026-105697",
+      "published": "2026-10-07",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "pip/langflow",
+        "pip/langflow-base",
+        "pip/lfx"
+      ],
+      "summary": "Langflow: OS command injection (RCE) via arbitrary command in MCP stdio server configuration"
+    },
+    {
+      "ghsa": "GHSA-hc5v-gxvj-58wh",
+      "cve": "CVE-2026-61427",
+      "published": "2026-10-08",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-20",
+        "CWE-306",
+        "CWE-862"
+      ],
+      "packages": [
+        "pip/praisonai"
+      ],
+      "summary": "PraisonAI: MCP HTTP-stream transport is unauthenticated by default, exposing tool enumeration and an unvalidated tool-call surface"
+    },
+    {
+      "ghsa": "GHSA-5r62-gj48-897x",
+      "cve": "CVE-2026-84319",
+      "published": "2026-10-15",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-693"
+      ],
+      "packages": [
+        "go/github.com/0xJacky/Nginx-UI"
+      ],
+      "summary": "Nginx UI: MCP configuration tools bypass restricted directive validation and allow secondary authenticated users to execute NJS in Nginx worker context"
+    },
+    {
+      "ghsa": "GHSA-76pm-mq2q-9gcr",
+      "cve": "CVE-2026-84317",
+      "published": "2026-10-15",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-20",
+        "CWE-693"
+      ],
+      "packages": [
+        "go/github.com/0xJacky/Nginx-UI"
+      ],
+      "summary": "Nginx UI: MCP nginx_config_add skips config directive validation → authenticated nginx directive injection (RCE on the official image)"
+    },
+    {
+      "ghsa": "GHSA-84m7-p3x7-pcfv",
+      "cve": "CVE-2026-59951",
+      "published": "2026-10-15",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-400",
+        "CWE-770",
+        "CWE-772"
+      ],
+      "packages": [
+        "pip/mcp"
+      ],
+      "summary": "MCP Python SDK: Unbounded Session Accumulation in StreamableHTTP Transport Enables Resource Exhaustion"
+    },
+    {
+      "ghsa": "GHSA-9jww-cxg5-rj9m",
+      "cve": "CVE-2026-84318",
+      "published": "2026-10-15",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-693"
+      ],
+      "packages": [
+        "go/github.com/0xJacky/Nginx-UI"
+      ],
+      "summary": "Nginx UI: MCP `nginx_config_add` Bypasses Directive Validation — Authenticated RCE"
+    },
+    {
+      "ghsa": "GHSA-vc32-4gwf-77xp",
+      "cve": "CVE-2026-84360",
+      "published": "2026-10-15",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-288"
+      ],
+      "packages": [
+        "go/github.com/0xJacky/Nginx-UI"
+      ],
+      "summary": "Nginx UI: OTP secure-session step-up can be bypassed via MCP configuration tools"
+    },
+    {
+      "ghsa": "GHSA-vqff-r82h-9crc",
+      "cve": "CVE-2026-76894",
+      "published": "2026-10-16",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-345",
+        "CWE-940"
+      ],
+      "packages": [
+        "npm/@aborruso/ckan-mcp-server"
+      ],
+      "summary": "ckan-mcp-server: DataStore Table UI resource does not validate postMessage origin (in) and posts to targetOrigin \"*\" (out)"
+    },
+    {
+      "ghsa": "GHSA-953h-535j-jg2v",
+      "cve": null,
+      "published": "2026-10-19",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-798",
+        "CWE-863"
+      ],
+      "packages": [
+        "go/github.com/envoyproxy/ai-gateway"
+      ],
+      "summary": "agent-router: MCP session resume does not verify the embedded anti-hijacking subject; default Helm seed makes session IDs forgeable"
+    },
+    {
+      "ghsa": "GHSA-22jm-h49p-29qw",
+      "cve": "CVE-2026-111767",
+      "published": "2026-10-20",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-639",
+        "CWE-862"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/sdk"
+      ],
+      "summary": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them"
+    },
+    {
+      "ghsa": "GHSA-46jr-4wx8-v453",
+      "cve": "CVE-2026-111768",
+      "published": "2026-10-20",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-770"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/sdk",
+        "npm/@modelcontextprotocol/server"
+      ],
+      "summary": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation"
+    },
+    {
+      "ghsa": "GHSA-6prh-2h8m-c8cw",
+      "cve": "CVE-2026-111769",
+      "published": "2026-10-20",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-200"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/sdk",
+        "npm/@modelcontextprotocol/client"
+      ],
+      "summary": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies"
+    },
+    {
+      "ghsa": "GHSA-jm63-cq47-j5jp",
+      "cve": "CVE-2026-111770",
+      "published": "2026-10-20",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-362"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/server"
+      ],
+      "summary": "MCP  TypeScript server SDK: Shared transport or server instances delivered one HTTP client's messages to another"
+    },
+    {
+      "ghsa": "GHSA-rvq5-wwqv-78pq",
+      "cve": "CVE-2026-111771",
+      "published": "2026-10-20",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-863"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/sdk",
+        "npm/@modelcontextprotocol/server",
+        "npm/@modelcontextprotocol/express",
+        "npm/@modelcontextprotocol/server-legacy"
+      ],
+      "summary": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service"
+    },
+    {
+      "ghsa": "GHSA-f2ph-cmg5-wxc8",
+      "cve": "CVE-2026-114125",
+      "published": "2026-10-21",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-94",
+        "CWE-96",
+        "CWE-346",
+        "CWE-441",
+        "CWE-749",
+        "CWE-862",
+        "CWE-1021"
+      ],
+      "packages": [
+        "npm/storybook",
+        "npm/@storybook/core",
+        "npm/@storybook/core-server",
+        "npm/@storybook/experimental-addon-test",
+        "npm/@storybook/addon-vitest",
+        "npm/@storybook/addon-mcp"
+      ],
+      "summary": "Storybook: Missing origin validation in Storybook preview allows code injection from malicious websites"
+    },
+    {
+      "ghsa": "GHSA-r57g-mc79-8hj2",
+      "cve": "CVE-2026-113731",
+      "published": "2026-10-21",
+      "severity": "low",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/djust"
+      ],
+      "summary": "djust: Arbitrary absolute-path file read in the find_handlers_for_template MCP tool"
+    },
+    {
+      "ghsa": "GHSA-px85-f4q5-jh77",
+      "cve": "CVE-2026-114126",
+      "published": "2026-10-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-94",
+        "CWE-306",
+        "CWE-1188"
+      ],
+      "packages": [
+        "npm/storybook",
+        "npm/@storybook/core",
+        "npm/@storybook/core-server",
+        "npm/@storybook/experimental-addon-test",
+        "npm/@storybook/addon-vitest",
+        "npm/@storybook/addon-mcp"
+      ],
+      "summary": "Storybook dev server vulnerable to code injection from the local network"
+    },
+    {
+      "ghsa": "GHSA-2vq3-mpmf-9xgr",
+      "cve": "CVE-2026-106763",
+      "published": "2026-10-23",
+      "severity": "high",
+      "weaknesses": [],
+      "packages": [
+        "npm/@justice8096/sagemath-mcp-server"
+      ],
+      "summary": "@justice8096/sagemath-mcp-server: executes arbitrary code via the escapeShellString and sanitizeCode functions"
+    },
+    {
+      "ghsa": "GHSA-7xgj-8392-5q4r",
+      "cve": null,
+      "published": "2026-10-23",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "pip/fastmcp",
+        "pip/fastmcp-slim"
+      ],
+      "summary": "FastMCP: Post-transform component authorization is skipped on direct calls"
+    },
+    {
+      "ghsa": "GHSA-fq6x-j3g6-xx83",
+      "cve": "CVE-2026-106765",
+      "published": "2026-10-23",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-77"
+      ],
+      "packages": [
+        "npm/@rog0x/mcp-docker-tools"
+      ],
+      "summary": "@rog0x/mcp-docker-tools: executes arbitrary code via the handleImageList function"
+    },
+    {
+      "ghsa": "GHSA-jwc4-922r-f2rw",
+      "cve": "CVE-2026-106764",
+      "published": "2026-10-23",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-77",
+        "CWE-94"
+      ],
+      "packages": [
+        "npm/@rog0x/mcp-git-tools"
+      ],
+      "summary": "@rog0x/mcp-git-tools executes arbitrary code via the resolveBaseBranch function"
+    },
+    {
+      "ghsa": "GHSA-vqqp-x5qm-5qp4",
+      "cve": null,
+      "published": "2026-10-23",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-287",
+        "CWE-522"
+      ],
+      "packages": [
+        "pip/fastmcp",
+        "pip/fastmcp-slim"
+      ],
+      "summary": "FastMCP MCP client wrappers construct M2M OAuth providers without issuer binding — client secret redirectable to attacker-advertised authorization server"
+    },
+    {
+      "ghsa": "GHSA-5h93-6whr-6q8j",
+      "cve": "CVE-2026-116685",
+      "published": "2026-10-27",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-200"
+      ],
+      "packages": [
+        "pip/mcp"
+      ],
+      "summary": "Model Context Protocol Python SDK: HTTP client transports followed cross-origin redirects carrying custom headers and bodies"
+    },
+    {
+      "ghsa": "GHSA-c8r8-95hg-mp34",
+      "cve": "CVE-2026-60083",
+      "published": "2026-10-27",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-863"
+      ],
+      "packages": [
+        "go/github.com/siyuan-note/siyuan/kernel"
+      ],
+      "summary": "SiYuan: MCP file tool's blocklist is incomplete relative to the HTTP file API it claims to align with, exposing publish-mode passwords and other sensitive workspace files"
+    },
+    {
+      "ghsa": "GHSA-f897-62hf-6gxq",
+      "cve": null,
+      "published": "2026-10-27",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-770"
+      ],
+      "packages": [
+        "npm/@modelcontextprotocol/sdk",
+        "npm/@modelcontextprotocol/server",
+        "npm/@modelcontextprotocol/node",
+        "npm/@modelcontextprotocol/hono"
+      ],
+      "summary": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size or JSON-RPC batch length"
+    },
+    {
+      "ghsa": "GHSA-rwrf-2pqf-9j8j",
+      "cve": "CVE-2026-116686",
+      "published": "2026-10-27",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "pip/mcp"
+      ],
+      "summary": "Model Context Protocol Python SDK: Client fetched server-chosen $ref URLs while validating tool results against output schemas"
+    },
+    {
+      "ghsa": "GHSA-w4fh-qvv9-3v23",
+      "cve": "CVE-2026-116684",
+      "published": "2026-10-27",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-863"
+      ],
+      "packages": [
+        "pip/mcp"
+      ],
+      "summary": "Model Context Protocol Python SDK: Server bearer-token authentication accepts tokens issued for a different resource server"
+    },
+    {
+      "ghsa": "GHSA-4mfg-r38w-w8fg",
+      "cve": null,
+      "published": "2026-10-28",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/mcp-sanitizer"
+      ],
+      "summary": "mcp-sanitizer: URL sanitizer allows localhost/IPv6 loopback SSRF bypass via explicit port or bracketed IPv6"
+    },
+    {
+      "ghsa": "GHSA-7w82-6f9j-v9jp",
+      "cve": null,
+      "published": "2026-10-28",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "npm/mcp-sanitizer"
+      ],
+      "summary": "mcp-sanitizer: File Path Sanitizer Permits Arbitrary User-Home Absolute Paths"
+    },
+    {
+      "ghsa": "GHSA-q344-5v34-gm84",
+      "cve": "CVE-2026-62264",
+      "published": "2026-10-29",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-200",
+        "CWE-287",
+        "CWE-306"
+      ],
+      "packages": [
+        "npm/@sylphx/pdf-reader-mcp"
+      ],
+      "summary": "@sylphx/pdf-reader-mcp: HTTP transport accepts unauthenticated requests despite a configured MCP_API_KEY"
+    },
+    {
+      "ghsa": "GHSA-447x-qqwf-m7xq",
+      "cve": "CVE-2026-63655",
+      "published": "2026-11-09",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-400"
+      ],
+      "packages": [
+        "npm/@tsparticles/mcp-server"
+      ],
+      "summary": "tsParticles: Unbounded HTTP Request Body Buffering in @tsparticles/mcp-server Leads to Remote DoS"
+    },
+    {
+      "ghsa": "GHSA-4p8p-pjpq-2w7h",
+      "cve": "CVE-2026-76892",
+      "published": "2026-11-09",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-248"
+      ],
+      "packages": [
+        "npm/@tsparticles/mcp-server"
+      ],
+      "summary": "tsParticles: Malformed JSON requests can terminate the @tsparticles/mcp-server HTTP process"
+    },
+    {
+      "ghsa": "GHSA-9vhv-g5hf-m7m7",
+      "cve": "CVE-2026-102610",
+      "published": "2026-11-09",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-78",
+        "CWE-306"
+      ],
+      "packages": [
+        "pip/fast-agent-mcp"
+      ],
+      "summary": "fast-agent: `fast-agent serve` binds HTTP to 0.0.0.0 with no authentication by default; with --shell this is unauthenticated remote command execution"
+    },
+    {
+      "ghsa": "GHSA-h7c4-q426-7jh9",
+      "cve": "CVE-2026-76893",
+      "published": "2026-11-09",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-400"
+      ],
+      "packages": [
+        "npm/@tsparticles/mcp-server"
+      ],
+      "summary": "tsParticles: A single anonymous MCP session can monopolize HTTP mode and deny new clients"
+    },
+    {
+      "ghsa": "GHSA-vvr2-h2jp-838m",
+      "cve": "CVE-2026-77604",
+      "published": "2026-11-09",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/code-graph-rag"
+      ],
+      "summary": "Code Graph RAG: MCP paginated read_file path traversal / arbitrary file read"
+    },
+    {
+      "ghsa": "GHSA-wchh-mrv2-5h4q",
+      "cve": "CVE-2026-86041",
+      "published": "2026-11-09",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-348"
+      ],
+      "packages": [
+        "go/github.com/mayswind/ezbookkeeping"
+      ],
+      "summary": "ezBookkeeping: Source-IP allowlist (MCP & API token) is bypassable via a spoofed `X-Forwarded-For` header"
+    },
+    {
+      "ghsa": "GHSA-5m6c-38r8-5w76",
+      "cve": "CVE-2026-102943",
+      "published": "2026-11-10",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-863"
+      ],
+      "packages": [
+        "go/github.com/dagu-org/dagu/v2"
+      ],
+      "summary": "Dagu MCP DAG specification read bypasses path containment and workspace isolation"
+    },
+    {
+      "ghsa": "GHSA-8vf2-hxg5-crqh",
+      "cve": "CVE-2026-129236",
+      "published": "2026-11-16",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-88"
+      ],
+      "packages": [
+        "go/github.com/kubeshark/kubeshark"
+      ],
+      "summary": "Kubeshark: MCP `start_kubeshark` argument injection via `pod_regex` → image redirect → cluster takeover"
+    },
+    {
+      "ghsa": "GHSA-gj7r-p794-hhq5",
+      "cve": "CVE-2026-129235",
+      "published": "2026-11-16",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-88"
+      ],
+      "packages": [
+        "go/github.com/kubeshark/kubeshark"
+      ],
+      "summary": "Kubeshark: MCP `download_file` writes fetched bytes to an unvalidated destination path"
+    },
+    {
+      "ghsa": "GHSA-jq3q-62jc-fqq9",
+      "cve": "CVE-2026-68934",
+      "published": "2026-11-16",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/code-review-mcp-server"
+      ],
+      "summary": "code-review-mcp-server: Command injection via unsanitized folderPath/baseBranch parameters"
+    },
+    {
+      "ghsa": "GHSA-2m9m-6cr5-9x25",
+      "cve": "CVE-2026-63129",
+      "published": "2026-11-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-89"
+      ],
+      "packages": [
+        "npm/@connorbritain/mssql-mcp-core",
+        "npm/@connorbritain/mssql-mcp-reader",
+        "npm/@connorbritain/mssql-mcp-writer",
+        "npm/@connorbritain/mssql-mcp-server"
+      ],
+      "summary": "mssql-mcp-core: SQL injection in mssql-mcp write tools via unparameterized table names and WHERE clauses"
+    },
+    {
+      "ghsa": "GHSA-4rj4-rcrq-gr92",
+      "cve": null,
+      "published": "2026-11-19",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-94",
+        "CWE-116"
+      ],
+      "packages": [
+        "npm/safari-mcp"
+      ],
+      "summary": "Safari MCP: JavaScript injection through single-quoted tool arguments (backslash not escaped)"
+    },
+    {
+      "ghsa": "GHSA-833v-v58w-294h",
+      "cve": "CVE-2026-76807",
+      "published": "2026-11-19",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-346",
+        "CWE-350"
+      ],
+      "packages": [
+        "npm/@doist/todoist-mcp"
+      ],
+      "summary": "Todoist MCP Server: Browser DNS rebinding lets websites write and delete Todoist data through local MCP server"
+    },
+    {
+      "ghsa": "GHSA-m932-63jc-4jqq",
+      "cve": "CVE-2026-130007",
+      "published": "2026-11-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "go/github.com/reza-gholizade/k8s-mcp-server"
+      ],
+      "summary": "k8s-mcp-server: Missing authentication on default SSE/HTTP transport allows unauthenticated Kubernetes tool execution"
+    },
+    {
+      "ghsa": "GHSA-mx6p-3fg7-v6pj",
+      "cve": "CVE-2026-77283",
+      "published": "2026-11-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-350"
+      ],
+      "packages": [
+        "npm/obsidian-sync-mcp"
+      ],
+      "summary": "obsidian-sync-mcp: Missing Host/Origin validation lets a public website drive a victim's Obsidian vault via DNS rebinding (no-auth mode)"
+    },
+    {
+      "ghsa": "GHSA-q433-mp6c-8v4f",
+      "cve": "CVE-2026-130008",
+      "published": "2026-11-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-89",
+        "CWE-863"
+      ],
+      "packages": [
+        "go/github.com/StacklokLabs/sqlite-mcp"
+      ],
+      "summary": "sqlite-mcp: Read-only mode bypass via statement chaining and SQL injection in describe_table"
+    },
+    {
+      "ghsa": "GHSA-qx49-fqc8-xw99",
+      "cve": "CVE-2026-115563",
+      "published": "2026-11-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-345",
+        "CWE-522"
+      ],
+      "packages": [
+        "pip/mcp"
+      ],
+      "summary": "Model Context Protocol Python SDK: OAuth client could send credentials to an authorization server chosen by the MCP server"
+    },
+    {
+      "ghsa": "GHSA-r7wg-f7r2-8wf7",
+      "cve": "CVE-2026-76818",
+      "published": "2026-11-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-494"
+      ],
+      "packages": [
+        "pip/axon-mcp"
+      ],
+      "summary": "Axon: Download of Code Without Integrity Check in axon-mcp"
+    },
+    {
+      "ghsa": "GHSA-w42c-h7hr-f67p",
+      "cve": "CVE-2026-62964",
+      "published": "2026-11-19",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "packages": [
+        "go/github.com/zzet/gortex"
+      ],
+      "summary": "Gortex: Arbitrary file write / repo-confinement escape in `write_file` / `edit_file` / `move_inline` MCP tools → code execution"
+    },
+    {
+      "ghsa": "GHSA-24pw-rf5p-mgp7",
+      "cve": "CVE-2026-77318",
+      "published": "2026-11-20",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306"
+      ],
+      "packages": [
+        "pip/jupyter-mcp-server"
+      ],
+      "summary": "Jupyter MCP Server: Unauthenticated management routes can hijack the Jupyter backend in standalone HTTP mode"
+    },
+    {
+      "ghsa": "GHSA-9x8x-crjq-g64h",
+      "cve": "CVE-2026-77359",
+      "published": "2026-11-20",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-350"
+      ],
+      "packages": [
+        "pip/jupyter-mcp-server"
+      ],
+      "summary": "Jupyter MCP Server: Browser DNS rebinding can hijack the Jupyter backend through management routes"
+    },
+    {
+      "ghsa": "GHSA-c4hm-4h84-2cf3",
+      "cve": "CVE-2026-59726",
+      "published": "2026-11-24",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78",
+        "CWE-306",
+        "CWE-942"
+      ],
+      "packages": [
+        "npm/ruflo"
+      ],
+      "summary": "ruflo MCP bridge allows unauthenticated remote code execution in default Docker Compose deployments"
+    },
+    {
+      "ghsa": "GHSA-4jx9-2fwj-pg4j",
+      "cve": "CVE-2026-77383",
+      "published": "2026-11-30",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/mcp-ssh-manager"
+      ],
+      "summary": "mcp-ssh-manager: Command injection in database helpers (ssh_db_list / ssh_db_dump / ssh_db_import)"
+    },
+    {
+      "ghsa": "GHSA-f8rf-rcrx-h6r9",
+      "cve": "CVE-2026-137189",
+      "published": "2026-11-30",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-346"
+      ],
+      "packages": [
+        "pip/jupyter-mcp-server"
+      ],
+      "summary": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix"
+    },
+    {
+      "ghsa": "GHSA-mf4q-589h-8gwx",
+      "cve": "CVE-2026-137184",
+      "published": "2026-11-30",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-214"
+      ],
+      "packages": [
+        "npm/@imrrd/powershell-mcp",
+        "npm/powershell-mcp"
+      ],
+      "summary": "PowerShell MCP: WinRM credentials exposed in spawned PowerShell command line"
+    },
+    {
+      "ghsa": "GHSA-qwwm-vrm9-4mw8",
+      "cve": "CVE-2026-129995",
+      "published": "2026-11-30",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/mcp-ssh-manager"
+      ],
+      "summary": "mcp-ssh-manager: Remote code execution (RCE) via command injection in the backup subsystem"
+    },
+    {
+      "ghsa": "GHSA-2vj2-hwgx-6f23",
+      "cve": "CVE-2026-114496",
+      "published": "2026-12-01",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-88"
+      ],
+      "packages": [
+        "npm/codebase-memory-mcp",
+        "pip/codebase-memory-mcp"
+      ],
+      "summary": "codebase-memory-mcp: git option injection through base_branch in detect_changes allows writing a file outside the project"
+    },
+    {
+      "ghsa": "GHSA-5xhm-p3jx-2fmc",
+      "cve": "CVE-2026-137187",
+      "published": "2026-12-01",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "npm/@zereight/mcp-gitlab"
+      ],
+      "summary": "@zereight/mcp-gitlab gitlab_api_request: Project allowlist is silently skipped for any GitLab API path that has no parseable project ID"
+    },
+    {
+      "ghsa": "GHSA-8xwq-xv2x-853r",
+      "cve": "CVE-2026-114495",
+      "published": "2026-12-01",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-190",
+        "CWE-681",
+        "CWE-787"
+      ],
+      "packages": [
+        "npm/codebase-memory-mcp",
+        "pip/codebase-memory-mcp"
+      ],
+      "summary": "codebase-memory-mcp: Heap buffer overflow on artifact import via int-truncated decompression capacity"
+    },
+    {
+      "ghsa": "GHSA-cjhf-76h2-4hwg",
+      "cve": "CVE-2026-114499",
+      "published": "2026-12-01",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-400",
+        "CWE-1333"
+      ],
+      "packages": [
+        "npm/codebase-memory-mcp",
+        "pip/codebase-memory-mcp"
+      ],
+      "summary": "codebase-memory-mcp: Catastrophic backtracking in .gitignore glob matching lets a repository stall the indexer"
+    },
+    {
+      "ghsa": "GHSA-r2qv-x3rg-p49m",
+      "cve": "CVE-2026-114497",
+      "published": "2026-12-01",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-862"
+      ],
+      "packages": [
+        "npm/codebase-memory-mcp",
+        "pip/codebase-memory-mcp"
+      ],
+      "summary": "codebase-memory-mcp: UI process-kill route skipped the ownership check on Windows, allowing termination of arbitrary processes"
+    },
+    {
+      "ghsa": "GHSA-r32g-3hfv-h4jj",
+      "cve": "CVE-2026-137188",
+      "published": "2026-12-01",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/@pinepaper.studio/mcp-server"
+      ],
+      "summary": "PinePaper MCP: Server-side request forgery in URL fetching"
+    },
+    {
+      "ghsa": "GHSA-vpgh-g3jg-ggx9",
+      "cve": "CVE-2026-114494",
+      "published": "2026-12-01",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-121",
+        "CWE-787"
+      ],
+      "packages": [
+        "npm/codebase-memory-mcp",
+        "pip/codebase-memory-mcp"
+      ],
+      "summary": "codebase-memory-mcp: Stack out-of-bounds write in query_graph via a RETURN or WITH clause with more than 32 items"
+    },
+    {
+      "ghsa": "GHSA-wfmg-598x-58c5",
+      "cve": "CVE-2026-141546",
+      "published": "2026-12-03",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "pip/kicad-mcp-pro"
+      ],
+      "summary": "KiCad MCP Pro: Variant export tools write outside KICAD_MCP_WORKSPACE_ROOT via unvalidated variant and output_name arguments"
+    },
+    {
+      "ghsa": "GHSA-x88r-fhx7-52h6",
+      "cve": "CVE-2026-62970",
+      "published": "2026-12-07",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306",
+        "CWE-639",
+        "CWE-862"
+      ],
+      "packages": [
+        "pip/nextcloud-mcp-server"
+      ],
+      "summary": "Nextcloud MCP Server: Unauthenticated cross-user scope tampering & disclosure on the user-management API (`/users/{id}/scopes` & `/access`)"
+    },
+    {
+      "ghsa": "GHSA-7fcv-4hr6-54fw",
+      "cve": "CVE-2026-108391",
+      "published": "2026-12-08",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-306",
+        "CWE-1327"
+      ],
+      "packages": [
+        "npm/@mobilenext/mobile-mcp"
+      ],
+      "summary": "Mobile Next: HTTP server mode is reachable from the network without authentication"
+    },
+    {
+      "ghsa": "GHSA-h8wf-g76c-wjwg",
+      "cve": "CVE-2026-67534",
+      "published": "2026-12-08",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "npm/frontmcp"
+      ],
+      "summary": "frontmcp install writes outside ~/.frontmcp via manifest name path traversal"
+    },
+    {
+      "ghsa": "GHSA-8xjg-jpfh-5257",
+      "cve": "CVE-2026-95854",
+      "published": "2026-12-09",
+      "severity": "medium",
+      "weaknesses": [
+        "CWE-269",
+        "CWE-693"
+      ],
+      "packages": [
+        "npm/@circleci/mcp-server-circleci"
+      ],
+      "summary": "CircleCI MCP Server: Missing destructiveHint annotations on destructive MCP tools"
+    },
+    {
+      "ghsa": "GHSA-jwj7-74jh-p5c4",
+      "cve": "CVE-2026-95855",
+      "published": "2026-12-09",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-346",
+        "CWE-918"
+      ],
+      "packages": [
+        "npm/@circleci/mcp-server-circleci"
+      ],
+      "summary": "CircleCI MCP Server: DNS rebinding allows invocation of MCP tools using the server-held PAT"
+    },
+    {
+      "ghsa": "GHSA-m9x7-h9px-p447",
+      "cve": "CVE-2026-95856",
+      "published": "2026-12-09",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-78"
+      ],
+      "packages": [
+        "npm/@circleci/mcp-server-circleci"
+      ],
+      "summary": "CircleCI MCP Server: Unauthenticated command injection in run_evaluation_tests leads to RCE in the CircleCI runner"
+    },
+    {
+      "ghsa": "GHSA-4pxc-9x5p-39fc",
+      "cve": "CVE-2026-95857",
+      "published": "2026-12-11",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-22"
+      ],
+      "packages": [
+        "npm/@circleci/mcp-server-circleci"
+      ],
+      "summary": "CircleCI MCP Server: Path Traversal / Arbitrary File Write"
+    },
+    {
+      "ghsa": "GHSA-hvvp-67p3-j379",
+      "cve": "CVE-2026-67532",
+      "published": "2026-12-11",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-287"
+      ],
+      "packages": [
+        "npm/@frontmcp/auth",
+        "npm/@frontmcp/sdk"
+      ],
+      "summary": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`"
+    },
+    {
+      "ghsa": "GHSA-xv5j-cwgj-22r4",
+      "cve": "CVE-2026-95858",
+      "published": "2026-12-11",
+      "severity": "critical",
+      "weaknesses": [
+        "CWE-287",
+        "CWE-1327"
+      ],
+      "packages": [
+        "npm/@circleci/mcp-server-circleci"
+      ],
+      "summary": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)"
+    },
+    {
+      "ghsa": "GHSA-56qh-7rgp-wfgr",
+      "cve": "CVE-2026-85735",
+      "published": "2026-12-22",
+      "severity": "high",
+      "weaknesses": [
+        "CWE-78",
+        "CWE-88",
+        "CWE-184"
+      ],
+      "packages": [
+        "pip/mcp-shell-server"
+      ],
+      "summary": "mcp-shell-server: Allowlisted `git` permits arbitrary command execution via unfiltered `git -c` config keys (core.fsmonitor, diff.external)"
+    }
+  ]
+}
