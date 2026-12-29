@@ -29,6 +29,7 @@ export class NoteIndex {
   readonly #folder: NotesFolder
   #snapshot = buildSnapshot([])
   #latest: Promise<Snapshot> = Promise.resolve(this.#snapshot)
+  #waiting: Promise<Snapshot> | undefined
   #runningRefreshes = 0
   #refreshedAt = Number.NEGATIVE_INFINITY
 
@@ -42,14 +43,19 @@ export class NoteIndex {
   }
 
   refresh(): Promise<Snapshot> {
+    if (this.#waiting) return this.#waiting
     this.#runningRefreshes++
     const earlierRefresh = this.#latest.catch(() => {})
     this.#latest = earlierRefresh
-      .then(() => this.#scan())
+      .then(() => {
+        this.#waiting = undefined
+        return this.#scan()
+      })
       .finally(() => {
         this.#runningRefreshes--
         this.#refreshedAt = performance.now()
       })
+    this.#waiting = this.#latest
     this.#latest.catch(() => {})
     return this.#latest
   }

@@ -43,11 +43,12 @@ export class EmbeddingModel {
   }
 
   #request(input: string[]): Promise<Response> {
-    const headers = new Headers({ 'content-type': 'application/json' })
-    if (this.#key) headers.set('authorization', `Bearer ${this.#key}`)
     return fetch(`${this.#address}/embeddings`, {
       method: 'POST',
-      headers,
+      headers: {
+        'content-type': 'application/json',
+        ...(this.#key && { authorization: `Bearer ${this.#key}` })
+      },
       body: JSON.stringify({ model: this.#model, input }),
       redirect: 'manual',
       signal: AbortSignal.timeout(requestTimeout)

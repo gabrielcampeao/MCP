@@ -103,9 +103,10 @@ async function measureChangingFolder(folder: LoadFolder) {
   }
   const writing = writer()
   const flags = [...searchFor(folder), '--load-concurrency', '32', '--load-duration', '30']
-  const summary = await withServer(copy, ({ url }) => sendLoad([url], flags))
-  isOver = true
-  await writing
+  const summary = await withServer(copy, ({ url }) => sendLoad([url], flags)).finally(() => {
+    isOver = true
+    return writing
+  })
   await rm(copy, { recursive: true })
   return { ...condense(summary), changes }
 }
@@ -115,8 +116,9 @@ async function measureRudeClients(folder: LoadFolder) {
     const flags = [...searchFor(folder), '--load-concurrency', '32', '--load-duration', '30']
     let isOver = false
     const rude = sendRudeRequests(server.url, () => isOver)
-    const summary = await sendLoad([server.url], flags)
-    isOver = true
+    const summary = await sendLoad([server.url], flags).finally(() => {
+      isOver = true
+    })
     const rudeRequests = await rude
     await searchOnce(server.url)
     return { politeClients: condense(summary), rudeRequests, isRunning: server.isRunning }

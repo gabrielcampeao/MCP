@@ -35,6 +35,19 @@ export class ChatModel {
     return new ChatModel({ url: MODEL_URL, name: MODEL_NAME, key: MODEL_KEY })
   }
 
+  async countTokens(messages: Message[], tools: object[] = []): Promise<number> {
+    const response = await this.#request({
+      model: this.name,
+      messages,
+      ...(tools.length > 0 && { tools }),
+      max_tokens: 1
+    })
+    if (!response.ok) throw new Error(await this.#explainFailure(response))
+    const { usage } = (await response.json()) as Reply
+    if (!usage) throw new Error('The model did not report how many tokens it read')
+    return usage.prompt_tokens
+  }
+
   async complete(messages: Message[], tools: object[] = []): Promise<Completion> {
     const response = await this.#request({
       model: this.name,
@@ -56,11 +69,12 @@ export class ChatModel {
   }
 
   #request(body: object): Promise<Response> {
-    const headers = new Headers({ 'content-type': 'application/json' })
-    if (this.#key) headers.set('authorization', `Bearer ${this.#key}`)
     return fetch(`${this.#address}/chat/completions`, {
       method: 'POST',
-      headers,
+      headers: {
+        'content-type': 'application/json',
+        ...(this.#key && { authorization: `Bearer ${this.#key}` })
+      },
       body: JSON.stringify(body),
       redirect: 'manual'
     }).catch(() => {

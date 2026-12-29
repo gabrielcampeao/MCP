@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { promisify } from 'node:util'
+import { getDefaultEnvironment } from '@modelcontextprotocol/client/stdio'
 
 export type Latency = { p50: number; p95: number; p99: number; max: number }
 export type LoadSummary = {
@@ -29,7 +30,10 @@ export const inspectorVersion: string = version
 export async function sendLoad(target: string[], flags: string[]): Promise<LoadSummary> {
   const call = ['--protocol-era', 'modern', '--method', 'tools/call', '--load', ...flags]
   const args = [program, '--cli', ...target, ...call, '--format', 'json', '--quiet']
-  const { stdout } = await run(process.execPath, args, { maxBuffer: 2 ** 26 })
+  const { stdout } = await run(process.execPath, args, {
+    env: getDefaultEnvironment(),
+    maxBuffer: 2 ** 26
+  })
   return JSON.parse(stdout).result
 }
 

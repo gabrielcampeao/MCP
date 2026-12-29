@@ -47,6 +47,11 @@ Claude Code reads the same `.mcp.json`, and Gemini CLI accepts the same shape in
 | `--write`          | Adds the `add_note` tool. Works over stdio only        |
 | `--http <port>`    | Serves `http://127.0.0.1:<port>/mcp` in place of stdio |
 
+## Limits
+
+- A note of more than 4 MB, or with more than 10,000 pieces, stays out of the list and of the search. The search says how many notes it left out.
+- `read_note` returns at most 20,000 characters at a time and says how to ask for the rest.
+
 ## Search by meaning
 
 By default the search compares words. With an embedding model it also compares meaning, so it finds a note written in other words or in another language. The server uses any address that speaks the OpenAI embeddings format. This example runs [Qwen3 Embedding](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF) on your own computer:

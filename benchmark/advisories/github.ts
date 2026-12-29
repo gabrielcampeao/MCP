@@ -8,6 +8,7 @@ export type Advisory = {
   vulnerabilities: { package: { ecosystem: string; name: string } | null }[] | null
 }
 
+const apiAddress = 'https://api.github.com'
 const nextPage = /<([^>]+)>; rel="next"/
 
 export async function* readAdvisories(from: string, to: string): AsyncGenerator<Advisory> {
@@ -23,11 +24,14 @@ export async function* readAdvisories(from: string, to: string): AsyncGenerator<
     published: `${from}..${to}`,
     per_page: '100'
   })
-  let address: string | undefined = `https://api.github.com/advisories?${filters}`
+  let address: string | undefined = `${apiAddress}/advisories?${filters}`
   while (address) {
     const response: Response = await fetch(address, { headers, redirect: 'error' })
     if (!response.ok) throw new Error(`GitHub answered ${response.status}`)
     yield* (await response.json()) as Advisory[]
-    address = response.headers.get('link')?.match(nextPage)?.[1]
+    const next = response.headers.get('link')?.match(nextPage)?.[1]
+    if (next && new URL(next).origin !== apiAddress)
+      throw new Error('GitHub sent an unknown address')
+    address = next
   }
 }

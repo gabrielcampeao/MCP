@@ -11,6 +11,7 @@ type Text = { _id: string; title?: string; text: string }
 const workFolder = join(dataFolder, 'load')
 const answersFolder = join(import.meta.dirname, '..', 'answers')
 const collections = ['scifact', 'nfcorpus']
+const safeId = /^[\w-]+$/
 
 export async function prepareFolders(): Promise<LoadFolder[]> {
   await mkdir(workFolder, { recursive: true })
@@ -57,6 +58,7 @@ async function writeAbstracts(collection: string, target: string) {
   await mkdir(target, { recursive: true })
   const texts = await readJsonLines<Text>(join(dataFolder, collection, 'corpus.jsonl'))
   for (const { _id, title, text } of texts) {
+    if (!safeId.test(_id)) throw new Error(`${collection} has an id that cannot be a file name`)
     await writeFile(join(target, `${_id}.md`), title ? `# ${title}\n\n${text}\n` : `${text}\n`)
   }
 }
