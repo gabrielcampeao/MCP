@@ -1,11 +1,11 @@
 # Use the server in your application
 
-The server works in any application that speaks MCP. Use absolute paths, because the application may start in another folder.
+The server works in any application that speaks MCP. It needs absolute paths, because the application may start in another folder. In the commands below `$PWD` fills them in, so run them inside the folder of this repository.
 
 ## Claude Code
 
 ```bash
-claude mcp add --transport stdio fieldnotes -- node /path/to/MCP/src/main.ts --notes /path/to/notes
+claude mcp add --transport stdio fieldnotes -- node "$PWD/src/server/main.ts" --notes "$PWD/notes"
 ```
 
 Tested with version 2.1.358 on December 25, 2026. It connected with revision 2026-07-28 of the protocol, called `search_notes` and answered with the name of the note.
@@ -13,7 +13,7 @@ Tested with version 2.1.358 on December 25, 2026. It connected with revision 202
 ## Gemini CLI
 
 ```bash
-gemini mcp add --scope user fieldnotes node /path/to/MCP/src/main.ts -- --notes /path/to/notes
+gemini mcp add --scope user fieldnotes node "$PWD/src/server/main.ts" -- --notes "$PWD/notes"
 ```
 
 Tested with version 0.74.1 on December 25, 2026. `gemini mcp list` shows the server as connected, with revision 2025-11-25 of the protocol. The folder you are in has to be trusted, otherwise Gemini CLI keeps every server disabled. I did not ask a question through it, because that needs a Google account.
@@ -27,7 +27,7 @@ Save this as `.mcp.json` in the root of your project:
   "mcpServers": {
     "fieldnotes": {
       "command": "node",
-      "args": ["/path/to/MCP/src/main.ts", "--notes", "/path/to/notes"]
+      "args": ["/path/to/MCP/src/server/main.ts", "--notes", "/path/to/notes"]
     }
   }
 }
@@ -41,11 +41,11 @@ Claude Code reads the same `.mcp.json`, and Gemini CLI accepts the same shape in
 
 ## Options of the server
 
-| Option | Effect |
-| --- | --- |
-| `--notes <folder>` | The folder to serve. Required |
-| `--write` | Adds the `add_note` tool. Works over stdio only |
-| `--http <port>` | Serves `http://127.0.0.1:<port>/mcp` in place of stdio |
+| Option             | Effect                                                 |
+| ------------------ | ------------------------------------------------------ |
+| `--notes <folder>` | The folder to serve. Required                          |
+| `--write`          | Adds the `add_note` tool. Works over stdio only        |
+| `--http <port>`    | Serves `http://127.0.0.1:<port>/mcp` in place of stdio |
 
 ## Search by meaning
 
@@ -57,11 +57,11 @@ llama-server -m Qwen3-Embedding-0.6B-Q8_0.gguf --embedding --pooling last --port
 
 Then set these variables where the server starts:
 
-| Variable | What it is |
-| --- | --- |
-| `EMBED_URL` | The address, for example `http://127.0.0.1:8089/v1`. Without it the search compares words only |
-| `EMBED_MODEL` | The name of the model |
-| `EMBED_KEY` | The key, if the address needs one |
+| Variable       | What it is                                                                                                                                                                                            |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EMBED_URL`    | The address, for example `http://127.0.0.1:8089/v1`. Without it the search compares words only                                                                                                        |
+| `EMBED_MODEL`  | The name of the model                                                                                                                                                                                 |
+| `EMBED_KEY`    | The key, if the address needs one                                                                                                                                                                     |
 | `EMBED_PREFIX` | Text to put before each question. Some models expect one. For Qwen3 Embedding it is `Instruct: Given a web search query, retrieve relevant passages that answer the query`, a line break and `Query:` |
 
 In a JSON file they go in `env`, next to `command` and `args`:
@@ -86,11 +86,11 @@ Privacy:
 
 `npm run ask -- "your question"` reads the address of the model from `MODEL_URL`, its name from `MODEL_NAME` and, if there is one, its key from `MODEL_KEY`.
 
-| Option | Effect |
-| --- | --- |
-| `--notes <folder>` | The folder to ask about. The default is `notes` |
-| `--write` | Lets the model propose notes. You approve each one |
-| `--log <file>` | Records the messages between the client and the server |
+| Option             | Effect                                                 |
+| ------------------ | ------------------------------------------------------ |
+| `--notes <folder>` | The folder to ask about. The default is `notes`        |
+| `--write`          | Lets the model propose notes. You approve each one     |
+| `--log <file>`     | Records the messages between the client and the server |
 
 The host passes the `EMBED_` variables on to the server.
 

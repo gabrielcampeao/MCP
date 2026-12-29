@@ -18,20 +18,22 @@ This repository has a small MCP server, written in TypeScript, that lets a model
 
 This is a real run. The model searched the notes and said which file the answer came from.
 
+[Results](#does-it-help) | [How it works](#how-it-works) | [Try it](#try-it) | [The harness](#the-harness-the-program-in-the-middle) | [Old and new MCP](#the-old-mcp-and-the-new-one) | [History](#how-we-got-here) | [Papers](#papers-worth-reading) | [Safety](#safety) | [Limits](#limits)
+
 ## Does it help?
 
-Yes. I asked the same model (Qwen3 4B) 40 questions about MCP in three ways. For 10 of them the notes have no answer, and the right reply is to say so.
+Yes. I asked the same model (Qwen3 4B) 84 questions about the official MCP documentation, which is too long to paste into it. Some use the words of the text, some use other words, some are in Portuguese, and 12 have no answer there. For those the right reply is to say so.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/results-dark.png">
-  <img src="docs/images/results-light.png" alt="Right answers out of 40 and tokens read per question. Model alone: 10 and 49. With this server: 38 and 1,642. With all the notes pasted in: 40 and 3,597.">
+  <img src="docs/images/results-light.png" alt="Right answers out of 84. Model alone: 18. With this server, search by words: 52. With this server, search by words and meaning: 61. By kind, alone: 2 of 24 in the same words, 3 of 24 in other words, 2 of 24 in Portuguese and 11 of 12 not in the text. By words: 24, 4, 13 and 11. By words and meaning: 23, 7, 20 and 11.">
 </picture>
 
-With the server, the right answers went from 10 to 38. Tokens are the pieces of text a model reads, and more tokens cost more.
+With the server, the right answers went from 18 to 52, and to 61 with the [search by meaning](docs/use-it.md#search-by-meaning) turned on. Questions in other words are still the weak point.
 
-Pasting everything also works here, because the folder has only seven short notes. The gap of two answers may be chance. But pasting costs twice as many tokens, and the cost grows with every note you add. The server sends only the parts that match.
+In a smaller test, with 40 questions about the seven notes of this repository, the model got 10 alone and 38 with the server. Pasting all the notes got 40, but the model read twice as much text, and that grows with every note you add. The server sends only the parts that match.
 
-[How I measured it, with every answer](docs/testing.md#evaluation)
+[How I measured it, with every answer](docs/testing.md)
 
 ## How it works
 
@@ -49,6 +51,52 @@ Pasting everything also works here, because the folder has only seven short note
 
 MCP covers steps 4 and 5, and also how the app gets the list of tools from the server. The model never touches your files. It can only ask, and the app decides.
 
+## Try it
+
+You need [Node.js](https://nodejs.org) 22.18 or later.
+
+```bash
+git clone https://github.com/gabrielcampeao/MCP.git
+cd MCP
+npm ci
+```
+
+Search the notes without a model, using the official MCP Inspector:
+
+```bash
+npx @modelcontextprotocol/inspector --cli node src/server/main.ts --notes notes --method tools/call --tool-name search_notes --tool-arg "query=who created MCP"
+```
+
+Add it to Claude Code. Run this inside the folder, because `$PWD` fills in the full path:
+
+```bash
+claude mcp add --transport stdio fieldnotes -- node "$PWD/src/server/main.ts" --notes "$PWD/notes"
+```
+
+Or ask a model that runs on your computer. This example uses [llama.cpp](https://github.com/ggml-org/llama.cpp) and [Qwen3 4B](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF):
+
+```bash
+llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf --alias qwen3-4b --port 8088 --jinja
+```
+
+Then, in another terminal:
+
+```bash
+export MODEL_URL=http://127.0.0.1:8088/v1 MODEL_NAME=qwen3-4b
+npm run ask -- "What is tool poisoning?"
+```
+
+It also works in Gemini CLI, VS Code and any other application that speaks MCP. [All the options](docs/use-it.md)
+
+## What is worth a look
+
+| If you want to see                                        | Open                                     |
+| --------------------------------------------------------- | ---------------------------------------- |
+| The tools the model can use                               | [`src/server/tools`](src/server/tools)   |
+| How a model and a server work together, in one short file | [`src/host/agent.ts`](src/host/agent.ts) |
+| The search, written from scratch                          | [`src/search`](src/search)               |
+| What I chose and what it costs                            | [`docs/decisions.md`](docs/decisions.md) |
+
 ## Why a standard
 
 <picture>
@@ -60,7 +108,7 @@ Without MCP, each app needs its own code for each service. With MCP, a server is
 
 ## The harness, the program in the middle
 
-The app in those steps has a name. People who build agents call it the harness, and the MCP specification calls it the host. It is the program around the model: it keeps the conversation, offers the tools, runs them and decides when to stop. Claude Code and Codex are harnesses. The one in this repository is two short files: [`src/host.ts`](src/host.ts) connects to the server and talks to you, and [`src/agent.ts`](src/agent.ts) runs the conversation with the model.
+The app in those steps has a name. People who build agents call it the harness, and the MCP specification calls it the host. It is the program around the model: it keeps the conversation, offers the tools, runs them and decides when to stop. Claude Code and Codex are harnesses. The one in this repository is in [`src/host`](src/host): `main.ts` talks to you, `connection.ts` connects to the server, and `agent.ts` runs the conversation with the model.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/conversation-dark.png">
@@ -94,15 +142,15 @@ This matters when a server has many users and runs in several copies. The same s
   <img src="docs/images/handshake-light.png" alt="Up to 2025-11-25 a tool call takes five messages: initialize, result, notifications/initialized, tools/call and result. Since 2026-07-28 it takes two: tools/call and complete.">
 </picture>
 
-| | Before, up to 2025-11-25 | Now, 2026-07-28 |
-| --- | --- | --- |
-| First message | `initialize`, to agree on a version | Any request. It already says its version |
-| Memory | The server could keep a session | The protocol has no session |
+|                                    | Before, up to 2025-11-25                    | Now, 2026-07-28                                                                 |
+| ---------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------- |
+| First message                      | `initialize`, to agree on a version         | Any request. It already says its version                                        |
+| Memory                             | The server could keep a session             | The protocol has no session                                                     |
 | Asking you something in the middle | The server sent its own question to the app | The server answers "I need this first", and the app calls again with your reply |
-| Connection drops | The app could pick up a broken stream | The app sends the request again |
-| Long tasks | Experimental, inside the protocol | An optional extension |
+| Connection drops                   | The app could pick up a broken stream       | The app sends the request again                                                 |
+| Long tasks                         | Experimental, inside the protocol           | An optional extension                                                           |
 
-The old version did not stop working. Many apps still use it, so this server answers both, and [the tests](test/server.test.ts) run with each one. The [official announcement](https://blog.modelcontextprotocol.io/posts/2026-07-28/) explains the reasons, and [this page](docs/how-it-works.md#what-changed-in-july-2026) has more detail.
+The old version did not stop working. Many apps still use it, so this server answers both. The [official announcement](https://blog.modelcontextprotocol.io/posts/2026-07-28/) explains the reasons, and [this page](docs/how-it-works.md#what-changed-in-july-2026) has more detail.
 
 ## How we got here
 
@@ -119,16 +167,16 @@ The harness then became a subject of its own. In December 2026 a study compared 
 
 ## Papers worth reading
 
-| Paper | Why read it |
-| --- | --- |
-| [Attention Is All You Need](https://arxiv.org/abs/1706.03762), 2017 | Introduces the Transformer, the design behind today's language models |
-| [ReAct](https://arxiv.org/abs/2210.03629), 2022 | The loop of reasoning and acting that agents use |
-| [Toolformer](https://arxiv.org/abs/2302.04761), 2023 | A model teaches itself when to call a tool |
-| [SWE-agent](https://arxiv.org/abs/2405.15793), 2024 | Better tools and commands around the model make it solve more |
-| [HarnessTax](https://arxiv.org/abs/2612.05657), 2026 | What a harness adds to the cost, measured with eight models |
-| [RAG-MCP](https://arxiv.org/abs/2505.03275), 2025 | Too many tools confuse the model, and searching for the right ones first helps |
-| [Not what you've signed up for](https://arxiv.org/abs/2302.12173), 2023 | The attack that hides orders in the text a model reads |
-| [MCPTox](https://arxiv.org/abs/2508.14925), 2025 | The same trick, hidden in the description of an MCP tool |
+| Paper                                                                   | Why read it                                                                    |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [Attention Is All You Need](https://arxiv.org/abs/1706.03762), 2017     | Introduces the Transformer, the design behind today's language models          |
+| [ReAct](https://arxiv.org/abs/2210.03629), 2022                         | The loop of reasoning and acting that agents use                               |
+| [Toolformer](https://arxiv.org/abs/2302.04761), 2023                    | A model teaches itself when to call a tool                                     |
+| [SWE-agent](https://arxiv.org/abs/2405.15793), 2024                     | Better tools and commands around the model make it solve more                  |
+| [HarnessTax](https://arxiv.org/abs/2612.05657), 2026                    | What a harness adds to the cost, measured with eight models                    |
+| [RAG-MCP](https://arxiv.org/abs/2505.03275), 2025                       | Too many tools confuse the model, and searching for the right ones first helps |
+| [Not what you've signed up for](https://arxiv.org/abs/2302.12173), 2023 | The attack that hides orders in the text a model reads                         |
+| [MCPTox](https://arxiv.org/abs/2508.14925), 2025                        | The same trick, hidden in the description of an MCP tool                       |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/studies-dark.png">
@@ -137,56 +185,11 @@ The harness then became a subject of its own. In December 2026 a study compared 
 
 Each line of the picture measures a different thing, so do not compare one with another. [All the papers, with what each one found](docs/history-and-papers.md#papers)
 
-## Try it
-
-You need [Node.js](https://nodejs.org) 22.18 or later.
-
-```bash
-git clone https://github.com/gabrielcampeao/MCP.git
-cd MCP
-npm ci
-```
-
-Search the notes without a model, using the official MCP Inspector:
-
-```bash
-npx @modelcontextprotocol/inspector --cli node src/main.ts --notes notes --method tools/call --tool-name search_notes --tool-arg "query=who created MCP"
-```
-
-Add it to Claude Code, with the full path of the folder:
-
-```bash
-claude mcp add --transport stdio fieldnotes -- node /path/to/MCP/src/main.ts --notes /path/to/MCP/notes
-```
-
-Or ask a model that runs on your computer. This example uses [llama.cpp](https://github.com/ggml-org/llama.cpp) and [Qwen3 4B](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF):
-
-```bash
-llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf --alias qwen3-4b --port 8088 --jinja
-```
-
-Then, in another terminal:
-
-```bash
-export MODEL_URL=http://127.0.0.1:8088/v1 MODEL_NAME=qwen3-4b
-npm run ask -- "What is tool poisoning?"
-```
-
-[More applications and options](docs/use-it.md)
-
-## What is worth a look
-
-| If you want to see | Open |
-| --- | --- |
-| The tools the model can use | [`src/server.ts`](src/server.ts) |
-| How a model and a server work together, in one short file | [`src/agent.ts`](src/agent.ts) |
-| The search, written from scratch | [`src/notebook.ts`](src/notebook.ts) |
-| Tests that start the real server and talk to it | [`test/server.test.ts`](test/server.test.ts) |
-| What I chose and what it costs | [`docs/decisions.md`](docs/decisions.md) |
-
 ## Safety
 
 The server only reads, unless you start it with `--write`. Then it asks you first and shows exactly what it will save. Your app is the one that shows the question, so turn this on only in an app you trust.
+
+Your notes stay on your computer until an app sends a result to its model. The search by meaning is off by default. If you point it at a model on another computer, [all your notes and every question go there](docs/use-it.md#search-by-meaning).
 
 A text can also contain a sentence written to trick the model. The model reads the whole conversation as one text, so it may take that sentence for an order:
 
@@ -201,12 +204,12 @@ Two places can stop it. The harness can ask you before the call leaves, and the 
 
 - [How MCP works](docs/how-it-works.md), with every message of a real question
 - [History and papers](docs/history-and-papers.md), with sources
-- [How it was tested](docs/testing.md), with the results that did not pass
+- [How it was measured](docs/testing.md), with the results that did not pass
 - [Seven short notes](notes) about MCP, which are the same ones the server searches
 
 ## Limits
 
-- The search compares words. A question that shares no word with the notes finds nothing.
+- By default the search compares words, so a question that shares no word with the notes finds nothing. The [search by meaning](docs/use-it.md#search-by-meaning) finds other words, but it needs a second model.
 - The server can also run over HTTP, which has no login. Use it on your own computer only.
 - The results above come from one small model, and I wrote the questions.
 
