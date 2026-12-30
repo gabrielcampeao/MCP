@@ -2,10 +2,7 @@
 
 ## How we got here
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/history-dark.png">
-  <img src="images/history-light.png" alt="Two timelines side by side. The model and its harness: ReAct in October 2022, Toolformer in February 2023, function calling in June 2023, SWE-bench in October 2023, SWE-agent in May 2024, Claude Code in February 2025, the Codex harness explained in January 2026 and HarnessTax in December 2026. The protocol: the Language Server Protocol in June 2016, MCP announced in November 2024, OpenAI adopts it in March 2025, a neutral home in December 2025 and no more sessions in July 2026.">
-</picture>
+<img src="images/history.png" alt="Two timelines side by side. The model and its harness: ReAct in October 2022, Toolformer in February 2023, function calling in June 2023, SWE-bench in October 2023, SWE-agent in May 2024, Claude Code in February 2025, the Codex harness explained in January 2026 and HarnessTax in December 2026. The protocol: the Language Server Protocol in June 2016, MCP announced in November 2024, OpenAI adopts it in March 2025, a neutral home in December 2025 and no more sessions in July 2026.">
 
 ## The harness
 
@@ -20,10 +17,7 @@
 
 ## The protocol
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/timeline-dark.png">
-  <img src="images/timeline-light.png" alt="Timeline from November 2024 to July 2026 with the five revisions of the specification and the adoption by OpenAI, Google and the Linux Foundation.">
-</picture>
+<img src="images/timeline.png" alt="Timeline from November 2024 to July 2026 with the five revisions of the specification and the adoption by OpenAI, Google and the Linux Foundation.">
 
 MCP takes some inspiration from the Language Server Protocol, as [its specification](https://modelcontextprotocol.io/specification/2026-07-28) says. Microsoft, Red Hat and Codenvy [announced their work on it](https://code.visualstudio.com/blogs/2016/06/27/common-language-protocol) in June 2016. An editor that speaks it works with every language that has a server, and MCP does the same for AI applications and tools.
 
@@ -43,10 +37,7 @@ David Soria Parra and Justin Spahr-Summers created MCP at Anthropic, which [anno
 
 The numbers come from the abstract of each paper. [`notes/papers.md`](../notes/papers.md) lists the 13 that the server can search.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/studies-dark.png">
-  <img src="images/studies-light.png" alt="Results of five studies. SWE-agent: 12.5% of coding tasks solved. RAG-MCP: right tool chosen from 13.62% to 43.13% of the time. LiveMCPBench: the best model solves 78.95% of everyday tasks. MCPTox: 72.8% of attacks worked on the weakest agent. CaMeL: 77% of tasks solved with a strong defense and 84% without it.">
-</picture>
+<img src="images/studies.png" alt="Results of five studies. SWE-agent: 12.5% of coding tasks solved. RAG-MCP: right tool chosen from 13.62% to 43.13% of the time. LiveMCPBench: the best model solves 78.95% of everyday tasks. MCPTox: 72.8% of attacks worked on the weakest agent. CaMeL: 77% of tasks solved with a strong defense and 84% without it.">
 
 ### Models and the harness
 

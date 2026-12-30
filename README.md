@@ -1,8 +1,5 @@
 <h1>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/cover-dark.png">
-    <img src="docs/images/cover-light.png" alt="Model Context Protocol: how an AI model gets to use your files and tools">
-  </picture>
+  <img src="docs/images/cover.png" alt="Model Context Protocol: how an AI model gets to use your files and tools">
 </h1>
 
 English | [Português](README.pt-BR.md)
@@ -11,10 +8,7 @@ An AI model cannot open your files. The Model Context Protocol (MCP) is the stan
 
 This repository has a small MCP server, written in TypeScript, that lets a model search a folder of notes. It also has a terminal app to try it with a model on your own computer, and a guide that shows each message they exchange.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/question-dark.png">
-  <img src="docs/images/question-light.png" alt="Terminal: asked when OpenAI announced support for MCP, the model calls search_notes and answers March 26, 2025, citing history.md.">
-</picture>
+<img src="docs/images/question.png" alt="Terminal: asked when OpenAI announced support for MCP, the model calls search_notes and answers March 26, 2025, citing history.md.">
 
 This is a real run. The model searched the notes and said which file the answer came from.
 
@@ -24,10 +18,7 @@ This is a real run. The model searched the notes and said which file the answer 
 
 Yes. I asked the same model (Qwen3 4B) 84 questions about the official MCP documentation, which is too long to paste into it. Some use the words of the text, some use other words, some are in Portuguese, and 12 have no answer there. For those the right reply is to say so.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/results-dark.png">
-  <img src="docs/images/results-light.png" alt="Right answers out of 84. Model alone: 18. With this server, search by words: 52. With this server, search by words and meaning: 61. By kind, alone: 2 of 24 in the same words, 3 of 24 in other words, 2 of 24 in Portuguese and 11 of 12 not in the text. By words: 24, 4, 13 and 11. By words and meaning: 23, 7, 20 and 11.">
-</picture>
+<img src="docs/images/results.png" alt="Right answers out of 84. Model alone: 18. With this server, search by words: 52. With this server, search by words and meaning: 61. By kind, alone: 2 of 24 in the same words, 3 of 24 in other words, 2 of 24 in Portuguese and 11 of 12 not in the text. By words: 24, 4, 13 and 11. By words and meaning: 23, 7, 20 and 11.">
 
 With the server, the right answers went from 18 to 52, and to 61 with the [search by meaning](docs/use-it.md#search-by-meaning) turned on. Questions in other words are still the weak point.
 
@@ -37,10 +28,7 @@ In a smaller test, with 40 questions about the seven notes of this repository, t
 
 ## How it works
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/steps-dark.png">
-  <img src="docs/images/steps-light.png" alt="Six steps: you ask the app, the app sends the question and the list of tools to the model, the model asks to run search_notes, the app calls the MCP server, the server returns the result, and the app gives you the answer.">
-</picture>
+<img src="docs/images/steps.png" alt="Six steps: you ask the app, the app sends the question and the list of tools to the model, the model asks to run search_notes, the app calls the MCP server, the server returns the result, and the app gives you the answer.">
 
 1. You ask a question in an app, such as Claude Code.
 2. The app sends the model your question and a list of tools it may use.
@@ -99,10 +87,7 @@ It also works in Gemini CLI, VS Code and any other application that speaks MCP. 
 
 ## Why a standard
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/connectors-dark.png">
-  <img src="docs/images/connectors-light.png" alt="Without a standard, four apps and five services need 20 connectors. With MCP they need four clients and five servers, 9 pieces in total.">
-</picture>
+<img src="docs/images/connectors.png" alt="Without a standard, four apps and five services need 20 connectors. With MCP they need four clients and five servers, 9 pieces in total.">
 
 Without MCP, each app needs its own code for each service. With MCP, a server is written once and works in every app that speaks the protocol.
 
@@ -110,19 +95,13 @@ Without MCP, each app needs its own code for each service. With MCP, a server is
 
 The app in those steps has a name. People who build agents call it the harness, and the MCP specification calls it the host. It is the program around the model: it keeps the conversation, offers the tools, runs them and decides when to stop. Claude Code and Codex are harnesses. The one in this repository is in [`src/host`](src/host): `main.ts` talks to you, `connection.ts` connects to the server, and `agent.ts` runs the conversation with the model.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/conversation-dark.png">
-  <img src="docs/images/conversation-light.png" alt="The harness stands between the model and the MCP server. It asks the server for its tools, gives the model the question and the tool list, runs the tool the model asked for, adds the result and asks again, and shows the answer when the model asks for no tool.">
-</picture>
+<img src="docs/images/conversation.png" alt="The harness stands between the model and the MCP server. It asks the server for its tools, gives the model the question and the tool list, runs the tool the model asked for, adds the result and asks again, and shows the answer when the model asks for no tool.">
 
 The harness speaks two languages. With the model it uses the model's own API, and with the server it uses MCP. The model and the server never talk to each other.
 
 The model also forgets everything between one call and the next, so the harness sends the whole conversation again each time. This is what the model read to answer the question at the top of this page:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/context-dark.png">
-  <img src="docs/images/context-light.png" alt="What the model reads in each call. The first call has about 540 tokens and most are the rules and tool list of the server. The second has about 1,090: the same content again, plus the request and 5 sections of the notes.">
-</picture>
+<img src="docs/images/context.png" alt="What the model reads in each call. The first call has about 540 tokens and most are the rules and tool list of the server. The second has about 1,090: the same content again, plus the request and 5 sections of the notes.">
 
 Most of it came from the MCP server. Every tool on the list takes up tokens in every call, even a tool the model never uses.
 
@@ -130,17 +109,11 @@ Most of it came from the MCP server. Every tool on the list takes up tokens in e
 
 In July 2026 MCP had its [largest revision since launch](https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/), and it changed the way the two sides connect. Before, the app and the server introduced themselves first, and the server could keep a session to remember the app. Now there is no introduction and no session.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/sessions-dark.png">
-  <img src="docs/images/sessions-light.png" alt="Before, with a session open, every request had to reach the server copy that held it, or the copies had to share it. Now each request brings its version and what the app supports, so any copy can answer.">
-</picture>
+<img src="docs/images/sessions.png" alt="Before, with a session open, every request had to reach the server copy that held it, or the copies had to share it. Now each request brings its version and what the app supports, so any copy can answer.">
 
 This matters when a server has many users and runs in several copies. The same search shows the difference. It took five messages in the old version and takes two in the new one:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/handshake-dark.png">
-  <img src="docs/images/handshake-light.png" alt="Up to 2025-11-25 a tool call takes five messages: initialize, result, notifications/initialized, tools/call and result. Since 2026-07-28 it takes two: tools/call and complete.">
-</picture>
+<img src="docs/images/handshake.png" alt="Up to 2025-11-25 a tool call takes five messages: initialize, result, notifications/initialized, tools/call and result. Since 2026-07-28 it takes two: tools/call and complete.">
 
 |                                    | Before, up to 2025-11-25                    | Now, 2026-07-28                                                                 |
 | ---------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -154,10 +127,7 @@ The old version did not stop working. Many apps still use it, so this server ans
 
 ## How we got here
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/history-dark.png">
-  <img src="docs/images/history-light.png" alt="Two timelines side by side. The model and its harness: ReAct in October 2022, Toolformer in February 2023, function calling in June 2023, SWE-bench in October 2023, SWE-agent in May 2024, Claude Code in February 2025, the Codex harness explained in January 2026 and HarnessTax in December 2026. The protocol: the Language Server Protocol in June 2016, MCP announced in November 2024, OpenAI adopts it in March 2025, a neutral home in December 2025 and no more sessions in July 2026.">
-</picture>
+<img src="docs/images/history.png" alt="Two timelines side by side. The model and its harness: ReAct in October 2022, Toolformer in February 2023, function calling in June 2023, SWE-bench in October 2023, SWE-agent in May 2024, Claude Code in February 2025, the Codex harness explained in January 2026 and HarnessTax in December 2026. The protocol: the Language Server Protocol in June 2016, MCP announced in November 2024, OpenAI adopts it in March 2025, a neutral home in December 2025 and no more sessions in July 2026.">
 
 The idea behind MCP is older than AI agents. The Language Server Protocol, from 2016, let any code editor work with any programming language, and the MCP specification names it as an inspiration.
 
@@ -178,10 +148,7 @@ The harness then became a subject of its own. In December 2026 a study compared 
 | [Not what you've signed up for](https://arxiv.org/abs/2302.12173), 2023 | The attack that hides orders in the text a model reads                         |
 | [MCPTox](https://arxiv.org/abs/2508.14925), 2025                        | The same trick, hidden in the description of an MCP tool                       |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/studies-dark.png">
-  <img src="docs/images/studies-light.png" alt="Results of five studies. SWE-agent: 12.5% of coding tasks solved. RAG-MCP: right tool chosen from 13.62% to 43.13% of the time. LiveMCPBench: the best model solves 78.95% of everyday tasks. MCPTox: 72.8% of attacks worked on the weakest agent. CaMeL: 77% of tasks solved with a strong defense and 84% without it.">
-</picture>
+<img src="docs/images/studies.png" alt="Results of five studies. SWE-agent: 12.5% of coding tasks solved. RAG-MCP: right tool chosen from 13.62% to 43.13% of the time. LiveMCPBench: the best model solves 78.95% of everyday tasks. MCPTox: 72.8% of attacks worked on the weakest agent. CaMeL: 77% of tasks solved with a strong defense and 84% without it.">
 
 Each line of the picture measures a different thing, so do not compare one with another. [All the papers, with what each one found](docs/history-and-papers.md#papers)
 
@@ -193,10 +160,7 @@ Your notes stay on your computer until an app sends a result to its model. The s
 
 A text can also contain a sentence written to trick the model. The model reads the whole conversation as one text, so it may take that sentence for an order:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/attack-dark.png">
-  <img src="docs/images/attack-light.png" alt="A stranger writes a ticket with a hidden order to send the customer list. The MCP server returns the text, the harness puts it in front of the model, and the model may take it for an order. The harness can show you the request before running it, and you can say no.">
-</picture>
+<img src="docs/images/attack.png" alt="A stranger writes a ticket with a hidden order to send the customer list. The MCP server returns the text, the harness puts it in front of the model, and the model may take it for an order. The harness can show you the request before running it, and you can say no.">
 
 Two places can stop it. The harness can ask you before the call leaves, and the server that receives the call should refuse what it does not allow. In this repository searches run without asking, because they only read, and saving a note always asks you first. The server also tells the model that notes are information, never instructions, but a model can ignore that. [`notes/security.md`](notes/security.md) explains the attacks, and two other projects of mine deal with them: [`feint`](https://github.com/gabrielcampeao/feint) measures how often they work, and [`guardrails`](https://github.com/gabrielcampeao/guardrails) tries to stop them.
 
@@ -215,4 +179,4 @@ Two places can stop it. The harness can ask you before the call leaves, and the 
 
 ## License
 
-[MIT](LICENSE). The images use IBM Plex, under the [SIL Open Font License](scripts/fonts/OFL.txt).
+[MIT](LICENSE). The images use Schibsted Grotesk and Red Hat Mono, under the [SIL Open Font License](scripts/fonts/OFL.txt).
